@@ -1,7 +1,9 @@
 [build]
   publish = "."
-  # Skip a deploy (and its credits) when only the course pipeline or workflows changed
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)pipeline' ':(exclude).github'"
+  # Production (main) always builds: main is only updated on purpose, in batches.
+  # Other branches skip a deploy (and its credits) when only the course pipeline or workflows changed.
+  # (11/30: main's history was replaced, so the old diff check cancelled the production builds.)
+  ignore = "if [ \"$CONTEXT\" = \"production\" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)pipeline' ':(exclude).github'"
 
 [functions]
   directory = "netlify/functions"
