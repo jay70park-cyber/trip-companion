@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "picks": [
   {
    "id": "sutonggol-gamnamujip",
@@ -233,6 +233,42 @@
     "id": "2774493",
     "lat": 38.198245,
     "lng": 128.583368
+   }
+  },
+  {
+   "id": "sokcho-kimyoungae-sundubu",
+   "area": "속초 학사평 순두부마을",
+   "address": "강원 속초시 원암학사평길 183",
+   "name": {
+    "ko": "김영애할머니순두부 본점",
+    "en": "Kim Young-ae Halmeoni Sundubu (Main)",
+    "ja": "キム・ヨンエおばあさんのスンドゥブ 本店",
+    "zhs": "金英爱奶奶嫩豆腐 总店",
+    "zht": "金英愛奶奶嫩豆腐 總店"
+   },
+   "menu": {
+    "ko": "순두부 (국산콩 100%)",
+    "en": "Soft tofu (100% Korean soybeans)",
+    "ja": "スンドゥブ（国産大豆100%）",
+    "zhs": "嫩豆腐（100%韩国国产大豆）",
+    "zht": "嫩豆腐（100%韓國國產黃豆）"
+   },
+   "text": {
+    "ko": "1965년부터 국산콩으로 순두부를 만들어 온 학사평 순두부마을의 오래된 가게, 아침 일찍 문을 엶",
+    "en": "A long-running soft-tofu house in Haksapyeong Sundubu Village, making tofu from Korean soybeans since 1965; opens early in the morning",
+    "ja": "1965年から国産大豆でスンドゥブを作ってきた鶴沙坪スンドゥブ村の老舗。朝早くから営業",
+    "zhs": "自1965年起用韩国国产大豆制作嫩豆腐的鹤沙坪嫩豆腐村老店，清晨即开门",
+    "zht": "自1965年起以韓國國產黃豆製作嫩豆腐的鶴沙坪嫩豆腐村老店，清晨即開門"
+   },
+   "source": "https://naver.me/xdmFWGD5",
+   "lat": 38.206029,
+   "lng": 128.528061,
+   "image": "https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/picks/img/sokcho-kimyoungae-sundubu.jpg?v=255149",
+   "photo": "own",
+   "kto": {
+    "id": "2839793",
+    "lat": 38.206028,
+    "lng": 128.528083
    }
   }
  ]
