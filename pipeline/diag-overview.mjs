@@ -1,18 +1,21 @@
-// One-off: where does 칠성조선소 sit in KTO data and in the app's nearest-30 lists around Sokcho?
+// One-off: is KTO's location search sparse around Sokcho, and does the area list (by region code) do better?
 const KEY = process.env.TOURAPI_KEY;
 async function call(sv, op, p) {
   const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
   const t = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/${op}?${qs}`)).text();
-  try { const b = JSON.parse(t)?.response?.body; const it = b?.items?.item; return { items: Array.isArray(it) ? it : it ? [it] : [], total: b?.totalCount }; } catch { return { items: [], total: null }; }
+  try { const b = JSON.parse(t)?.response?.body; const it = b?.items?.item; return { items: Array.isArray(it) ? it : it ? [it] : [], total: b?.totalCount, raw: t.slice(0, 160) }; } catch { return { items: [], total: null, raw: t.slice(0, 200) }; }
 }
-const hit = await call("KorService2", "searchKeyword2", { keyword: "칠성조선소", numOfRows: "5", pageNo: "1" });
-for (const x of hit.items) console.log(`KTO: ${x.contentid} ${x.title} type ${x.contenttypeid} cat ${x.cat1}/${x.cat2}/${x.cat3} at ${x.mapy},${x.mapx}`);
-const t = hit.items.find((x) => /칠성조선소$/.test(x.title)) || hit.items[0];
-const spots = [["Sokcho area center (app)", 38.2045, 128.5903], ["Abai Village", 38.2024, 128.5940], ["Chilsung itself", +t.mapy, +t.mapx]];
-for (const [name, lat, lng] of spots) for (const [label, type] of [["All", ""], ["Food 39", "39"], ["Sights 12", "12"]]) {
-  const p = { mapX: String(lng), mapY: String(lat), radius: "3000", numOfRows: "200", pageNo: "1", arrange: "E" };
-  if (type) p.contentTypeId = type;
-  const r = await call("KorService2", "locationBasedList2", p);
-  const i = r.items.findIndex((x) => String(x.contentid) === String(t.contentid));
-  console.log(`${name} · ${label}: ${r.total} within 3 km; 칠성조선소 rank ${i < 0 ? "not in list" : i + 1} (app shows the nearest 30)`);
+const d = await call("KorService2", "detailCommon2", { contentId: "2774493" });
+const c = d.items[0] || {};
+console.log("detail:", JSON.stringify({ areacode: c.areacode, sigungucode: c.sigungucode, lDongRegnCd: c.lDongRegnCd, lDongSignguCd: c.lDongSignguCd, mapx: c.mapx, mapy: c.mapy }));
+for (const [lat, lng, r, n] of [[38.2045, 128.5903, 3000, "Sokcho center"], [37.5796, 126.9770, 3000, "Gyeongbokgung"], [38.2045, 128.5903, 20000, "Sokcho 20 km"]]) {
+  const x = await call("KorService2", "locationBasedList2", { mapX: String(lng), mapY: String(lat), radius: String(r), numOfRows: "10", pageNo: "1", arrange: "E" });
+  console.log(`locationBasedList2 ${n}: total ${x.total} · first: ${x.items.slice(0, 3).map((i) => i.title + " " + Math.round(i.dist) + "m").join(" | ")}`);
 }
+for (const p of [{ areaCode: "32", sigunguCode: "5" }, { lDongRegnCd: c.lDongRegnCd || "51", lDongSignguCd: c.lDongSignguCd || "210" }]) {
+  const x = await call("KorService2", "areaBasedList2", { ...p, numOfRows: "1000", pageNo: "1", arrange: "C" });
+  const has = x.items.some((i) => String(i.contentid) === "2774493");
+  console.log(`areaBasedList2 ${JSON.stringify(p)}: total ${x.total}, returned ${x.items.length}, includes 칠성조선소: ${has} ${x.total == null ? x.raw : ""}`);
+}
+const e = await call("EngService2", "locationBasedList2", { mapX: "128.5903", mapY: "38.2045", radius: "3000", numOfRows: "10", pageNo: "1", arrange: "E" });
+console.log(`EngService2 locationBasedList2 Sokcho 3 km: total ${e.total}`);
