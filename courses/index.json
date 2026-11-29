@@ -509,7 +509,7 @@
    "stops": 6,
    "distanceM": 3857,
    "durationMin": 125,
-   "updated": "2026-11-20",
+   "updated": "2026-11-29",
    "ai": false
   },
   {
@@ -540,7 +540,7 @@
    "stops": 3,
    "distanceM": 786,
    "durationMin": 100,
-   "updated": "2026-11-20",
+   "updated": "2026-11-29",
    "ai": false
   },
   {
@@ -571,7 +571,7 @@
    "stops": 3,
    "distanceM": 574,
    "durationMin": 98,
-   "updated": "2026-11-20",
+   "updated": "2026-11-29",
    "ai": false
   },
   {
@@ -602,7 +602,7 @@
    "stops": 3,
    "distanceM": 1441,
    "durationMin": 125,
-   "updated": "2026-11-20",
+   "updated": "2026-11-29",
    "ai": false
   }
  ],
