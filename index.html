@@ -659,11 +659,34 @@ async function search(){
     const near=pickItems(picks,pos,+$("radius").value);
     if(res.e&&!near.length)throw res.e;
     let items=res.v||[];
+    // KTO's location search misses many places outside central Seoul (e.g. Sokcho: 2 hits within 3 km, while the
+    // city's area list has 257). When it returns few, add the area list of the same city and measure distances here.
+    if(!res.e&&items.length<15){try{items=await withAreaList(items,pos,+$("radius").value,extra.contentTypeId);}catch(e){}}
     if(temple)items=items.filter(isTemple);
     lastItems=mergePicks(near,items);renderList(lastItems);
   }
   catch(e){$("count").textContent="";show("apimsg",e&&e.api?t("apiErr")(e.api):t("netErr"));}
   finally{$("search").disabled=false;}
+}
+const areaListCache={};
+async function withAreaList(items,pos,radiusM,typeId){
+  // which city (legal-dong region + city codes): from the nearest items KTO does return, else from a wider search
+  let pool=items.slice();
+  if(!pool.some(x=>x.lDongSignguCd))pool=await tour("locationBasedList2",{mapX:String(pos.lng),mapY:String(pos.lat),radius:"20000",numOfRows:"10",pageNo:"1",arrange:"E"});
+  let codes=[];
+  for(const x of pool){const c=x.lDongRegnCd&&x.lDongSignguCd?x.lDongRegnCd+"/"+x.lDongSignguCd:null;if(c&&!codes.includes(c))codes.push(c);}
+  if(!codes.length&&pool[0]){const d=await tour("detailCommon2",{contentId:String(pool[0].contentid)});if(d[0]&&d[0].lDongSignguCd)codes=[d[0].lDongRegnCd+"/"+d[0].lDongSignguCd];}
+  const seen=new Set(items.map(x=>String(x.contentid))),out=items.slice();
+  for(const code of codes.slice(0,2)){
+    const key=lang+"|"+code+"|"+(typeId||"");
+    if(!areaListCache[key]){const [r,g]=code.split("/");const q={lDongRegnCd:r,lDongSignguCd:g,numOfRows:"1000",pageNo:"1",arrange:"C"};if(typeId)q.contentTypeId=typeId;areaListCache[key]=tour("areaBasedList2",q).catch(()=>[]);}
+    for(const x of await areaListCache[key]){
+      if(seen.has(String(x.contentid))||!x.mapy)continue;
+      const d=meters(pos.lat,pos.lng,+x.mapy,+x.mapx);if(d>radiusM)continue;
+      seen.add(String(x.contentid));out.push({...x,dist:String(Math.round(d))});
+    }
+  }
+  return out.sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0)).slice(0,60);
 }
 /* Temples: KTO classification (old cat3 A02010800 / new lclsSystm) when present, otherwise the name */
 function isTemple(it){
