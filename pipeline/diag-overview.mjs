@@ -1,30 +1,18 @@
-// One-off check: places in the app's lists (3 km, nearest first) whose KTO description is empty, per language.
+// One-off: where does 칠성조선소 sit in KTO data and in the app's nearest-30 lists around Sokcho?
 const KEY = process.env.TOURAPI_KEY;
-const SV = { ko: "KorService2", en: "EngService2", ja: "JpnService2", zhs: "ChsService2", zht: "ChtService2" };
-const AREAS = [["gyeongbok",37.5796,126.9770],["myeongdong",37.5636,126.9850],["hongdae",37.5563,126.9236],["seongsu",37.5446,127.0560],
-  ["hwaseong",37.2819,127.0136],["folkvillage",37.2588,127.1180],["gongju",36.4628,127.1250],["jeonju",35.8150,127.1530],
-  ["gyeongju",35.8380,129.2120],["busan_haeundae",35.1587,129.1604],["gangneung",37.7956,128.8960],["daegu",35.8690,128.5950],["jeju_city",33.4996,126.5312]];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let calls = 0;
 async function call(sv, op, p) {
-  calls++;
   const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
-  const r = await fetch(`https://apis.data.go.kr/B551011/${sv}/${op}?${qs}`);
-  const t = await r.text(); try { const it = JSON.parse(t)?.response?.body?.items?.item; return Array.isArray(it) ? it : it ? [it] : []; } catch { return null; }
+  const t = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/${op}?${qs}`)).text();
+  try { const b = JSON.parse(t)?.response?.body; const it = b?.items?.item; return { items: Array.isArray(it) ? it : it ? [it] : [], total: b?.totalCount }; } catch { return { items: [], total: null }; }
 }
-const empties = [];
-for (const [l, sv] of Object.entries(SV)) {
-  let tot = 0, emp = 0;
-  for (const [a, lat, lng] of AREAS) {
-    const items = await call(sv, "locationBasedList2", { mapX: String(lng), mapY: String(lat), radius: "3000", numOfRows: "10", pageNo: "1", arrange: "E" });
-    if (items === null) { console.log(`! ${l} ${a}: API error (quota?) — stopping`); process.exit(0); }
-    for (const it of items) {
-      const d = await call(sv, "detailCommon2", { contentId: it.contentid });
-      tot++; if (!(d?.[0]?.overview || "").trim()) { emp++; empties.push(`${l} | ${a} | ${it.contentid} | type ${it.contenttypeid} | ${it.title}`); }
-      await sleep(80);
-    }
-  }
-  console.log(`[${l}] ${emp} of ${tot} nearest places have no description`);
+const hit = await call("KorService2", "searchKeyword2", { keyword: "칠성조선소", numOfRows: "5", pageNo: "1" });
+for (const x of hit.items) console.log(`KTO: ${x.contentid} ${x.title} type ${x.contenttypeid} cat ${x.cat1}/${x.cat2}/${x.cat3} at ${x.mapy},${x.mapx}`);
+const t = hit.items.find((x) => /칠성조선소$/.test(x.title)) || hit.items[0];
+const spots = [["Sokcho area center (app)", 38.2045, 128.5903], ["Abai Village", 38.2024, 128.5940], ["Chilsung itself", +t.mapy, +t.mapx]];
+for (const [name, lat, lng] of spots) for (const [label, type] of [["All", ""], ["Food 39", "39"], ["Sights 12", "12"]]) {
+  const p = { mapX: String(lng), mapY: String(lat), radius: "3000", numOfRows: "200", pageNo: "1", arrange: "E" };
+  if (type) p.contentTypeId = type;
+  const r = await call("KorService2", "locationBasedList2", p);
+  const i = r.items.findIndex((x) => String(x.contentid) === String(t.contentid));
+  console.log(`${name} · ${label}: ${r.total} within 3 km; 칠성조선소 rank ${i < 0 ? "not in list" : i + 1} (app shows the nearest 30)`);
 }
-console.log("EMPTY:\n" + empties.join("\n"));
-console.log(`API calls used: ${calls}`);
