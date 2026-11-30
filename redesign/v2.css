@@ -134,3 +134,11 @@ ol.places>li .thumb.noimg svg{width:24px;height:24px}
 ol.places>li>.acts{gap:6px;margin:4px 0 0}
 ol.places>li>.acts>*{padding:5px 12px;font-size:13px}
 ol.places>li>.acts .savebtn{width:2.3em;height:2.3em;padding:0}
+
+/* 11/30: map buttons float on the map (right, under the close button); credit line bottom-left of the map */
+#mapLayer .mapfabs{position:absolute;right:12px;top:calc(66px + env(safe-area-inset-top,0px));z-index:5;display:flex;flex-direction:column;gap:10px}
+#mapLayer .mapfabs button{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--surface);color:var(--accent);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+#mapLayer .mapfabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#mapLayer .mapfabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mapLayer .mapnote{position:absolute;left:8px;bottom:6px;z-index:5;font-size:10px;color:var(--muted);background:color-mix(in srgb,var(--surface) 80%,transparent);padding:1px 6px;border-radius:6px;pointer-events:none}
+#mapLayer .mapnote:empty{display:none}

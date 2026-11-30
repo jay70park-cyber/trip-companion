@@ -156,7 +156,7 @@ function openSheet(){sheet.hidden=false;mapLayer.hidden=false;document.body.clas
 function closeSheet(){if(sheet.hidden)return;stopSpeaking();guideEl.hidden=true;}
 new MutationObserver(()=>{
   if(guideEl.hidden){sheet.hidden=true;mapLayer.hidden=true;document.body.classList.remove("sheet-open");
-    for(const old of [...mapLayer.querySelectorAll("#map")])old.remove(); // a closed guide leaves no stale map behind
+    for(const old of [...mapLayer.querySelectorAll("#map,.mapfabs,.mapnote")])old.remove(); // a closed guide leaves no stale map or map buttons behind
     if(pushed){pushed=false;if(history.state&&history.state.sheet)history.back();}}
   else if(sheet.hidden)openSheet();
 }).observe(guideEl,{attributes:true,attributeFilter:["hidden"]});
@@ -165,6 +165,25 @@ new MutationObserver(()=>{
   const m=guideEl.querySelector("#map");
   if(m){for(const old of [...mapLayer.querySelectorAll("#map")])if(old!==m)old.remove();mapLayer.append(m);refreshMap(false);guideEl.scrollTop=0;}
 }).observe(guideEl,{childList:true});
+// 11/30: the map buttons (Follow me / Whole route) and the map credit belong on the map, not at the top of the sheet
+const FAB_IC={follow:'<path d="M12 3.5l6.5 16-6.5-3.6-6.5 3.6z"/>',whole:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.2"/>'};
+function fabify(){
+  const tools=guideEl.querySelector(".maptools");if(!tools)return;
+  for(const old of [...mapLayer.querySelectorAll(".mapfabs,.mapnote")])old.remove();
+  const box=el("div","mapfabs");const [fb,ab]=tools.querySelectorAll("button");const note=tools.querySelector("#mapnote");
+  for(const [b,k] of [[fb,"follow"],[ab,"whole"]]){if(!b)continue;b.dataset.fab=k;b.title=b.textContent;b.setAttribute("aria-label",b.textContent);
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+FAB_IC[k]+'</svg>';box.append(b);}
+  if(ab)ab.addEventListener("click",()=>{if(sheetState==="full")setSheet("half");});
+  if(fb)fb.addEventListener("click",()=>{if(sheetState==="full")setSheet("half");});
+  if(note){note.className="mapnote";mapLayer.append(note);}
+  tools.remove();mapLayer.append(box);
+}
+new MutationObserver(fabify).observe(guideEl,{childList:true});
+// the app writes the follow button's label as text; keep it an icon (state shown by aria-pressed)
+const _setFollow=setFollow;
+setFollow=function(v){_setFollow.apply(this,arguments);const b=$("followBtn");if(b&&b.dataset.fab){const tx=b.textContent;
+  if(tx){b.title=tx;b.setAttribute("aria-label",tx);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+FAB_IC.follow+'</svg>';}
+  b.setAttribute("aria-pressed",String(!!v));}};
 // Android back / browser back closes the sheet instead of leaving the app
 addEventListener("popstate",()=>{if(pushed){pushed=false;closeSheet();}});
 $("mapClose").onclick=closeSheet;

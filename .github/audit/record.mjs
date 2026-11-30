@@ -6,7 +6,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const b = await chromium.launch();
 for (const lang of ["en", "ko", "ja"]) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, geolocation: GEO, permissions: ["geolocation"],
-    recordHar: { path: `out/${lang}.har`, urlFilter: /\/api\/|raw\.githubusercontent/ } });
+    recordHar: { path: `.github/audit/out/${lang}.har`, urlFilter: /\/api\/|raw\.githubusercontent/ } });
   await ctx.addInitScript(l => { localStorage.setItem("lang", l); localStorage.setItem("loc_consent", "2026-10-31"); localStorage.setItem("area", "hwaseong"); localStorage.setItem("handoffTip", "1"); }, lang);
   const pg = await ctx.newPage(); pg.on("pageerror", e => console.log(lang, "pageerror", e.message));
   await pg.goto(BASE); await wait(3000);

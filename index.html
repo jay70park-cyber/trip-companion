@@ -1449,7 +1449,7 @@ function addNum(ll,n,done){
   return L.marker(ll,{icon:L.divIcon({className:"",html:numHtml(n,done),iconSize:[0,0]}),zIndexOffset:500+n}).addTo(map);
 }
 function drawCourse(c){
-  if(!map||!c)return;
+  if(!map||!c||!Array.isArray(c.stops))return;
   clearRoute();
   for(const m of courseMarkers){try{engine==="naver"?m.setMap(null):m.remove();}catch(e){}}
   courseMarkers=[];
@@ -1507,7 +1507,7 @@ if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.
 
 /* arrival at each stop */
 function checkStops(pos){
-  const c=current&&current.course;if(!c)return;
+  const c=current&&current.course;if(!c||!Array.isArray(c.stops))return; // hikes carry {id} only
   for(const s of c.stops){
     if(visited.has(s.n))continue;
     if(meters(pos.lat,pos.lng,s.lat,s.lng)>STOP_M)continue;
