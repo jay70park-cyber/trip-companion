@@ -773,8 +773,8 @@ function openGuide(it){
   if(it.firstimage)g.append(img({firstimage:it.firstimage},"hero"));
   else moreImage(it).then(u=>{if(!u||current!==it)return;const h=img({firstimage:u},"hero");g.prepend(h);});
   g.append(el("h2",null,it.title||""),el("div","meta",[it.addr1,it.addr2].filter(Boolean).join(" ")));
-  const o=origin();
-  g.append(el("div","meta",t("from")+": "+(gpsPos?t("fromGps"):t("fromArea")(areaName()))));
+  let o=origin();
+  const fromLine=el("div","meta",t("from")+": "+(gpsPos?t("fromGps"):t("fromArea")(areaName())));g.append(fromLine);
   const mapBox=el("div");mapBox.id="map";g.append(mapBox);
   const tools=el("div","maptools");
   const fb=el("button","small",t("followOn"));fb.type="button";fb.id="followBtn";
@@ -793,16 +793,21 @@ function openGuide(it){
 
   const s2=step(2,t("s2"));const r2=el("div","loading",t("loading"));s2.body.append(r2);
   const s3=step(3,t("s3"));const r3=el("div");
-  const far=meters(o.lat,o.lng,+it.mapy,+it.mapx)>3000;
-  if(far)s3.body.append(el("div","meta",t("s3far")));
-  else{const b3=el("button","ghost",t("s3btn"));b3.type="button";s3.body.append(b3);b3.onclick=()=>{b3.disabled=true;loadWalk(it,o,r3).finally(()=>b3.disabled=false);};}
-  s3.body.append(r3);
+  const drawS3=()=>{s3.body.innerHTML="";r3.innerHTML="";
+    if(meters(o.lat,o.lng,+it.mapy,+it.mapx)>3000)s3.body.append(el("div","meta",t("s3far")));
+    else{const b3=el("button","ghost",t("s3btn"));b3.type="button";s3.body.append(b3);b3.onclick=()=>{b3.disabled=true;loadWalk(it,o,r3).finally(()=>b3.disabled=false);};}
+    s3.body.append(r3);};
+  drawS3();
   const s4=step(4,t("s4"));const ra=el("div","loading",t("loading"));const r4=el("div","loading",t("loading"));
   s4.body.append(el("h3",null,t("audioTitle")),ra,el("h3",null,t("officialTitle")),r4);
 
   g.append(s1.s,s2.s,s3.s,s4.s);
   initMap(it,o);
-  if(watchId===null&&hasConsent()&&navigator.geolocation&&window.isSecureContext)$("gps").click();
+  if(!gpsPos&&hasConsent()&&navigator.geolocation&&window.isSecureContext)
+    freshOrigin().then(()=>{if(current!==it||!gpsPos)return;o={lat:gpsPos.lat,lng:gpsPos.lng};
+      fromLine.textContent=t("from")+": "+t("fromGps");r1.innerHTML="";
+      nv.href="nmap://route/public?slat="+o.lat+"&slng="+o.lng+"&dlat="+it.mapy+"&dlng="+it.mapx+"&dname="+encodeURIComponent(it.title||"")+"&appname=netlify.tripcompanion";
+      drawS3();setOriginLL(o);});
   g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   loadFood(it,r2);loadOverview(it,r4);loadOdii(it,ra);
 }
@@ -1193,7 +1198,9 @@ async function loadWalk(it,o,box){
 }
 
 /* ---------- Map (Naver Maps when a Client ID is set, OpenStreetMap otherwise) ---------- */
-let map=null,engine=null,routeObjs=[],meDot=null,meAcc=null,follow=false,arrivedFor=null,destLL=null,originLL=null,fixedObjs=[];
+let map=null,engine=null,routeObjs=[],meDot=null,meAcc=null,follow=false,arrivedFor=null,destLL=null,originLL=null,fixedObjs=[],originDot=null;
+/* move the start point once a GPS fix arrives (the guide opened before the first fix) */
+function setOriginLL(o){originLL=[o.lat,o.lng];if(!map)return;try{if(originDot){engine==="naver"?originDot.setMap(null):originDot.remove();}}catch(e){}originDot=addDot(originLL,cssVar("--muted"),12);fixedObjs.push(originDot);fitAll();}
 let naverReady=null,naverFailed=false;
 const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function setFollow(v){follow=v;const b=$("followBtn");if(b){b.textContent=v?t("followOff"):t("followOn");b.className=v?"small":"ghost small";}}
@@ -1237,7 +1244,7 @@ async function initMap(it,o,opts={}){
   if(map){try{engine==="naver"?map.destroy():map.remove();}catch(e){}map=null;}
   meDot=null;meAcc=null;routeObjs=[];fixedObjs=[];arrivedFor=null;
   destLL=[+it.mapy,+it.mapx];originLL=[o.lat,o.lng];
-  const box=$("map");if(!box)return;box.innerHTML="";
+  const boxes=document.querySelectorAll("#map");const box=boxes[boxes.length-1];if(!box)return;box.innerHTML="";
   const useNaver=await loadNaver();
   if(current!==it)return;
   if(useNaver&&!naverFailed){
@@ -1254,7 +1261,7 @@ async function initMap(it,o,opts={}){
     setTimeout(()=>map&&map.invalidateSize(),300);
   }else{box.textContent="Map library failed to load.";return;}
   if(!opts.noDest)fixedObjs.push(addDot(destLL,cssVar("--warn"),18,it.title));
-  fixedObjs.push(addDot(originLL,cssVar("--muted"),12));
+  originDot=addDot(originLL,cssVar("--muted"),12);fixedObjs.push(originDot);
   setFollow(false);fitAll();
   if(gpsPos)updateMe(gpsPos,null);
 }

@@ -152,6 +152,7 @@ function openSheet(){sheet.hidden=false;mapLayer.hidden=false;document.body.clas
 function closeSheet(){if(sheet.hidden)return;stopSpeaking();guideEl.hidden=true;}
 new MutationObserver(()=>{
   if(guideEl.hidden){sheet.hidden=true;mapLayer.hidden=true;document.body.classList.remove("sheet-open");
+    for(const old of [...mapLayer.querySelectorAll("#map")])old.remove(); // a closed guide leaves no stale map behind
     if(pushed){pushed=false;if(history.state&&history.state.sheet)history.back();}}
   else if(sheet.hidden)openSheet();
 }).observe(guideEl,{attributes:true,attributeFilter:["hidden"]});
