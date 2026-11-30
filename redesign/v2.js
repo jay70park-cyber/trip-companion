@@ -130,7 +130,7 @@ $("area").addEventListener("change",()=>{if(document.body.dataset.tab==="courses
 /* ---------- R7. the sheet: open/close, map in the layer behind it, drag, back button ---------- */
 const SNAP={full:4,half:46,peek:74};   // % of the sheet hidden below the screen edge
 let sheetState="half",pushed=false;
-const setY=p=>sheet.style.setProperty("--sheet-y",p+"%");
+const setY=p=>{sheet.style.setProperty("--sheet-y",p+"%");sheet.style.setProperty("--sheet-yn",String(p/100));};
 function setSheet(state){sheetState=state;setY(SNAP[state]);}
 // height of the map that is not covered by the sheet
 function freeMapH(){const ml=mapLayer.getBoundingClientRect(),sh=sheet.getBoundingClientRect();return Math.max(80,Math.min(ml.bottom,sh.top)-ml.top);}
@@ -151,6 +151,10 @@ fitAll=function(){
     else map.fitBounds([[s,w],[n,e]],{paddingTopLeft:[30,70],paddingBottomRight:[30,covered+30],maxZoom:17});
   }catch(err){_fitAll.apply(this,arguments);}
 };
+function wholeShown(v){const b=mapLayer.querySelector('[data-fab="whole"]');if(b)b.hidden=!v;}
+const _fitShown=fitAll;
+fitAll=function(){const r=_fitShown.apply(this,arguments);wholeShown(false);return r;};
+for(const ev of ["pointerdown","wheel","touchstart"])mapLayer.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest("#map"))wholeShown(true);},{passive:true});
 function openSheet(){sheet.hidden=false;mapLayer.hidden=false;document.body.classList.add("sheet-open");setSheet("half");refreshMap(true);setTimeout(()=>refreshMap(true),1200);
   if(!pushed){history.pushState({sheet:1},"");pushed=true;}}
 function closeSheet(){if(sheet.hidden)return;stopSpeaking();guideEl.hidden=true;}
@@ -174,6 +178,7 @@ function fabify(){
   for(const [b,k] of [[fb,"follow"],[ab,"whole"]]){if(!b)continue;b.dataset.fab=k;b.title=b.textContent;b.setAttribute("aria-label",b.textContent);
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+FAB_IC[k]+'</svg>';box.append(b);}
   if(ab)ab.addEventListener("click",()=>{if(sheetState==="full")setSheet("half");});
+  if(ab)ab.hidden=true;
   if(fb)fb.addEventListener("click",()=>{if(sheetState==="full")setSheet("half");});
   if(note){note.className="mapnote";mapLayer.append(note);}
   tools.remove();mapLayer.append(box);
@@ -183,7 +188,7 @@ new MutationObserver(fabify).observe(guideEl,{childList:true});
 const _setFollow=setFollow;
 setFollow=function(v){_setFollow.apply(this,arguments);const b=$("followBtn");if(b&&b.dataset.fab){const tx=b.textContent;
   if(tx){b.title=tx;b.setAttribute("aria-label",tx);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+FAB_IC.follow+'</svg>';}
-  b.setAttribute("aria-pressed",String(!!v));}};
+  b.setAttribute("aria-pressed",String(!!v));}if(v)wholeShown(true);};
 // Android back / browser back closes the sheet instead of leaving the app
 addEventListener("popstate",()=>{if(pushed){pushed=false;closeSheet();}});
 $("mapClose").onclick=closeSheet;

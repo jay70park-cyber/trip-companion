@@ -76,3 +76,4 @@
   - hike page: GPS updates threw "c.stops is not iterable" (checkStops on a hike) — fixed
 - 11/30 (dev only) L1: all 38 browse areas now have Japanese, Simplified and Traditional Chinese names (KTO spellings); area menu and 'From: … area' line follow the app language.
 - 11/30 (dev only) F1c: 'Use my location' — the consent-box CSS had been dropped by an earlier edit, so the box opened hidden behind the guide; restored. The button now shows 'Finding your location…', and a denied/unavailable/timeout error is shown right under the From line (it used to go to the hidden home page). Tested 4 cases: consent yes/no × permission allowed/denied.
+- 11/30 (dev only) S1: the guide sheet can be scrolled to its last line at every height (half/peek used to hide the bottom ~45% below the tab bar). W1: 'Whole route' map button appears only after the map is moved/zoomed by hand or Follow me is on; it hides again after any fit.
