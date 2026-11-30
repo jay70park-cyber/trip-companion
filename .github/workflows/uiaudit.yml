@@ -1,0 +1,30 @@
+name: UI audit — record API answers (helper)
+on:
+  push:
+    branches: [dev]
+    paths: [".github/audit/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - env:
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          TMAP_KEY: ${{ secrets.TMAP_KEY }}
+        run: |
+          mkdir -p .github/audit/out
+          node .github/audit/serve.mjs . 8765 & sleep 2
+          node .github/audit/record.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: har
+          path: .github/audit/out/
+          retention-days: 3
