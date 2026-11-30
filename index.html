@@ -171,6 +171,8 @@ input,select{border-radius:10px;border-width:1.5px;background:var(--surface)}
 ol.places>li{border:1.5px solid var(--line);border-radius:16px;padding:11px;margin-top:9px;background:var(--surface)}
 ol.places>li:first-child{border-top:1.5px solid var(--line)}
 .thumb{border-radius:12px;background:linear-gradient(135deg,var(--jade),var(--blue))}
+.thumb.noimg{display:grid;place-items:center;background:color-mix(in srgb,var(--jade) 12%,var(--surface))}
+.thumb.noimg svg{width:30px;height:30px;fill:none;stroke:var(--jade);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .info .t{font-weight:800}
 .info .d,.dist{color:var(--jade);font-weight:700}
 .info .acts>*{border-radius:999px}
@@ -194,6 +196,8 @@ ol.stops>li.done .num{background:var(--jade);border-color:var(--jade);color:#fff
 .hstop:first-of-type{border-top:0}
 .hstop>.t{font-weight:700}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="redesign/v2.css">
 </head>
 <body>
 <main>
@@ -699,10 +703,33 @@ function isTemple(it){
   return /(사|암|사찰|선원)(\s*\([^)]*\))?$/.test(ko)&&!/(회사|대사관|공사|기념사|신문사|출판사|여행사|검사|조사)$/.test(ko);
 }
 function kakaoLink(it){return "https://map.kakao.com/link/map/"+encodeURIComponent(it.title||"")+","+it.mapy+","+it.mapx;}
+/* No photo in the list item: show a type icon, then (when the card scrolls into view) try KTO's extra photos (detailImage2). */
+const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d="M6.5 9.5v8M10.5 9.5v8M13.5 9.5v8M17.5 9.5v8"/><path d="M4 20h16"/>',
+ culture:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a3.5 3.5 0 0 0 3.5-3.5c0-5.2-3.8-9.5-8.5-9.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/>',
+ festival:'<path d="M4 20l5-13 8 8z"/><path d="M14 4.5l.5 2M18.5 6l-1.5 1.5M19.5 10.5l-2 .5"/>',
+ food:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 4.5v3.5M12 3.5v4.5M15 4.5v3.5"/>',
+ shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
+ stay:'<path d="M3 18V7M3 14h18v4M21 14v-2.5a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11" r="1.8"/>',
+ sport:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+ pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'};
+const TYPE_OF={12:"sight",76:"sight",25:"sight",14:"culture",78:"culture",15:"festival",85:"festival",39:"food",82:"food",38:"shop",79:"shop",32:"stay",80:"stay",28:"sport",75:"sport"};
+function typeIcon(it){const k=it.pick?"food":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
+const extraImg={};
+function moreImage(it){
+  const id=String(it.contentid||"");if(!id||id.startsWith("pick:"))return Promise.resolve("");
+  const k=lang+":"+id;
+  if(!(k in extraImg)){let c=null;try{c=sessionStorage.getItem("xi:"+k);}catch(e){}
+    extraImg[k]=c!==null?Promise.resolve(c):tour("detailImage2",{contentId:id,imageYN:"Y",numOfRows:"3",pageNo:"1"})
+      .then(r=>{const u=(r[0]&&(r[0].smallimageurl||r[0].originimgurl))||"";try{sessionStorage.setItem("xi:"+k,u);}catch(e){}return u;},()=>"");}
+  return extraImg[k];
+}
+const imgWatch="IntersectionObserver" in window?new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;imgWatch.unobserve(e.target);const ph=e.target;
+  moreImage(ph._it).then(u=>{if(!u||!ph.isConnected)return;const i=el("img",ph.className.replace(/\s*noimg\b/,""));i.alt="";i.src=u.replace(/^http:/,"https:");i.onload=()=>ph.replaceWith(i);});}},{rootMargin:"200px"}):null;
+function placeholder(it,cls){const ph=el("div",cls+" noimg");ph.innerHTML=typeIcon(it);ph._it=it;if(imgWatch&&it.contentid)imgWatch.observe(ph);return ph;}
 function img(it,cls){
   const src=it.firstimage2||it.firstimage;
-  if(!src){return el("div",cls);}
-  const i=el("img",cls);i.alt="";i.loading="lazy";i.src=src.replace(/^http:/,"https:");i.onerror=()=>{const ph=el("div",cls);i.replaceWith(ph);};return i;
+  if(!src){return placeholder(it,cls);}
+  const i=el("img",cls);i.alt="";i.loading="lazy";i.src=src.replace(/^http:/,"https:");i.onerror=()=>{i.replaceWith(placeholder({contenttypeid:it.contenttypeid,pick:it.pick},cls));};return i;
 }
 /* Jay's restaurant picks as list items (they sort in by distance, marked ★) */
 function pickItems(picks,pos,radius){
@@ -744,6 +771,7 @@ function openGuide(it){
   stopSpeaking();activeCourse=null;
   current=it;const g=$("guide");g.innerHTML="";g.hidden=false;
   if(it.firstimage)g.append(img({firstimage:it.firstimage},"hero"));
+  else moreImage(it).then(u=>{if(!u||current!==it)return;const h=img({firstimage:u},"hero");g.prepend(h);});
   g.append(el("h2",null,it.title||""),el("div","meta",[it.addr1,it.addr2].filter(Boolean).join(" ")));
   const o=origin();
   g.append(el("div","meta",t("from")+": "+(gpsPos?t("fromGps"):t("fromArea")(areaName()))));
@@ -1503,5 +1531,6 @@ if("serviceWorker" in navigator&&window.isSecureContext){window.addEventListener
   search();
 })();
 </script>
+<script src="redesign/v2.js"></script>
 </body>
 </html>

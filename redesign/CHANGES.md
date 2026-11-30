@@ -54,3 +54,9 @@
 - 2026-11-20: test page renamed `next.html` → `1120.html` (date naming rule).
 - 2026-11-20 v2.3: stage 2 — mini player + Media Session, sunset gauge + 119, map-app tip (P1, P2, H1, H2, T1). Checked in emulation: gauge, 119 button, player (recording plays, subtitles, back, stop), tip all OK; 0 errors.
 - 2026-11-20 v2.2: on a real phone the map did not show with NAVER Map. NAVER writes `position:relative` inline on the map container, so with `height:auto` the height became 0. Fixed with `!important` absolute positioning at 100% width and height, plus one more map resize after it loads.
+
+## 11/30 — v2 adopted into production (index.html)
+- index.html now loads the JP/SC/TC fonts, redesign/v2.css and redesign/v2.js directly (no longer test-only). build.py keeps working for test/snapshot pages.
+- I1 photo fallback: a place with no KTO photo shows a type icon (food/stay/sight/culture/festival/shop/sport) instead of an empty gradient box; when the card scrolls into view the app asks KTO detailImage2 for an extra photo (cached per session) and swaps it in. The guide page does the same for its hero photo.
+- sw cache tc-shell-v31 (v2.css/v2.js added to the offline shell).
+- Rollback: branch backup-main-1130b (main before this change).
