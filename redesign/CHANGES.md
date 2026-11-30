@@ -74,3 +74,4 @@
   - walking-course card ring smaller; never covers the title or stats
   - list Save button min 36 px
   - hike page: GPS updates threw "c.stops is not iterable" (checkStops on a hike) — fixed
+- 11/30 (dev only) L1: all 38 browse areas now have Japanese, Simplified and Traditional Chinese names (KTO spellings); area menu and 'From: … area' line follow the app language.
