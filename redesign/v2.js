@@ -107,6 +107,10 @@ async function renderSaved(){
   }
 }
 
+// 11/30: the action buttons get their own full-width row under the photo + text (so they never squeeze, even with large system fonts)
+function liftActs(ul){for(const li of ul.children){const a=li.querySelector(":scope>.info>.acts");if(a)li.append(a);}}
+for(const id of ["list","savedList"]){const ul=$(id);if(ul)new MutationObserver(()=>liftActs(ul)).observe(ul,{childList:true});}
+
 /* ---------- R6. tabs ---------- */
 function tabLabels(){for(const b of nav.querySelectorAll("button"))b.querySelector("span").textContent=u2("tabs")[b.dataset.tab];}
 async function setTab(tab,{silent}={}){
