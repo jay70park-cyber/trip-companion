@@ -5,7 +5,7 @@ on:
     paths: [".github/audit/**"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -23,8 +23,10 @@ jobs:
           mkdir -p .github/audit/out
           node .github/audit/serve.mjs . 8765 & sleep 2
           node .github/audit/record.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: har
-          path: .github/audit/out/
-          retention-days: 3
+      - name: Publish the recordings to the audit-fixtures branch (public tourism data only; no keys are in the browser requests)
+        run: |
+          grep -l -i -E "serviceKey=[A-Za-z0-9%]{20}|appKey" .github/audit/out/*.har && { echo "key found in HAR, not publishing"; exit 1; } || true
+          cd .github/audit/out
+          git init -q -b audit-fixtures && git add . 
+          git -c user.name=audit-bot -c user.email=audit@users.noreply.github.com commit -qm "UI audit fixtures"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" audit-fixtures
