@@ -142,3 +142,13 @@ ol.places>li>.acts .savebtn{width:2.3em;height:2.3em;padding:0}
 #mapLayer .mapfabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #mapLayer .mapnote{position:absolute;left:8px;bottom:6px;z-index:5;font-size:10px;color:var(--muted);background:color-mix(in srgb,var(--surface) 80%,transparent);padding:1px 6px;border-radius:6px;pointer-events:none}
 #mapLayer .mapnote:empty{display:none}
+/* 11/30 audit fixes (narrow screens / large system text) */
+.seg button{white-space:normal;line-height:1.2;font-size:14px;overflow:visible;text-overflow:clip}
+.coursecard .eyebrow,.coursecard .stats{padding-right:64px}
+#guide .row{flex-wrap:wrap;row-gap:6px}
+#guide .row>.meta:first-child{flex-basis:100%}
+ol.places>li>.acts .savebtn{width:max(36px,2.3em);height:max(36px,2.3em)}
+.noimg svg{max-width:40%;max-height:40%;fill:none;stroke:var(--jade)}
+.coursecard:after{width:70px;height:70px;right:-22px;top:-22px;border-width:9px}
+.coursecard h2{padding-right:44px}
+.coursecard .eyebrow,.coursecard .stats{padding-right:44px}

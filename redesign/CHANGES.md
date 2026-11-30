@@ -65,3 +65,12 @@
 - 11/30 (dev only) F2: reopening a guide showed an empty map (initMap drew into the old #map still in the map layer, which was then removed). initMap now uses the newest #map, and closing the guide removes the old one.
 - 11/30 (dev only) F1b: the start point waits for the first GPS fix with no time limit (was 8 s), and when location is not yet allowed the "From" line shows a "Use my location" button; the consent box now floats above the guide sheet instead of hiding behind it.
 - 11/30 (dev only) D5 density pass: card padding 14px, smaller chips, list thumbs 64px, title max 2 lines, address 1 line, compact action row — each list card is about 1/3 shorter.
+- 11/30 (dev only) Audit pass (real KTO/TMAP answers recorded once by .github/workflows/uiaudit.yml → audit-fixtures branch, replayed offline at 315/360/412 px in EN/KO/JA):
+  - map buttons (Follow me / Whole route) are round icons on the map, under ✕; the map credit is a small line on the map; Whole route also lowers a full sheet to half
+  - KTO text: HTML entities decoded (&rsquo; etc.) in overview, script, visitor info, titles and addresses; " · -" artifacts removed
+  - a guide photo that fails to load is dropped (no giant placeholder pin)
+  - "Navigate step by step in:" label on its own line, buttons together below
+  - segmented "Near me / Choose a place" wraps instead of cutting text
+  - walking-course card ring smaller; never covers the title or stats
+  - list Save button min 36 px
+  - hike page: GPS updates threw "c.stops is not iterable" (checkStops on a hike) — fixed
