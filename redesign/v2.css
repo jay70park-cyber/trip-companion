@@ -112,9 +112,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .morebtn{margin-top:6px}
 .about-top .placeinfo{margin-bottom:14px}
 
-/* 11/30: guide / map / save on one full-width row under the card (save is a bookmark icon, filled when saved) */
-ol.places>li>.acts{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:8px;margin:2px 0 0}
-ol.places>li>.acts>*{white-space:nowrap;padding:7px 16px;font-size:14px;line-height:1.3;border-radius:999px}
-ol.places>li>.acts .savebtn{flex:0 0 auto;width:38px;height:34px;padding:0;display:grid;place-items:center;margin-left:auto}
-ol.places>li>.acts .savebtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+/* 11/30: guide / map / save on one full-width row under the card (save is a round bookmark icon, filled when saved).
+   Save sits at the right edge and never shrinks; on a very narrow screen the buttons wrap to a second line instead of being cut off or passing the card edge. */
+ol.places>li{overflow:hidden}
+ol.places>li>.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 0;min-width:0}
+ol.places>li>.acts>*{flex:0 0 auto;white-space:nowrap;padding:7px 14px;font-size:14px;line-height:1.3;border-radius:999px}
+ol.places>li>.acts .savebtn{flex:0 0 auto;margin-left:auto;width:2.5em;height:2.5em;aspect-ratio:1;padding:0;display:grid;place-items:center;border-radius:50%}
+ol.places>li>.acts .savebtn svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 ol.places>li>.acts .savebtn[aria-pressed="true"] svg{fill:currentColor}
