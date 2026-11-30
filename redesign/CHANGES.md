@@ -63,3 +63,4 @@
 - 11/30 (dev only) B1: list actions on one line — Guide / Map / Save; Save is now a bookmark icon (filled when saved, label kept in aria-label/title).
 - 11/30 (dev only) F1: guide opened in "choose a place" mode started from the browse area; now it waits for the GPS fix and moves the start point, the "From" line, the NAVER hand-off link and the walking step to the real position.
 - 11/30 (dev only) F2: reopening a guide showed an empty map (initMap drew into the old #map still in the map layer, which was then removed). initMap now uses the newest #map, and closing the guide removes the old one.
+- 11/30 (dev only) F1b: the start point waits for the first GPS fix with no time limit (was 8 s), and when location is not yet allowed the "From" line shows a "Use my location" button; the consent box now floats above the guide sheet instead of hiding behind it.
