@@ -76,7 +76,8 @@ function toggleSaved(type,x){const k=savedKey(type,x);let a=savedAll();
   if(a.some(s=>s.k===k))a=a.filter(s=>s.k!==k);else a.unshift({k,type,x:type==="hike"?{id:x.id}:x,at:Date.now()});
   store.set("saved",JSON.stringify(a.slice(0,100)));}
 function saveBtn(type,x){const b=el("button","ghost small savebtn");b.type="button";
-  const set=()=>{const on=isSaved(type,x);b.textContent=on?u2("saved1"):u2("save");b.setAttribute("aria-pressed",String(on));};set();
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>';
+  const set=()=>{const on=isSaved(type,x);const tx=on?u2("saved1"):u2("save");b.setAttribute("aria-label",tx);b.title=tx;b.setAttribute("aria-pressed",String(on));};set();
   b.onclick=()=>{toggleSaved(type,x);set();if(document.body.dataset.tab==="saved")renderSaved();};return b;}
 // add a Save button to each row the app draws (same order as the items it was given)
 const _renderList=renderList;

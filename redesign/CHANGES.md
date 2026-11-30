@@ -60,3 +60,4 @@
 - I1 photo fallback: a place with no KTO photo shows a type icon (food/stay/sight/culture/festival/shop/sport) instead of an empty gradient box; when the card scrolls into view the app asks KTO detailImage2 for an extra photo (cached per session) and swaps it in. The guide page does the same for its hero photo.
 - sw cache tc-shell-v31 (v2.css/v2.js added to the offline shell).
 - Rollback: branch backup-main-1130b (main before this change).
+- 11/30 (dev only) B1: list actions on one line — Guide / Map / Save; Save is now a bookmark icon (filled when saved, label kept in aria-label/title).
