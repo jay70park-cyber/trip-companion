@@ -651,6 +651,7 @@ async function parseDataGo(res){
 }
 function tour(op,extra){return dataGo(SERVICE[lang],op,extra);}
 async function search(){
+  for(const n of document.querySelectorAll(".hikefar"))n.remove();
   show("apimsg","");
   renderCourseCard();
   if(cat==="hike"){const pos=areaPos()||gpsPos;searchHikes(pos);return;}
@@ -879,19 +880,19 @@ async function loadFood(it,box){
 /* ---------- Hiking (data branch hikes/index.json, built by pipeline/build-hikes.mjs) ---------- */
 const HIKES_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/hikes/index.json";
 const HK={
- en:{eyebrow:"Hike by subway",count:n=>n+" mountains · nearest first",guide:"Hike guide",diff:{easy:"Easy",moderate:"Moderate",hard:"Hard"},shoes:{sneakers:"Sneakers are fine",boots:"Hiking boots recommended"},
+ en:{far:d=>"Subway hike guides cover the Seoul area (nearest: "+d+").",seoul:"Show Seoul hikes",nearMt:n=>n+" mountains near here · official tourist info · nearest first",noMt:"No mountains listed near here.",eyebrow:"Hike by subway",count:n=>n+" mountains · nearest first",guide:"Hike guide",diff:{easy:"Easy",moderate:"Moderate",hard:"Hard"},shoes:{sneakers:"Sneakers are fine",boots:"Hiking boots recommended"},
   season:"Best time",s1:"Get to the station",s2:"From the exit to the trailhead",walkInfo:(m,min)=>"About "+m+" on foot, "+min+" min — shown on the map.",s3:"On the mountain",signs:"The map does not draw the trail: follow the trail signs on site. Numbers mark the main points.",s4:"Food near the trailhead",
   sunset:x=>"Sunset today: "+x,late:x=>"If you start now you may not be back down before sunset ("+x+"). Start earlier or turn back in time.",from:d=>d+" away",station:"Station",trail:"Trailhead",none:"Could not load the hiking guide. Check your connection.",sources:"Sources"},
- ko:{eyebrow:"지하철로 가는 산행",count:n=>"산 "+n+"곳 · 가까운 순",guide:"산행 안내",diff:{easy:"쉬움",moderate:"보통",hard:"어려움"},shoes:{sneakers:"운동화로 가능",boots:"등산화 권장"},
+ ko:{far:d=>"지하철 산행 안내는 서울·수도권 산입니다 (가장 가까운 곳: "+d+").",seoul:"서울 산행 보기",nearMt:n=>"이 근처 산 "+n+"곳 · 관광공사 정보 · 가까운 순",noMt:"이 근처에 등록된 산이 없습니다.",eyebrow:"지하철로 가는 산행",count:n=>"산 "+n+"곳 · 가까운 순",guide:"산행 안내",diff:{easy:"쉬움",moderate:"보통",hard:"어려움"},shoes:{sneakers:"운동화로 가능",boots:"등산화 권장"},
   season:"추천 시기",s1:"역까지 가기",s2:"출구에서 등산로 입구까지",walkInfo:(m,min)=>"걸어서 약 "+m+", "+min+"분 — 지도에 표시했습니다.",s3:"산에서",signs:"지도에 등산로 선은 그리지 않았습니다. 현장 이정표를 따르세요. 번호는 주요 지점입니다.",s4:"하산 후 입구 주변 음식점",
   sunset:x=>"오늘 일몰: "+x,late:x=>"지금 출발하면 일몰("+x+") 전에 하산하기 어려울 수 있습니다. 일찍 출발하거나 시간을 정해 되돌아오세요.",from:d=>"여기서 "+d,station:"역",trail:"입구",none:"산행 정보를 불러오지 못했습니다. 연결을 확인하세요.",sources:"출처"},
- ja:{eyebrow:"地下鉄で行く山歩き",count:n=>n+"の山 · 近い順",guide:"登山ガイド",diff:{easy:"やさしい",moderate:"ふつう",hard:"難しい"},shoes:{sneakers:"スニーカーでOK",boots:"登山靴がおすすめ"},
+ ja:{far:d=>"地下鉄で行く山歩きはソウル首都圏の山です（最寄り："+d+"）。",seoul:"ソウルの山を見る",nearMt:n=>"この近くの山 "+n+"か所・観光公社の情報・近い順",noMt:"この近くに登録された山はありません。",eyebrow:"地下鉄で行く山歩き",count:n=>n+"の山 · 近い順",guide:"登山ガイド",diff:{easy:"やさしい",moderate:"ふつう",hard:"難しい"},shoes:{sneakers:"スニーカーでOK",boots:"登山靴がおすすめ"},
   season:"おすすめの時期",s1:"駅まで",s2:"出口から登山口まで",walkInfo:(m,min)=>"徒歩約"+m+"、"+min+"分 — 地図に表示。",s3:"山の中で",signs:"地図には登山道を描いていません。現地の道標に従ってください。番号は主な地点です。",s4:"下山後、登山口近くの食事",
   sunset:x=>"今日の日の入り: "+x,late:x=>"今から登ると日の入り（"+x+"）までに下山できないかもしれません。早めに出発するか、時間を決めて引き返してください。",from:d=>"ここから"+d,station:"駅",trail:"登山口",none:"登山情報を読み込めませんでした。接続を確認してください。",sources:"出典"},
- zhs:{eyebrow:"乘地铁去爬山",count:n=>n+"座山 · 由近到远",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"较难"},shoes:{sneakers:"运动鞋即可",boots:"建议穿登山鞋"},
+ zhs:{far:d=>"地铁登山指南仅限首尔地区（最近："+d+"）。",seoul:"查看首尔登山",nearMt:n=>"附近的山 "+n+" 座 · 观光公社信息 · 由近到远",noMt:"附近没有登记的山。",eyebrow:"乘地铁去爬山",count:n=>n+"座山 · 由近到远",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"较难"},shoes:{sneakers:"运动鞋即可",boots:"建议穿登山鞋"},
   season:"推荐时节",s1:"前往车站",s2:"从出口到登山口",walkInfo:(m,min)=>"步行约"+m+"，"+min+"分钟 — 已在地图上标出。",s3:"山上",signs:"地图上没有画出登山道，请按现场路标行走。数字为主要地点。",s4:"下山后登山口附近的餐厅",
   sunset:x=>"今日日落："+x,late:x=>"现在出发可能无法在日落（"+x+"）前下山。请早点出发或按时折返。",from:d=>"距此"+d,station:"车站",trail:"登山口",none:"无法加载登山信息，请检查网络。",sources:"资料来源"},
- zht:{eyebrow:"搭捷運去爬山",count:n=>n+"座山 · 由近到遠",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"較難"},shoes:{sneakers:"運動鞋即可",boots:"建議穿登山鞋"},
+ zht:{far:d=>"地鐵登山指南僅限首爾地區（最近："+d+"）。",seoul:"查看首爾登山",nearMt:n=>"附近的山 "+n+" 座・觀光公社資訊・由近到遠",noMt:"附近沒有登記的山。",eyebrow:"搭捷運去爬山",count:n=>n+"座山 · 由近到遠",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"較難"},shoes:{sneakers:"運動鞋即可",boots:"建議穿登山鞋"},
   season:"推薦時節",s1:"前往車站",s2:"從出口到登山口",walkInfo:(m,min)=>"步行約"+m+"，"+min+"分鐘 — 已在地圖上標出。",s3:"山上",signs:"地圖上沒有畫出登山步道，請依現場路標行走。數字為主要地點。",s4:"下山後登山口附近的餐廳",
   sunset:x=>"今日日落："+x,late:x=>"現在出發可能無法在日落（"+x+"）前下山。請提早出發或按時折返。",from:d=>"距此"+d,station:"車站",trail:"登山口",none:"無法載入登山資訊，請檢查網路。",sources:"資料來源"}};
 const hk=k=>(HK[lang]||HK.en)[k];
@@ -922,6 +923,26 @@ async function searchHikes(pos){
   const ms=await loadHikes();
   if(!ms){$("count").textContent="";show("apimsg",hk("none"));return;}
   const rows=ms.map(m=>({m,d:pos?meters(pos.lat,pos.lng,m.station.lat,m.station.lng):null})).sort((a,b)=>pos?a.d-b.d:0);
+  for(const n of document.querySelectorAll(".hikefar"))n.remove();
+  // the subway hike guides are for the Seoul area; far from it, show the mountains KTO lists near here instead
+  if(pos&&rows.length&&rows[0].d>60000&&!searchHikes.showSeoul){
+    let items=[];
+    try{
+      const typeId=lang==="ko"?"12":"76";
+      items=await tour("locationBasedList2",{mapX:String(pos.lng),mapY:String(pos.lat),radius:"20000",contentTypeId:typeId,numOfRows:"200",pageNo:"1",arrange:"E"});
+      try{items=await withAreaList(items,pos,20000,typeId);}catch(e){}
+      const isMt=x=>x.cat3==="A01010400"||/(^|\s)(Mt\.?|Mount)\s|Mountain|산$|산\s|山$|山\s/.test(x.title||"");
+      items=items.filter(isMt);
+      for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
+    }catch(e){items=[];}
+    const note=el("div","meta hikefar",hk("far")(fmtD(rows[0].d)));
+    const more=el("button","ghost small",hk("seoul"));more.type="button";
+    more.onclick=()=>{searchHikes.showSeoul=true;searchHikes(pos).finally(()=>{searchHikes.showSeoul=false;});};
+    if(items.length){renderList(items);$("count").textContent=hk("nearMt")(items.length);}
+    else{lastItems=null;$("list").innerHTML="";$("count").textContent=hk("noMt");}
+    $("list").before(note);note.append(" ",more);
+    return;
+  }
   lastItems=null;$("list").innerHTML="";$("count").textContent=hk("count")(rows.length);
   for(const {m,d} of rows){
     const li=el("li");const info=el("div","info");

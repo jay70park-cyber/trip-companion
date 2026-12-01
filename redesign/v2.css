@@ -157,3 +157,5 @@ body.sheet-open #consent:not([hidden]){position:fixed;left:12px;right:12px;top:7
 /* 11/30: the sheet is moved down (not shortened) at half/peek, so pad its scroller by the hidden part — the content can always be scrolled to its end */
 .sheet #guide{padding-bottom:calc((92dvh - var(--tabbar)) * var(--sheet-yn,.45) + 24px)}
 #mapLayer .mapfabs button[hidden]{display:none}
+.hikefar{margin:4px 0 8px;line-height:1.5}
+.hikefar button{margin-left:4px}

@@ -21,6 +21,10 @@ for (const lang of ["en", "ko", "ja"]) {
   }
   await pg.evaluate(() => openCourse("hwaseong")); await wait(6000);
   await pg.evaluate(async () => { const ms = await loadHikes(); openHike(ms.find(m => m.id === "gwanak") || ms[0]); }); await wait(6000);
+  // far from Seoul: hiking in Gyeongju (Bulguksa)
+  await pg.evaluate(() => { const s = document.getElementById("area"); s.value = "bulguksa"; s.dispatchEvent(new Event("change")); }); await wait(2500);
+  await pg.evaluate(() => { cat = "hike"; renderChips(); search(); }); await wait(8000);
+  console.log(lang, "gyeongju hike list:", await pg.evaluate(() => document.getElementById("count").textContent + " | " + [...document.querySelectorAll("#list li .t")].slice(0, 5).map(x => x.textContent).join(", ")));
   await ctx.close(); console.log(lang, "done");
 }
 await b.close();
