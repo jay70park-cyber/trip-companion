@@ -717,9 +717,10 @@ const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d=
  shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
  stay:'<path d="M3 18V7M3 14h18v4M21 14v-2.5a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11" r="1.8"/>',
  sport:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+ mountain:'<path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/>',
  pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'};
 const TYPE_OF={12:"sight",76:"sight",25:"sight",14:"culture",78:"culture",15:"festival",85:"festival",39:"food",82:"food",38:"shop",79:"shop",32:"stay",80:"stay",28:"sport",75:"sport"};
-function typeIcon(it){const k=it.pick?"food":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
+function typeIcon(it){const k=it.pick?"food":(it.lclsSystm3==="NA010100"||it.cat3==="A01010400")?"mountain":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
 const extraImg={};
 function moreImage(it){
   const id=String(it.contentid||"");if(!id||id.startsWith("pick:"))return Promise.resolve("");
@@ -880,7 +881,7 @@ async function loadFood(it,box){
 /* ---------- Hiking (data branch hikes/index.json, built by pipeline/build-hikes.mjs) ---------- */
 const HIKES_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/hikes/index.json";
 const HK={
- en:{far:d=>"Subway hike guides cover the Seoul area (nearest: "+d+").",seoul:"Show Seoul hikes",nearMt:n=>n+" mountains near here · official tourist info · nearest first",noMt:"No mountains listed near here.",eyebrow:"Hike by subway",count:n=>n+" mountains · nearest first",guide:"Hike guide",diff:{easy:"Easy",moderate:"Moderate",hard:"Hard"},shoes:{sneakers:"Sneakers are fine",boots:"Hiking boots recommended"},
+ en:{far:d=>"Subway hike guides cover the Seoul area (nearest: "+d+").",seoul:"Show Seoul hikes",nearMt:n=>n+(n===1?" mountain":" mountains")+" near here · official tourist info · nearest first",noMt:"No mountains listed near here.",eyebrow:"Hike by subway",count:n=>n+" mountains · nearest first",guide:"Hike guide",diff:{easy:"Easy",moderate:"Moderate",hard:"Hard"},shoes:{sneakers:"Sneakers are fine",boots:"Hiking boots recommended"},
   season:"Best time",s1:"Get to the station",s2:"From the exit to the trailhead",walkInfo:(m,min)=>"About "+m+" on foot, "+min+" min — shown on the map.",s3:"On the mountain",signs:"The map does not draw the trail: follow the trail signs on site. Numbers mark the main points.",s4:"Food near the trailhead",
   sunset:x=>"Sunset today: "+x,late:x=>"If you start now you may not be back down before sunset ("+x+"). Start earlier or turn back in time.",from:d=>d+" away",station:"Station",trail:"Trailhead",none:"Could not load the hiking guide. Check your connection.",sources:"Sources"},
  ko:{far:d=>"지하철 산행 안내는 서울·수도권 산입니다 (가장 가까운 곳: "+d+").",seoul:"서울 산행 보기",nearMt:n=>"이 근처 산 "+n+"곳 · 관광공사 정보 · 가까운 순",noMt:"이 근처에 등록된 산이 없습니다.",eyebrow:"지하철로 가는 산행",count:n=>"산 "+n+"곳 · 가까운 순",guide:"산행 안내",diff:{easy:"쉬움",moderate:"보통",hard:"어려움"},shoes:{sneakers:"운동화로 가능",boots:"등산화 권장"},
@@ -931,7 +932,8 @@ async function searchHikes(pos){
       const typeId=lang==="ko"?"12":"76";
       items=await tour("locationBasedList2",{mapX:String(pos.lng),mapY:String(pos.lat),radius:"20000",contentTypeId:typeId,numOfRows:"200",pageNo:"1",arrange:"E"});
       try{items=await withAreaList(items,pos,20000,typeId);}catch(e){}
-      const isMt=x=>x.cat3==="A01010400"||/(^|\s)(Mt\.?|Mount)\s|Mountain|산$|산\s|山$|山\s/.test(x.title||"");
+      // KTO's mountain class: new system lclsSystm3 NA010100 (자연 > 산), old system cat3 A01010400
+      const isMt=x=>x.lclsSystm3==="NA010100"||x.cat3==="A01010400";
       items=items.filter(isMt);
       for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
     }catch(e){items=[];}
