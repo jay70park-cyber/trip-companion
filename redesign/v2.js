@@ -444,4 +444,23 @@ window.__v2={setTab,renderSaved,setSheet};
 renderChips();tabLabels();
 const first=["explore","courses","hike","saved"].includes(store.get("tab"))?store.get("tab"):"explore";
 setTab(first,{silent:first==="explore"});
+
+/* ---------- FB. "Send feedback" — closed-test testers (and later users) can mail what they tried, liked and found wrong ---------- */
+const FB={en:["💬 Send feedback","K-Trip feedback","What did you try?\n\nWhat worked well?\n\nWhat was confusing or wrong?\n\n"],
+ ko:["💬 의견 보내기","K-Trip 의견","어떤 기능을 써 보셨나요?\n\n좋았던 점은?\n\n불편하거나 틀린 점은?\n\n"],
+ ja:["💬 ご意見を送る","K-Trip ご意見","どの機能を使いましたか？\n\nよかった点は？\n\nわかりにくい点・間違いは？\n\n"],
+ zhs:["💬 发送意见","K-Trip 意见","你试用了哪些功能？\n\n哪些地方好用？\n\n哪些地方不清楚或有错？\n\n"],
+ zht:["💬 傳送意見","K-Trip 意見","你試用了哪些功能？\n\n哪些地方好用？\n\n哪些地方不清楚或有錯？\n\n"]};
+function fbHref(place){const f=FB[lang]||FB.en;const tab=document.body.dataset.tab||"";
+  const ctx="\n---\n"+["app 2026-12-02",lang,tab,place?("place: "+place):"",innerWidth+"px",/Android [\d.]+/.exec(navigator.userAgent)?.[0]||""].filter(Boolean).join(" · ");
+  return "mailto:ktrip.help@gmail.com?subject="+encodeURIComponent("["+f[1]+"] "+(place||tab||""))+"&body="+encodeURIComponent(f[2]+ctx);}
+function fbButton(place){const a=el("a","btn ghost small fbbtn",(FB[lang]||FB.en)[0]);a.href=fbHref(place);a.addEventListener("click",()=>{a.href=fbHref(place);});return a;}
+const foot=document.querySelector("footer.foot");
+if(foot){const b=fbButton();b.id="fbFoot";foot.prepend(b);
+  const _al=applyLang;applyLang=function(){const r=_al.apply(this,arguments);b.textContent=(FB[lang]||FB.en)[0];return r;};}
+const _openGuideFb=openGuide;
+openGuide=function(it){const r=_openGuideFb.apply(this,arguments);try{const w=el("div","fbwrap");w.append(fbButton(it&&it.title));guideEl.append(w);}catch(e){}return r;};
+for(const name of ["openCourse","openHike"]){const f=window[name];if(typeof f!=="function")continue;
+  window[name]=function(x){const r=f.apply(this,arguments);Promise.resolve(r).then(()=>{try{if(guideEl.querySelector(":scope>.fbwrap"))return;const w=el("div","fbwrap");
+    const label=typeof x==="string"?x:(x&&(L10(x.name)||x.id))||"";w.append(fbButton(label));guideEl.append(w);}catch(e){}});return r;};}
 })();

@@ -80,3 +80,6 @@
 - 11/30 production deploy #2 (sw tc-shell-v32): all dev fixes of the day; rollback branch backup-main-1130c.
 - 12/01 (dev only) H3: Hiking far from the Seoul subway hikes (nearest > 60 km): shows KTO mountains near the browse area (class NA010100 / A01010400, mountain icon) with a note and a 'Show Seoul hikes' button. Gyeongju Bulguksa: ko 토함산·낭산, en/ja Namsan.
 - 12/01 production deploy (sw tc-shell-v33): hiking far from Seoul (H3). Rollback: backup-main-1201.
+- 12/02 FB1: "💬 Send feedback" button (5 languages) in the footer and at the end of every guide, walking course and hike; opens a mail to ktrip.help@gmail.com with 3 short questions and the context (language, tab, place, screen width).
+- 12/02 E1: error texts no longer say "tell Claude this message" — friendly retry wording in 5 languages (netErr, TMAP route error).
+- 12/02 production deploy (sw tc-shell-v34). Rollback: backup-main-1202.

@@ -310,12 +310,12 @@ const T={
   needKey:"Enter your TourAPI key first (bottom of the page).",needPos:"Use your location or pick an area to browse.",
   loading:"Loading…",none:"No places found in this radius. Try a wider radius.",found:n=>n+" places, nearest first",
   guide:"Guide me",map:"Map",
-  netErr:"The request was blocked or failed. Tell Claude this message.",apiErr:m=>"Error: "+m,
+  netErr:"Could not load this information. Check your connection and try again.",apiErr:m=>"Error: "+m,
   denied:"Location permission was denied. Allow location for this site in the browser settings.",
   unavail:"Location unavailable. Check that location (GPS) is on.",timeout:"Location timed out. Try again near a window.",
   from:"From",fromGps:"your current location",useMyLoc:"Use my location",locating:"Finding your location…",fromArea:a=>a+" (browse area)",
   s1:"Getting there",s1btn:"Find public transport",s1none:"No public transport route. The place may be within walking distance.",
-  needT:"Enter your TMAP appKey (bottom of the page) to see routes.",cors:"TMAP did not answer this request. Check that the Transit product is enabled for your appKey; if it is, tell Claude this message.",
+  needT:"Enter your TMAP appKey (bottom of the page) to see routes.",cors:"Routes are not available right now. Please try again later, or use NAVER Map / Kakao Map below.",
   min:"min",transfers:n=>n+" transfer"+(n===1?"":"s"),walk:"walk",fare:"fare",stops:n=>n+" stops",
   handoff:"Navigate step by step in",naver:"Naver Map",kakao:"Kakao Map",
   s2:"Food near the destination",s2none:"No listed restaurants within 1 km.",pick:"Local pick",
@@ -332,12 +332,12 @@ const T={
   needKey:"먼저 TourAPI 인증키를 입력하세요 (페이지 맨 아래).",needPos:"내 위치를 사용하거나 둘러볼 지역을 고르세요.",
   loading:"불러오는 중…",none:"이 반경에는 결과가 없습니다. 반경을 넓혀보세요.",found:n=>n+"곳, 가까운 순",
   guide:"가이드 시작",map:"지도",
-  netErr:"요청이 차단되었거나 실패했습니다. 이 문구를 Claude에게 알려주세요.",apiErr:m=>"오류: "+m,
+  netErr:"정보를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.",apiErr:m=>"오류: "+m,
   denied:"위치 권한이 거부되었습니다. 브라우저 설정에서 이 사이트의 위치를 허용하세요.",
   unavail:"위치를 찾을 수 없습니다. 휴대폰 위치(GPS)를 켜세요.",timeout:"위치 응답 시간 초과. 창가에서 다시 시도하세요.",
   from:"출발",fromGps:"현재 내 위치",useMyLoc:"내 위치에서 출발",locating:"위치 찾는 중…",fromArea:a=>a+" (둘러보기 지역)",
   s1:"가는 방법",s1btn:"대중교통 경로 찾기",s1none:"대중교통 경로가 없습니다. 걸어갈 수 있는 거리일 수 있습니다.",
-  needT:"경로를 보려면 TMAP appKey를 입력하세요 (페이지 맨 아래).",cors:"TMAP이 이 요청에 응답하지 않았습니다. appKey에 대중교통 상품이 신청되어 있는지 확인하고, 신청되어 있는데도 이 문구가 나오면 Claude에게 알려주세요.",
+  needT:"경로를 보려면 TMAP appKey를 입력하세요 (페이지 맨 아래).",cors:"지금은 경로를 불러올 수 없습니다. 잠시 후 다시 시도하거나 아래 네이버 지도·카카오맵을 이용해 주세요.",
   min:"분",transfers:n=>"환승 "+n+"회",walk:"도보",fare:"요금",stops:n=>n+"개 정류장",
   handoff:"단계별 길안내 열기",naver:"네이버지도",kakao:"카카오맵",
   s2:"도착지 주변 식당",s2none:"1km 안에 등록된 식당이 없습니다.",pick:"추천",
@@ -352,12 +352,12 @@ T.ja={...T.en,courseEyebrow:"散策コース",courseStats:(n,km,min)=>n+"か所 
   needPos:"現在地を使うか、エリアを選んでください。",
   loading:"読み込み中…",none:"この範囲にスポットがありません。範囲を広げてください。",found:n=>n+"件・近い順",
   guide:"ガイド開始",map:"地図",
-  netErr:"通信に失敗しました。時間をおいて再度お試しください。",apiErr:m=>"エラー: "+m,
+  netErr:"情報を読み込めませんでした。接続を確認して、もう一度お試しください。",apiErr:m=>"エラー: "+m,
   denied:"位置情報の許可がありません。ブラウザの設定でこのサイトの位置情報を許可してください。",
   unavail:"現在地を取得できません。端末の位置情報(GPS)をオンにしてください。",timeout:"位置情報がタイムアウトしました。窓の近くで再度お試しください。",
   from:"出発地",fromGps:"現在地",useMyLoc:"現在地から出発",locating:"現在地を取得中…",fromArea:a=>a+"（選択エリア）",
   s1:"行き方",s1btn:"公共交通の経路を探す",s1none:"公共交通の経路がありません。徒歩圏内の可能性があります。",
-  cors:"経路サービスが応答しませんでした。時間をおいて再度お試しください。",
+  cors:"現在ルートを表示できません。しばらくしてからもう一度お試しいただくか、下の NAVER Map / カカオマップをご利用ください。",
   min:"分",transfers:n=>"乗換"+n+"回",walk:"徒歩",fare:"運賃",stops:n=>n+"駅/停留所",
   handoff:"ナビを開く",naver:"NAVER Map",kakao:"Kakao Map",
   s2:"目的地周辺の飲食店",s2none:"1km以内に登録された飲食店はありません。",pick:"おすすめ",
@@ -380,12 +380,12 @@ T.zhs={...T.en,courseEyebrow:"步行路线",courseStats:(n,km,min)=>n+" 个地�
   needPos:"请使用我的位置或选择一个区域。",
   loading:"加载中…",none:"此范围内没有景点，请扩大范围。",found:n=>n+" 个地点，由近到远",
   guide:"开始导览",map:"地图",
-  netErr:"请求失败，请稍后再试。",apiErr:m=>"错误: "+m,
+  netErr:"无法加载信息。请检查网络后重试。",apiErr:m=>"错误: "+m,
   denied:"未获得位置权限。请在浏览器设置中允许本网站使用位置。",
   unavail:"无法获取位置。请确认手机定位(GPS)已开启。",timeout:"定位超时。请靠近窗户后再试。",
   from:"出发地",fromGps:"当前位置",useMyLoc:"从我的位置出发",locating:"正在定位…",fromArea:a=>a+"（所选区域）",
   s1:"如何前往",s1btn:"查找公共交通路线",s1none:"没有公共交通路线，目的地可能在步行范围内。",
-  cors:"路线服务没有响应，请稍后再试。",
+  cors:"暂时无法显示路线。请稍后再试，或使用下方的 NAVER 地图 / Kakao 地图。",
   min:"分钟",transfers:n=>"换乘 "+n+" 次",walk:"步行",fare:"票价",stops:n=>n+" 站",
   handoff:"打开导航",naver:"NAVER Map",kakao:"Kakao Map",
   s2:"目的地附近餐厅",s2none:"1公里内没有登记的餐厅。",pick:"推荐",
@@ -408,12 +408,12 @@ T.zht={...T.zhs,courseEyebrow:"步行路線",courseStats:(n,km,min)=>n+" 個地�
   needPos:"請使用我的位置或選擇一個區域。",
   loading:"載入中…",none:"此範圍內沒有景點，請擴大範圍。",found:n=>n+" 個地點，由近到遠",
   guide:"開始導覽",map:"地圖",
-  netErr:"請求失敗，請稍後再試。",apiErr:m=>"錯誤: "+m,
+  netErr:"無法載入資訊。請檢查網路後再試一次。",apiErr:m=>"錯誤: "+m,
   denied:"未取得位置權限。請在瀏覽器設定中允許本網站使用位置。",
   unavail:"無法取得位置。請確認手機定位(GPS)已開啟。",timeout:"定位逾時。請靠近窗戶後再試。",
   from:"出發地",fromGps:"目前位置",useMyLoc:"從我的位置出發",locating:"正在定位…",fromArea:a=>a+"（所選區域）",
   s1:"如何前往",s1btn:"查詢大眾運輸路線",s1none:"沒有大眾運輸路線，目的地可能在步行範圍內。",
-  cors:"路線服務沒有回應，請稍後再試。",
+  cors:"暫時無法顯示路線。請稍後再試，或使用下方的 NAVER 地圖 / Kakao 地圖。",
   min:"分鐘",transfers:n=>"轉乘 "+n+" 次",walk:"步行",fare:"票價",stops:n=>n+" 站",
   handoff:"開啟導航",
   s2:"目的地附近餐廳",s2none:"1公里內沒有登錄的餐廳。",pick:"推薦",
@@ -652,6 +652,7 @@ async function parseDataGo(res){
 }
 function tour(op,extra){return dataGo(SERVICE[lang],op,extra);}
 async function search(){
+  for(const n of document.querySelectorAll(".hikefar"))n.remove();
   show("apimsg","");
   renderCourseCard();
   if(cat==="hike"){const pos=areaPos()||gpsPos;searchHikes(pos);return;}
@@ -717,9 +718,10 @@ const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d=
  shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
  stay:'<path d="M3 18V7M3 14h18v4M21 14v-2.5a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11" r="1.8"/>',
  sport:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+ mountain:'<path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/>',
  pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'};
 const TYPE_OF={12:"sight",76:"sight",25:"sight",14:"culture",78:"culture",15:"festival",85:"festival",39:"food",82:"food",38:"shop",79:"shop",32:"stay",80:"stay",28:"sport",75:"sport"};
-function typeIcon(it){const k=it.pick?"food":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
+function typeIcon(it){const k=it.pick?"food":(it.lclsSystm3==="NA010100"||it.cat3==="A01010400")?"mountain":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
 const extraImg={};
 function moreImage(it){
   const id=String(it.contentid||"");if(!id||id.startsWith("pick:"))return Promise.resolve("");
@@ -880,19 +882,19 @@ async function loadFood(it,box){
 /* ---------- Hiking (data branch hikes/index.json, built by pipeline/build-hikes.mjs) ---------- */
 const HIKES_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/hikes/index.json";
 const HK={
- en:{eyebrow:"Hike by subway",count:n=>n+" mountains · nearest first",guide:"Hike guide",diff:{easy:"Easy",moderate:"Moderate",hard:"Hard"},shoes:{sneakers:"Sneakers are fine",boots:"Hiking boots recommended"},
+ en:{far:d=>"Subway hike guides cover the Seoul area (nearest: "+d+").",seoul:"Show Seoul hikes",nearMt:n=>n+(n===1?" mountain":" mountains")+" near here · official tourist info · nearest first",noMt:"No mountains listed near here.",eyebrow:"Hike by subway",count:n=>n+" mountains · nearest first",guide:"Hike guide",diff:{easy:"Easy",moderate:"Moderate",hard:"Hard"},shoes:{sneakers:"Sneakers are fine",boots:"Hiking boots recommended"},
   season:"Best time",s1:"Get to the station",s2:"From the exit to the trailhead",walkInfo:(m,min)=>"About "+m+" on foot, "+min+" min — shown on the map.",s3:"On the mountain",signs:"The map does not draw the trail: follow the trail signs on site. Numbers mark the main points.",s4:"Food near the trailhead",
   sunset:x=>"Sunset today: "+x,late:x=>"If you start now you may not be back down before sunset ("+x+"). Start earlier or turn back in time.",from:d=>d+" away",station:"Station",trail:"Trailhead",none:"Could not load the hiking guide. Check your connection.",sources:"Sources"},
- ko:{eyebrow:"지하철로 가는 산행",count:n=>"산 "+n+"곳 · 가까운 순",guide:"산행 안내",diff:{easy:"쉬움",moderate:"보통",hard:"어려움"},shoes:{sneakers:"운동화로 가능",boots:"등산화 권장"},
+ ko:{far:d=>"지하철 산행 안내는 서울·수도권 산입니다 (가장 가까운 곳: "+d+").",seoul:"서울 산행 보기",nearMt:n=>"이 근처 산 "+n+"곳 · 관광공사 정보 · 가까운 순",noMt:"이 근처에 등록된 산이 없습니다.",eyebrow:"지하철로 가는 산행",count:n=>"산 "+n+"곳 · 가까운 순",guide:"산행 안내",diff:{easy:"쉬움",moderate:"보통",hard:"어려움"},shoes:{sneakers:"운동화로 가능",boots:"등산화 권장"},
   season:"추천 시기",s1:"역까지 가기",s2:"출구에서 등산로 입구까지",walkInfo:(m,min)=>"걸어서 약 "+m+", "+min+"분 — 지도에 표시했습니다.",s3:"산에서",signs:"지도에 등산로 선은 그리지 않았습니다. 현장 이정표를 따르세요. 번호는 주요 지점입니다.",s4:"하산 후 입구 주변 음식점",
   sunset:x=>"오늘 일몰: "+x,late:x=>"지금 출발하면 일몰("+x+") 전에 하산하기 어려울 수 있습니다. 일찍 출발하거나 시간을 정해 되돌아오세요.",from:d=>"여기서 "+d,station:"역",trail:"입구",none:"산행 정보를 불러오지 못했습니다. 연결을 확인하세요.",sources:"출처"},
- ja:{eyebrow:"地下鉄で行く山歩き",count:n=>n+"の山 · 近い順",guide:"登山ガイド",diff:{easy:"やさしい",moderate:"ふつう",hard:"難しい"},shoes:{sneakers:"スニーカーでOK",boots:"登山靴がおすすめ"},
+ ja:{far:d=>"地下鉄で行く山歩きはソウル首都圏の山です（最寄り："+d+"）。",seoul:"ソウルの山を見る",nearMt:n=>"この近くの山 "+n+"か所・観光公社の情報・近い順",noMt:"この近くに登録された山はありません。",eyebrow:"地下鉄で行く山歩き",count:n=>n+"の山 · 近い順",guide:"登山ガイド",diff:{easy:"やさしい",moderate:"ふつう",hard:"難しい"},shoes:{sneakers:"スニーカーでOK",boots:"登山靴がおすすめ"},
   season:"おすすめの時期",s1:"駅まで",s2:"出口から登山口まで",walkInfo:(m,min)=>"徒歩約"+m+"、"+min+"分 — 地図に表示。",s3:"山の中で",signs:"地図には登山道を描いていません。現地の道標に従ってください。番号は主な地点です。",s4:"下山後、登山口近くの食事",
   sunset:x=>"今日の日の入り: "+x,late:x=>"今から登ると日の入り（"+x+"）までに下山できないかもしれません。早めに出発するか、時間を決めて引き返してください。",from:d=>"ここから"+d,station:"駅",trail:"登山口",none:"登山情報を読み込めませんでした。接続を確認してください。",sources:"出典"},
- zhs:{eyebrow:"乘地铁去爬山",count:n=>n+"座山 · 由近到远",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"较难"},shoes:{sneakers:"运动鞋即可",boots:"建议穿登山鞋"},
+ zhs:{far:d=>"地铁登山指南仅限首尔地区（最近："+d+"）。",seoul:"查看首尔登山",nearMt:n=>"附近的山 "+n+" 座 · 观光公社信息 · 由近到远",noMt:"附近没有登记的山。",eyebrow:"乘地铁去爬山",count:n=>n+"座山 · 由近到远",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"较难"},shoes:{sneakers:"运动鞋即可",boots:"建议穿登山鞋"},
   season:"推荐时节",s1:"前往车站",s2:"从出口到登山口",walkInfo:(m,min)=>"步行约"+m+"，"+min+"分钟 — 已在地图上标出。",s3:"山上",signs:"地图上没有画出登山道，请按现场路标行走。数字为主要地点。",s4:"下山后登山口附近的餐厅",
   sunset:x=>"今日日落："+x,late:x=>"现在出发可能无法在日落（"+x+"）前下山。请早点出发或按时折返。",from:d=>"距此"+d,station:"车站",trail:"登山口",none:"无法加载登山信息，请检查网络。",sources:"资料来源"},
- zht:{eyebrow:"搭捷運去爬山",count:n=>n+"座山 · 由近到遠",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"較難"},shoes:{sneakers:"運動鞋即可",boots:"建議穿登山鞋"},
+ zht:{far:d=>"地鐵登山指南僅限首爾地區（最近："+d+"）。",seoul:"查看首爾登山",nearMt:n=>"附近的山 "+n+" 座・觀光公社資訊・由近到遠",noMt:"附近沒有登記的山。",eyebrow:"搭捷運去爬山",count:n=>n+"座山 · 由近到遠",guide:"登山指南",diff:{easy:"容易",moderate:"中等",hard:"較難"},shoes:{sneakers:"運動鞋即可",boots:"建議穿登山鞋"},
   season:"推薦時節",s1:"前往車站",s2:"從出口到登山口",walkInfo:(m,min)=>"步行約"+m+"，"+min+"分鐘 — 已在地圖上標出。",s3:"山上",signs:"地圖上沒有畫出登山步道，請依現場路標行走。數字為主要地點。",s4:"下山後登山口附近的餐廳",
   sunset:x=>"今日日落："+x,late:x=>"現在出發可能無法在日落（"+x+"）前下山。請提早出發或按時折返。",from:d=>"距此"+d,station:"車站",trail:"登山口",none:"無法載入登山資訊，請檢查網路。",sources:"資料來源"}};
 const hk=k=>(HK[lang]||HK.en)[k];
@@ -923,6 +925,27 @@ async function searchHikes(pos){
   const ms=await loadHikes();
   if(!ms){$("count").textContent="";show("apimsg",hk("none"));return;}
   const rows=ms.map(m=>({m,d:pos?meters(pos.lat,pos.lng,m.station.lat,m.station.lng):null})).sort((a,b)=>pos?a.d-b.d:0);
+  for(const n of document.querySelectorAll(".hikefar"))n.remove();
+  // the subway hike guides are for the Seoul area; far from it, show the mountains KTO lists near here instead
+  if(pos&&rows.length&&rows[0].d>60000&&!searchHikes.showSeoul){
+    let items=[];
+    try{
+      const typeId=lang==="ko"?"12":"76";
+      items=await tour("locationBasedList2",{mapX:String(pos.lng),mapY:String(pos.lat),radius:"20000",contentTypeId:typeId,numOfRows:"200",pageNo:"1",arrange:"E"});
+      try{items=await withAreaList(items,pos,20000,typeId);}catch(e){}
+      // KTO's mountain class: new system lclsSystm3 NA010100 (자연 > 산), old system cat3 A01010400
+      const isMt=x=>x.lclsSystm3==="NA010100"||x.cat3==="A01010400";
+      items=items.filter(isMt);
+      for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
+    }catch(e){items=[];}
+    const note=el("div","meta hikefar",hk("far")(fmtD(rows[0].d)));
+    const more=el("button","ghost small",hk("seoul"));more.type="button";
+    more.onclick=()=>{searchHikes.showSeoul=true;searchHikes(pos).finally(()=>{searchHikes.showSeoul=false;});};
+    if(items.length){renderList(items);$("count").textContent=hk("nearMt")(items.length);}
+    else{lastItems=null;$("list").innerHTML="";$("count").textContent=hk("noMt");}
+    $("list").before(note);note.append(" ",more);
+    return;
+  }
   lastItems=null;$("list").innerHTML="";$("count").textContent=hk("count")(rows.length);
   for(const {m,d} of rows){
     const li=el("li");const info=el("div","info");
