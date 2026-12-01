@@ -79,3 +79,4 @@
 - 11/30 (dev only) S1: the guide sheet can be scrolled to its last line at every height (half/peek used to hide the bottom ~45% below the tab bar). W1: 'Whole route' map button appears only after the map is moved/zoomed by hand or Follow me is on; it hides again after any fit.
 - 11/30 production deploy #2 (sw tc-shell-v32): all dev fixes of the day; rollback branch backup-main-1130c.
 - 12/01 (dev only) H3: Hiking far from the Seoul subway hikes (nearest > 60 km): shows KTO mountains near the browse area (class NA010100 / A01010400, mountain icon) with a note and a 'Show Seoul hikes' button. Gyeongju Bulguksa: ko 토함산·낭산, en/ja Namsan.
+- 12/01 production deploy (sw tc-shell-v33): hiking far from Seoul (H3). Rollback: backup-main-1201.
