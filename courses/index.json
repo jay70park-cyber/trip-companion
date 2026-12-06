@@ -2,130 +2,6 @@
  "updated": "2026-12-02",
  "zones": [
   {
-   "id": "gojong",
-   "type": "story",
-   "areas": [
-    "gyeongbok",
-    "deoksu"
-   ],
-   "name": {
-    "en": "King Gojong's Escape: Agwan Pacheon Walk",
-    "ko": "고종의 길: 아관파천 스토리 코스",
-    "ja": "高宗の道：俄館播遷ストーリーコース",
-    "zhs": "高宗之路：俄馆播迁故事路线",
-    "zht": "高宗之路：俄館播遷故事路線"
-   },
-   "start": {
-    "lat": 37.57905,
-    "lng": 126.97395,
-    "label": {
-     "en": "Yeongchumun Gate (west gate of Gyeongbokgung)",
-     "ko": "경복궁 영추문(서문)",
-     "ja": "景福宮 迎秋門（西門）",
-     "zhs": "景福宫 迎秋门（西门）",
-     "zht": "景福宮 迎秋門（西門）"
-    }
-   },
-   "stops": 6,
-   "distanceM": 3857,
-   "durationMin": 125,
-   "updated": "2026-11-29",
-   "ai": false
-  },
-  {
-   "id": "oldamu_hongdae",
-   "type": "shop",
-   "areas": [
-    "hongdae"
-   ],
-   "preview": true,
-   "name": {
-    "en": "Olive Young · Daiso · Musinsa: Hongdae Shopping Walk",
-    "ko": "올다무 쇼핑 코스: 홍대",
-    "ja": "オリーブヤング・ダイソー・ムシンサ ショッピングコース：弘大",
-    "zhs": "Olive Young · 大创 · MUSINSA 购物路线：弘大",
-    "zht": "Olive Young · 大創 · MUSINSA 購物路線：弘大"
-   },
-   "start": {
-    "lat": 37.556066,
-    "lng": 126.923415,
-    "label": {
-     "en": "Hongik Univ. Station Exit 9",
-     "ko": "홍대입구역 9번 출구",
-     "ja": "弘大入口駅 9番出口",
-     "zhs": "弘大入口站 9号出口",
-     "zht": "弘大入口站 9號出口"
-    }
-   },
-   "stops": 3,
-   "distanceM": 786,
-   "durationMin": 100,
-   "updated": "2026-11-29",
-   "ai": false
-  },
-  {
-   "id": "oldamu_myeongdong",
-   "type": "shop",
-   "areas": [
-    "myeongdong"
-   ],
-   "preview": true,
-   "name": {
-    "en": "Olive Young · Daiso · Musinsa: Myeong-dong Shopping Walk",
-    "ko": "올다무 쇼핑 코스: 명동",
-    "ja": "オリーブヤング・ダイソー・ムシンサ ショッピングコース：明洞",
-    "zhs": "Olive Young · 大创 · MUSINSA 购物路线：明洞",
-    "zht": "Olive Young · 大創 · MUSINSA 購物路線：明洞"
-   },
-   "start": {
-    "lat": 37.561011,
-    "lng": 126.984993,
-    "label": {
-     "en": "Myeong-dong Station Exit 6",
-     "ko": "명동역 6번 출구",
-     "ja": "明洞駅 6番出口",
-     "zhs": "明洞站 6号出口",
-     "zht": "明洞站 6號出口"
-    }
-   },
-   "stops": 3,
-   "distanceM": 574,
-   "durationMin": 98,
-   "updated": "2026-11-29",
-   "ai": false
-  },
-  {
-   "id": "oldamu_seongsu",
-   "type": "shop",
-   "areas": [
-    "seongsu"
-   ],
-   "preview": true,
-   "name": {
-    "en": "Olive Young · Daiso · Musinsa: Seongsu Shopping Walk",
-    "ko": "올다무 쇼핑 코스: 성수",
-    "ja": "オリーブヤング・ダイソー・ムシンサ ショッピングコース：聖水",
-    "zhs": "Olive Young · 大创 · MUSINSA 购物路线：圣水",
-    "zht": "Olive Young · 大創 · MUSINSA 購物路線：聖水"
-   },
-   "start": {
-    "lat": 37.54443,
-    "lng": 127.057014,
-    "label": {
-     "en": "Seongsu Station Exit 3",
-     "ko": "성수역 3번 출구",
-     "ja": "聖水駅 3番出口",
-     "zhs": "圣水站 3号出口",
-     "zht": "聖水站 3號出口"
-    }
-   },
-   "stops": 3,
-   "distanceM": 1441,
-   "durationMin": 125,
-   "updated": "2026-11-29",
-   "ai": false
-  },
-  {
    "id": "hongdae",
    "type": "hot",
    "name": {
@@ -628,6 +504,161 @@
    "durationMin": 72,
    "updated": "2026-12-02",
    "ai": true
+  },
+  {
+   "id": "gojong",
+   "type": "story",
+   "areas": [
+    "gyeongbok",
+    "deoksu"
+   ],
+   "name": {
+    "en": "King Gojong's Escape: Agwan Pacheon Walk",
+    "ko": "고종의 길: 아관파천 스토리 코스",
+    "ja": "高宗の道：俄館播遷ストーリーコース",
+    "zhs": "高宗之路：俄馆播迁故事路线",
+    "zht": "高宗之路：俄館播遷故事路線"
+   },
+   "start": {
+    "lat": 37.57905,
+    "lng": 126.97395,
+    "label": {
+     "en": "Yeongchumun Gate (west gate of Gyeongbokgung)",
+     "ko": "경복궁 영추문(서문)",
+     "ja": "景福宮 迎秋門（西門）",
+     "zhs": "景福宫 迎秋门（西门）",
+     "zht": "景福宮 迎秋門（西門）"
+    }
+   },
+   "stops": 6,
+   "distanceM": 3857,
+   "durationMin": 125,
+   "updated": "2026-12-06",
+   "ai": false
+  },
+  {
+   "id": "dongmyo_vintage",
+   "type": "shop",
+   "areas": [
+    "ddp"
+   ],
+   "preview": true,
+   "name": {
+    "en": "Dongmyo Vintage & Flea Market Walk",
+    "ko": "동묘 빈티지·벼룩시장 코스",
+    "ja": "東廟ヴィンテージ＆蚤の市コース",
+    "zhs": "东庙古着与跳蚤市场路线",
+    "zht": "東廟古著與跳蚤市場路線"
+   },
+   "start": {
+    "lat": 37.571871,
+    "lng": 127.012157,
+    "label": {
+     "en": "Dongdaemun Station Exit 4 (Line 1)",
+     "ko": "동대문역 4번 출구 (1호선)",
+     "ja": "東大門駅 4番出口（1号線）",
+     "zhs": "东大门站 4号出口（1号线）",
+     "zht": "東大門站 4號出口（1號線）"
+    }
+   },
+   "stops": 4,
+   "distanceM": 1743,
+   "durationMin": 143,
+   "updated": "2026-12-06",
+   "ai": false
+  },
+  {
+   "id": "oldamu_hongdae",
+   "type": "shop",
+   "areas": [
+    "hongdae"
+   ],
+   "preview": true,
+   "name": {
+    "en": "Olive Young · Daiso · Musinsa: Hongdae Shopping Walk",
+    "ko": "올다무 쇼핑 코스: 홍대",
+    "ja": "オリーブヤング・ダイソー・ムシンサ ショッピングコース：弘大",
+    "zhs": "Olive Young · 大创 · MUSINSA 购物路线：弘大",
+    "zht": "Olive Young · 大創 · MUSINSA 購物路線：弘大"
+   },
+   "start": {
+    "lat": 37.556066,
+    "lng": 126.923415,
+    "label": {
+     "en": "Hongik Univ. Station Exit 9",
+     "ko": "홍대입구역 9번 출구",
+     "ja": "弘大入口駅 9番出口",
+     "zhs": "弘大入口站 9号出口",
+     "zht": "弘大入口站 9號出口"
+    }
+   },
+   "stops": 3,
+   "distanceM": 786,
+   "durationMin": 100,
+   "updated": "2026-12-06",
+   "ai": false
+  },
+  {
+   "id": "oldamu_myeongdong",
+   "type": "shop",
+   "areas": [
+    "myeongdong"
+   ],
+   "preview": true,
+   "name": {
+    "en": "Olive Young · Daiso · Musinsa: Myeong-dong Shopping Walk",
+    "ko": "올다무 쇼핑 코스: 명동",
+    "ja": "オリーブヤング・ダイソー・ムシンサ ショッピングコース：明洞",
+    "zhs": "Olive Young · 大创 · MUSINSA 购物路线：明洞",
+    "zht": "Olive Young · 大創 · MUSINSA 購物路線：明洞"
+   },
+   "start": {
+    "lat": 37.561011,
+    "lng": 126.984993,
+    "label": {
+     "en": "Myeong-dong Station Exit 6",
+     "ko": "명동역 6번 출구",
+     "ja": "明洞駅 6番出口",
+     "zhs": "明洞站 6号出口",
+     "zht": "明洞站 6號出口"
+    }
+   },
+   "stops": 3,
+   "distanceM": 574,
+   "durationMin": 98,
+   "updated": "2026-12-06",
+   "ai": false
+  },
+  {
+   "id": "oldamu_seongsu",
+   "type": "shop",
+   "areas": [
+    "seongsu"
+   ],
+   "preview": true,
+   "name": {
+    "en": "Olive Young · Daiso · Musinsa: Seongsu Shopping Walk",
+    "ko": "올다무 쇼핑 코스: 성수",
+    "ja": "オリーブヤング・ダイソー・ムシンサ ショッピングコース：聖水",
+    "zhs": "Olive Young · 大创 · MUSINSA 购物路线：圣水",
+    "zht": "Olive Young · 大創 · MUSINSA 購物路線：聖水"
+   },
+   "start": {
+    "lat": 37.54443,
+    "lng": 127.057014,
+    "label": {
+     "en": "Seongsu Station Exit 3",
+     "ko": "성수역 3번 출구",
+     "ja": "聖水駅 3番出口",
+     "zhs": "圣水站 3号出口",
+     "zht": "聖水站 3號出口"
+    }
+   },
+   "stops": 3,
+   "distanceM": 1441,
+   "durationMin": 125,
+   "updated": "2026-12-06",
+   "ai": false
   }
  ],
  "failed": {
