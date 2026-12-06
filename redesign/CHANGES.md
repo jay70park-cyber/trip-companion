@@ -84,3 +84,4 @@
 - 12/02 E1: error texts no longer say "tell Claude this message" — friendly retry wording in 5 languages (netErr, TMAP route error).
 - 12/02 production deploy (sw tc-shell-v34). Rollback: backup-main-1202.
 - 12/06 (dev only) O1: Odii stories without a recording (e.g. 동국사, ko) get a 🔊 Listen button that reads the script with the phone's voice (same player/mini player as walking courses), with a note in 5 languages. Not offered when the script is an English fallback for zh.
+- 12/06 production deploy (sw tc-shell-v35): Odii phone-voice fallback (O1). Rollback: backup-main-1206.
