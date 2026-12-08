@@ -313,7 +313,7 @@ const T={
   netErr:"Could not load this information. Check your connection and try again.",apiErr:m=>"Error: "+m,
   denied:"Location permission was denied. Allow location for this site in the browser settings.",
   unavail:"Location unavailable. Check that location (GPS) is on.",timeout:"Location timed out. Try again near a window.",
-  from:"From",fromGps:"your current location",useMyLoc:"Use my location",locating:"Finding your location…",fromArea:a=>a+" (browse area)",
+  from:"From",fromGps:"your current location",useMyLoc:"Use my location",areaDist:d=>d+" from area centre",youDist:d=>d+" from you",straight:(d,m)=>"Straight-line distance from the start: "+d+(m?" · about "+m+" min on foot":" · tap “Find public transport” for the travel time"),locating:"Finding your location…",fromArea:a=>a+" (browse area)",
   s1:"Getting there",s1btn:"Find public transport",s1none:"No public transport route. The place may be within walking distance.",
   needT:"Enter your TMAP appKey (bottom of the page) to see routes.",cors:"Routes are not available right now. Please try again later, or use NAVER Map / Kakao Map below.",
   min:"min",transfers:n=>n+" transfer"+(n===1?"":"s"),walk:"walk",fare:"fare",stops:n=>n+" stops",
@@ -335,7 +335,7 @@ const T={
   netErr:"정보를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.",apiErr:m=>"오류: "+m,
   denied:"위치 권한이 거부되었습니다. 브라우저 설정에서 이 사이트의 위치를 허용하세요.",
   unavail:"위치를 찾을 수 없습니다. 휴대폰 위치(GPS)를 켜세요.",timeout:"위치 응답 시간 초과. 창가에서 다시 시도하세요.",
-  from:"출발",fromGps:"현재 내 위치",useMyLoc:"내 위치에서 출발",locating:"위치 찾는 중…",fromArea:a=>a+" (둘러보기 지역)",
+  from:"출발",fromGps:"현재 내 위치",useMyLoc:"내 위치에서 출발",areaDist:d=>"지역 기준 "+d,youDist:d=>"내 위치에서 "+d,straight:(d,m)=>"출발지에서 직선거리 "+d+(m?" · 걸어서 약 "+m+"분":" · 걸리는 시간은 ‘대중교통 경로 찾기’로 확인"),locating:"위치 찾는 중…",fromArea:a=>a+" (둘러보기 지역)",
   s1:"가는 방법",s1btn:"대중교통 경로 찾기",s1none:"대중교통 경로가 없습니다. 걸어갈 수 있는 거리일 수 있습니다.",
   needT:"경로를 보려면 TMAP appKey를 입력하세요 (페이지 맨 아래).",cors:"지금은 경로를 불러올 수 없습니다. 잠시 후 다시 시도하거나 아래 네이버 지도·카카오맵을 이용해 주세요.",
   min:"분",transfers:n=>"환승 "+n+"회",walk:"도보",fare:"요금",stops:n=>n+"개 정류장",
@@ -355,7 +355,7 @@ T.ja={...T.en,courseEyebrow:"散策コース",courseStats:(n,km,min)=>n+"か所 
   netErr:"情報を読み込めませんでした。接続を確認して、もう一度お試しください。",apiErr:m=>"エラー: "+m,
   denied:"位置情報の許可がありません。ブラウザの設定でこのサイトの位置情報を許可してください。",
   unavail:"現在地を取得できません。端末の位置情報(GPS)をオンにしてください。",timeout:"位置情報がタイムアウトしました。窓の近くで再度お試しください。",
-  from:"出発地",fromGps:"現在地",useMyLoc:"現在地から出発",locating:"現在地を取得中…",fromArea:a=>a+"（選択エリア）",
+  from:"出発地",fromGps:"現在地",useMyLoc:"現在地から出発",areaDist:d=>"エリア中心から"+d,youDist:d=>"現在地から"+d,straight:(d,m)=>"出発地から直線距離 "+d+(m?" · 徒歩約"+m+"分":" · 所要時間は下の公共交通検索で確認"),locating:"現在地を取得中…",fromArea:a=>a+"（選択エリア）",
   s1:"行き方",s1btn:"公共交通の経路を探す",s1none:"公共交通の経路がありません。徒歩圏内の可能性があります。",
   cors:"現在ルートを表示できません。しばらくしてからもう一度お試しいただくか、下の NAVER Map / カカオマップをご利用ください。",
   min:"分",transfers:n=>"乗換"+n+"回",walk:"徒歩",fare:"運賃",stops:n=>n+"駅/停留所",
@@ -383,7 +383,7 @@ T.zhs={...T.en,courseEyebrow:"步行路线",courseStats:(n,km,min)=>n+" 个地�
   netErr:"无法加载信息。请检查网络后重试。",apiErr:m=>"错误: "+m,
   denied:"未获得位置权限。请在浏览器设置中允许本网站使用位置。",
   unavail:"无法获取位置。请确认手机定位(GPS)已开启。",timeout:"定位超时。请靠近窗户后再试。",
-  from:"出发地",fromGps:"当前位置",useMyLoc:"从我的位置出发",locating:"正在定位…",fromArea:a=>a+"（所选区域）",
+  from:"出发地",fromGps:"当前位置",useMyLoc:"从我的位置出发",areaDist:d=>"距区域中心"+d,youDist:d=>"距你"+d,straight:(d,m)=>"距出发地直线 "+d+(m?" · 步行约"+m+"分钟":" · 用时请点下方“查找公共交通”"),locating:"正在定位…",fromArea:a=>a+"（所选区域）",
   s1:"如何前往",s1btn:"查找公共交通路线",s1none:"没有公共交通路线，目的地可能在步行范围内。",
   cors:"暂时无法显示路线。请稍后再试，或使用下方的 NAVER 地图 / Kakao 地图。",
   min:"分钟",transfers:n=>"换乘 "+n+" 次",walk:"步行",fare:"票价",stops:n=>n+" 站",
@@ -411,7 +411,7 @@ T.zht={...T.zhs,courseEyebrow:"步行路線",courseStats:(n,km,min)=>n+" 個地�
   netErr:"無法載入資訊。請檢查網路後再試一次。",apiErr:m=>"錯誤: "+m,
   denied:"未取得位置權限。請在瀏覽器設定中允許本網站使用位置。",
   unavail:"無法取得位置。請確認手機定位(GPS)已開啟。",timeout:"定位逾時。請靠近窗戶後再試。",
-  from:"出發地",fromGps:"目前位置",useMyLoc:"從我的位置出發",locating:"正在定位…",fromArea:a=>a+"（所選區域）",
+  from:"出發地",fromGps:"目前位置",useMyLoc:"從我的位置出發",areaDist:d=>"距區域中心"+d,youDist:d=>"距你"+d,straight:(d,m)=>"距出發地直線 "+d+(m?" · 步行約"+m+"分鐘":" · 用時請點下方「查找公共交通」"),locating:"正在定位…",fromArea:a=>a+"（所選區域）",
   s1:"如何前往",s1btn:"查詢大眾運輸路線",s1none:"沒有大眾運輸路線，目的地可能在步行範圍內。",
   cors:"暫時無法顯示路線。請稍後再試，或使用下方的 NAVER 地圖 / Kakao 地圖。",
   min:"分鐘",transfers:n=>"轉乘 "+n+" 次",walk:"步行",fare:"票價",stops:n=>n+" 站",
@@ -609,6 +609,7 @@ $("gps").onclick=()=>{
   watchId=navigator.geolocation.watchPosition(p=>{
     gpsPos={lat:p.coords.latitude,lng:p.coords.longitude};gpsState="live";renderStatus();
     for(const f of gpsWaiters.splice(0)){try{f();}catch(e){}}
+    fillYouDist();
     $("coords").textContent=gpsPos.lat.toFixed(6)+", "+gpsPos.lng.toFixed(6);
     $("acc").textContent=t("acc")(Math.round(p.coords.accuracy));
     updateMe(gpsPos,p.coords.accuracy);
@@ -752,15 +753,22 @@ function mergePicks(near,items){
   const taken=new Set();for(const x of near)for(const k of Object.values(x.pick.name||{}))taken.add(normName(k));
   return near.concat(items.filter(it=>!taken.has(normName(it.title)))).sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0));
 }
+function fillYouDist(){if(!gpsPos)return;for(const s of document.querySelectorAll("#list .you")){const d=meters(gpsPos.lat,gpsPos.lng,+s.dataset.lat,+s.dataset.lng);if(isFinite(d))s.textContent=t("youDist")(fmtD(d));}}
 function renderList(items){
+  setTimeout(()=>{fillYouDist();if(!gpsPos&&areaId!=="gps"&&watchId===null&&hasConsent()&&navigator.geolocation&&window.isSecureContext)$("gps").click();},0);
   $("list").innerHTML="";$("count").textContent=items.length?t("found")(items.length):t("none");
   for(const it of items){
     const li=el("li");
     const info=el("div","info");
     const m2=parseFloat(it.dist);
-    const addr=el("div","a");if(!isNaN(m2))addr.append(el("span","d",fmtD(m2)));addr.append(document.createTextNode([it.addr1,it.addr2].filter(Boolean).join(" ")));
+    const addr=el("div","a");addr.append(document.createTextNode([it.addr1,it.addr2].filter(Boolean).join(" ")));
+    // distance line: near me → "120 m"; browsing an area → "area centre 120 m · from you 23 km"
+    const dl=el("div","dl");
+    if(!isNaN(m2))dl.append(el("span","d",areaId==="gps"?fmtD(m2):t("areaDist")(fmtD(m2))));
+    if(areaId!=="gps"){const you=el("span","you");you.dataset.lat=it.mapy;you.dataset.lng=it.mapx;dl.append(you);}
+    if(dl.childNodes.length)info.append(dl);
     const tt=el("div","t");if(it.pick)tt.append(el("span","badge","★ "+t("pick")));tt.append(document.createTextNode(it.title||""));
-    info.append(tt,addr);
+    info.insertBefore(tt,info.firstChild);info.append(addr);
     if(it.pick){const pm=[pickTxt(it.pick.menu),pickTxt(it.pick.text)].filter(Boolean).join(" · ");if(pm)info.append(el("div","pm",pm));}
     const acts=el("div","acts");
     const g=el("button","small",t("guide"));g.type="button";g.onclick=()=>openGuide(it);
@@ -783,6 +791,9 @@ function openGuide(it){
   g.append(el("h2",null,it.title||""),el("div","meta",[it.addr1,it.addr2].filter(Boolean).join(" ")));
   let o=origin();
   const fromLine=el("div","meta",t("from")+": "+(gpsPos?t("fromGps"):t("fromArea")(areaName())));g.append(fromLine);
+  const distLine=el("div","meta distline");g.append(distLine);
+  const drawDist=()=>{const d=meters(o.lat,o.lng,+it.mapy,+it.mapx);if(!isFinite(d)){distLine.hidden=true;return;}
+    distLine.hidden=false;distLine.textContent=t("straight")(fmtD(d),d<=1500?Math.max(1,Math.round(d*1.3/75)):0);};drawDist();
   const mapBox=el("div");mapBox.id="map";g.append(mapBox);
   const tools=el("div","maptools");
   const fb=el("button","small",t("followOn"));fb.type="button";fb.id="followBtn";
@@ -815,7 +826,7 @@ function openGuide(it){
     const toGps=()=>{if(current!==it||!gpsPos)return;o={lat:gpsPos.lat,lng:gpsPos.lng};
       fromLine.textContent=t("from")+": "+t("fromGps");r1.innerHTML="";
       nv.href="nmap://route/public?slat="+o.lat+"&slng="+o.lng+"&dlat="+it.mapy+"&dlng="+it.mapx+"&dname="+encodeURIComponent(it.title||"")+"&appname=netlify.tripcompanion";
-      drawS3();setOriginLL(o);};
+      drawS3();drawDist();setOriginLL(o);};
     gpsWaiters.push(toGps);
     {const ub=el("button","ghost small",t("useMyLoc"));ub.type="button";ub.style.marginLeft="8px";
       const note=el("div","meta");note.hidden=true;fromLine.after(note);

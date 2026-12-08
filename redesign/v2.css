@@ -163,3 +163,10 @@ body.sheet-open #consent:not([hidden]){position:fixed;left:12px;right:12px;top:7
 .fbbtn{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
 footer.foot .fbbtn{margin:0 0 10px;font-size:14px}
 .fbwrap{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+/* 12/09: list distance line (area centre · from you) and guide straight-line distance */
+ol.places>li .dl{font-size:12.5px;line-height:1.35;color:var(--muted)}
+ol.places>li .dl .d{color:var(--jade);font-weight:700;margin-right:6px}
+ol.places>li .dl .you:empty{display:none}
+ol.places>li .dl .you::before{content:"· ";}
+.distline{font-weight:600;color:var(--ink,inherit)}
+ol.places>li .dl .d,ol.places>li .dl .you{white-space:nowrap}

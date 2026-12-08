@@ -86,3 +86,4 @@
 - 12/06 (dev only) O1: Odii stories without a recording (e.g. 동국사, ko) get a 🔊 Listen button that reads the script with the phone's voice (same player/mini player as walking courses), with a note in 5 languages. Not offered when the script is an English fallback for zh.
 - 12/06 production deploy (sw tc-shell-v35): Odii phone-voice fallback (O1). Rollback: backup-main-1206.
 - 12/06 C1: new shopping walk 'dongmyo_vintage' (preview → dev only): Changsin-dong toy street → Dongmyo Shrine → Dongmyo Flea Market → Seoul Folk Flea Market; hand-written 5-language text with sources.
+- 12/09 (dev only) D6: list in 'choose a place' mode labels the distance ('지역 기준 188 m') and adds the distance from you once GPS is known ('내 위치에서 2.1 km'); guide shows the straight-line distance from the start (+ walking minutes when ≤1.5 km), updated when the GPS start arrives.
