@@ -317,7 +317,7 @@ const T={
   s1:"Getting there",s1btn:"Find public transport",s1none:"No public transport route. The place may be within walking distance.",
   needT:"Enter your TMAP appKey (bottom of the page) to see routes.",cors:"Routes are not available right now. Please try again later, or use NAVER Map / Kakao Map below.",
   min:"min",transfers:n=>n+" transfer"+(n===1?"":"s"),walk:"walk",fare:"fare",stops:n=>n+" stops",
-  handoff:"Navigate step by step in",naver:"Naver Map",kakao:"Kakao Map",
+  handoff:"Navigate step by step in",naver:"Naver Map",kakao:"Kakao Map",google:"Google Maps",
   s2:"Food near the destination",s2none:"No listed restaurants within 1 km.",pick:"Local pick",
   s3:"Walking route",s3btn:"Show walking directions",s3far:"You are more than 3 km away. Walking directions appear when you get closer.",
   s4:"About this place",s4none:"No description available yet.",
@@ -339,7 +339,7 @@ const T={
   s1:"가는 방법",s1btn:"대중교통 경로 찾기",s1none:"대중교통 경로가 없습니다. 걸어갈 수 있는 거리일 수 있습니다.",
   needT:"경로를 보려면 TMAP appKey를 입력하세요 (페이지 맨 아래).",cors:"지금은 경로를 불러올 수 없습니다. 잠시 후 다시 시도하거나 아래 네이버 지도·카카오맵을 이용해 주세요.",
   min:"분",transfers:n=>"환승 "+n+"회",walk:"도보",fare:"요금",stops:n=>n+"개 정류장",
-  handoff:"단계별 길안내 열기",naver:"네이버지도",kakao:"카카오맵",
+  handoff:"단계별 길안내 열기",naver:"네이버지도",kakao:"카카오맵",google:"구글 지도",
   s2:"도착지 주변 식당",s2none:"1km 안에 등록된 식당이 없습니다.",pick:"추천",
   s3:"도보 동선",s3btn:"도보 경로 보기",s3far:"3km 이상 떨어져 있습니다. 가까워지면 도보 경로가 표시됩니다.",
   s4:"장소 소개",s4none:"아직 소개 글이 없습니다.",
@@ -359,7 +359,7 @@ T.ja={...T.en,courseEyebrow:"散策コース",courseStats:(n,km,min)=>n+"か所 
   s1:"行き方",s1btn:"公共交通の経路を探す",s1none:"公共交通の経路がありません。徒歩圏内の可能性があります。",
   cors:"現在ルートを表示できません。しばらくしてからもう一度お試しいただくか、下の NAVER Map / カカオマップをご利用ください。",
   min:"分",transfers:n=>"乗換"+n+"回",walk:"徒歩",fare:"運賃",stops:n=>n+"駅/停留所",
-  handoff:"ナビを開く",naver:"NAVER Map",kakao:"Kakao Map",
+  handoff:"ナビを開く",naver:"NAVER Map",kakao:"Kakao Map",google:"Google マップ",
   s2:"目的地周辺の飲食店",s2none:"1km以内に登録された飲食店はありません。",pick:"おすすめ",
   s3:"徒歩ルート",s3btn:"徒歩ルートを表示",s3far:"3km以上離れています。近づくと徒歩ルートが表示されます。",
   s4:"スポット紹介",s4none:"紹介文はまだありません。",
@@ -387,7 +387,7 @@ T.zhs={...T.en,courseEyebrow:"步行路线",courseStats:(n,km,min)=>n+" 个地�
   s1:"如何前往",s1btn:"查找公共交通路线",s1none:"没有公共交通路线，目的地可能在步行范围内。",
   cors:"暂时无法显示路线。请稍后再试，或使用下方的 NAVER 地图 / Kakao 地图。",
   min:"分钟",transfers:n=>"换乘 "+n+" 次",walk:"步行",fare:"票价",stops:n=>n+" 站",
-  handoff:"打开导航",naver:"NAVER Map",kakao:"Kakao Map",
+  handoff:"打开导航",naver:"NAVER Map",kakao:"Kakao Map",google:"Google 地图",
   s2:"目的地附近餐厅",s2none:"1公里内没有登记的餐厅。",pick:"推荐",
   s3:"步行路线",s3btn:"显示步行路线",s3far:"距离超过3公里，靠近后会显示步行路线。",
   s4:"景点介绍",s4none:"暂无介绍。",
@@ -415,7 +415,7 @@ T.zht={...T.zhs,courseEyebrow:"步行路線",courseStats:(n,km,min)=>n+" 個地�
   s1:"如何前往",s1btn:"查詢大眾運輸路線",s1none:"沒有大眾運輸路線，目的地可能在步行範圍內。",
   cors:"暫時無法顯示路線。請稍後再試，或使用下方的 NAVER 地圖 / Kakao 地圖。",
   min:"分鐘",transfers:n=>"轉乘 "+n+" 次",walk:"步行",fare:"票價",stops:n=>n+" 站",
-  handoff:"開啟導航",
+  handoff:"開啟導航",google:"Google 地圖",
   s2:"目的地附近餐廳",s2none:"1公里內沒有登錄的餐廳。",pick:"推薦",
   s3:"步行路線",s3btn:"顯示步行路線",s3far:"距離超過3公里，靠近後會顯示步行路線。",
   s4:"景點介紹",s4none:"暫無介紹。",
@@ -710,6 +710,24 @@ function isTemple(it){
   const ko=(ttl.match(/\(([^)]*[\uac00-\ud7a3][^)]*)\)\s*$/)||[,ttl])[1].trim();
   return /(사|암|사찰|선원)(\s*\([^)]*\))?$/.test(ko)&&!/(회사|대사관|공사|기념사|신문사|출판사|여행사|검사|조사)$/.test(ko);
 }
+/* Hand-off to map apps. Google Maps opens by plain https link (app if installed, else browser).
+   NAVER Map has only an app link: on Android use an intent with a browser fallback, elsewhere try the app and fall back after 1.5 s. */
+const GOOGLE_WALK_KR=false;   // turn on when Google Maps launches walking turn-by-turn in Korea → short trips open in walking mode
+function gmapUrl(o,d){const mode=GOOGLE_WALK_KR&&o&&meters(o.lat,o.lng,+d.lat,+d.lng)<=1500?"walking":"transit";
+  return "https://www.google.com/maps/dir/?api=1"+(o?"&origin="+o.lat+","+o.lng:"")+"&destination="+d.lat+","+d.lng+"&travelmode="+mode;}
+function nmapUrl(o,d,name){return "nmap://route/public?"+(o?"slat="+o.lat+"&slng="+o.lng+"&":"")+"dlat="+d.lat+"&dlng="+d.lng+"&dname="+encodeURIComponent(name||"")+"&appname=netlify.tripcompanion";}
+function openNaver(o,d,name){const app=nmapUrl(o,d,name),fb=gmapUrl(o,d);
+  if(/Android/i.test(navigator.userAgent)){location.href="intent://"+app.slice("nmap://".length)+"#Intent;scheme=nmap;package=com.nhn.android.nmap;S.browser_fallback_url="+encodeURIComponent(fb)+";end";return;}
+  const t0=Date.now();location.href=app;setTimeout(()=>{if(document.visibilityState==="visible"&&Date.now()-t0<4000)location.href=fb;},1500);}
+/* the row of hand-off buttons; getO() gives the current start (may wait for GPS). Foreign-language screens put Google first. */
+function handoffRow(getO,d,name){
+  const row=el("div","row");row.append(el("span","meta",t("handoff")+":"));
+  const nv=el("a","btn ghost small",t("naver"));nv.href="#";nv.onclick=async e=>{e.preventDefault();openNaver(await getO(),d,name);};
+  const kk=el("a","btn ghost small",t("kakao"));kk.href="https://map.kakao.com/link/to/"+encodeURIComponent(name||"")+","+d.lat+","+d.lng;kk.target="_blank";kk.rel="noopener";
+  const gg=el("a","btn ghost small",t("google"));gg.href=gmapUrl(null,d);gg.target="_blank";gg.rel="noopener";
+  gg.onclick=async e=>{e.preventDefault();const u=gmapUrl(await getO(),d);const w=window.open(u,"_blank");if(w)try{w.opener=null;}catch(x){}else location.href=u;};
+  if(lang==="ko")row.append(nv,kk,gg);else row.append(gg,nv,kk);
+  return row;}
 function kakaoLink(it){return "https://map.kakao.com/link/map/"+encodeURIComponent(it.title||"")+","+it.mapy+","+it.mapx;}
 /* No photo in the list item: show a type icon, then (when the card scrolls into view) try KTO's extra photos (detailImage2). */
 const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d="M6.5 9.5v8M10.5 9.5v8M13.5 9.5v8M17.5 9.5v8"/><path d="M4 20h16"/>',
@@ -804,11 +822,7 @@ function openGuide(it){
 
   const s1=step(1,t("s1"));const b1=el("button",null,t("s1btn"));b1.type="button";s1.body.append(b1);
   const r1=el("div");s1.body.append(r1);b1.onclick=()=>{b1.disabled=true;loadTransit(it,o,r1).finally(()=>b1.disabled=false);};
-  const hand=el("div","row");hand.append(el("span","meta",t("handoff")+":"));
-  const nv=el("a","btn ghost small",t("naver"));
-  nv.href="nmap://route/public?slat="+o.lat+"&slng="+o.lng+"&dlat="+it.mapy+"&dlng="+it.mapx+"&dname="+encodeURIComponent(it.title||"")+"&appname=netlify.tripcompanion";
-  const kk=el("a","btn ghost small",t("kakao"));kk.href="https://map.kakao.com/link/to/"+encodeURIComponent(it.title||"")+","+it.mapy+","+it.mapx;kk.target="_blank";kk.rel="noopener";
-  hand.append(nv,kk);s1.body.append(hand);
+  const hand=handoffRow(async()=>o,{lat:+it.mapy,lng:+it.mapx},it.title);s1.body.append(hand);
 
   const s2=step(2,t("s2"));const r2=el("div","loading",t("loading"));s2.body.append(r2);
   const s3=step(3,t("s3"));const r3=el("div");
@@ -825,7 +839,6 @@ function openGuide(it){
   if(!gpsPos&&navigator.geolocation&&window.isSecureContext){
     const toGps=()=>{if(current!==it||!gpsPos)return;o={lat:gpsPos.lat,lng:gpsPos.lng};
       fromLine.textContent=t("from")+": "+t("fromGps");r1.innerHTML="";
-      nv.href="nmap://route/public?slat="+o.lat+"&slng="+o.lng+"&dlat="+it.mapy+"&dlng="+it.mapx+"&dname="+encodeURIComponent(it.title||"")+"&appname=netlify.tripcompanion";
       drawS3();drawDist();setOriginLL(o);};
     gpsWaiters.push(toGps);
     {const ub=el("button","ghost small",t("useMyLoc"));ub.type="button";ub.style.marginLeft="8px";
@@ -1011,11 +1024,7 @@ async function openHike(m){
   const b1=el("button",null,t("s1btn"));b1.type="button";s1.body.append(b1);
   b1.onclick=async()=>{b1.disabled=true;try{const o=await freshOrigin();setFrom();if(!o){show("gpsmsg",t("needPos"));return;}await loadTransit(st,o,r1);}finally{b1.disabled=false;}};
   s1.body.append(r1);
-  const hand=el("div","row");hand.append(el("span","meta",t("handoff")+":"));
-  const nv=el("a","btn ghost small",t("naver"));nv.href="#";
-  nv.onclick=async e=>{e.preventDefault();const o=await freshOrigin();setFrom();const q=o?"slat="+o.lat+"&slng="+o.lng+"&":"";location.href="nmap://route/public?"+q+"dlat="+st.mapy+"&dlng="+st.mapx+"&dname="+encodeURIComponent(st.title)+"&appname=netlify.tripcompanion";};
-  const kk=el("a","btn ghost small",t("kakao"));kk.href="https://map.kakao.com/link/to/"+encodeURIComponent(st.title)+","+st.mapy+","+st.mapx;kk.target="_blank";kk.rel="noopener";
-  hand.append(nv,kk);s1.body.append(hand);
+  const hand=handoffRow(async()=>{const o=await freshOrigin();setFrom();return o;},{lat:+st.mapy,lng:+st.mapx},st.title);s1.body.append(hand);
   // 2. exit → trailhead
   const s2=step(2,hk("s2"));s2.body.append(el("div","t","🥾 "+L10(m.trailhead.label)));
   if(m.transfer)s2.body.append(el("p",null,"🚌 "+L10(m.transfer)));

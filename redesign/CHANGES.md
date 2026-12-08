@@ -87,3 +87,4 @@
 - 12/06 production deploy (sw tc-shell-v35): Odii phone-voice fallback (O1). Rollback: backup-main-1206.
 - 12/06 C1: new shopping walk 'dongmyo_vintage' (preview → dev only): Changsin-dong toy street → Dongmyo Shrine → Dongmyo Flea Market → Seoul Folk Flea Market; hand-written 5-language text with sources.
 - 12/09 (dev only) D6: list in 'choose a place' mode labels the distance ('지역 기준 188 m') and adds the distance from you once GPS is known ('내 위치에서 2.1 km'); guide shows the straight-line distance from the start (+ walking minutes when ≤1.5 km), updated when the GPS start arrives.
+- 12/09 (dev only) G1: hand-off row gets a Google Maps button (transit; walking mode for ≤1.5 km once GOOGLE_WALK_KR is switched on). Foreign-language screens: Google → Naver → Kakao; Korean: Naver → Kakao → Google. NAVER button no longer dead without the app: Android intent with browser fallback to Google Maps, other phones fall back after 1.5 s. Same row on hike station steps.
