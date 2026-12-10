@@ -1,6 +1,9 @@
 name: Diagnose KTO overview coverage (helper)
 on:
   workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ["pipeline/diag-codes.mjs"]
 permissions:
   contents: read
 jobs:
@@ -14,4 +17,4 @@ jobs:
           node-version: "20"
       - env:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
-        run: node pipeline/diag-overview.mjs
+        run: node pipeline/diag-codes.mjs
