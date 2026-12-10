@@ -91,3 +91,4 @@
 - 12/09 production deploy (sw tc-shell-v36): distances (D6), Google Maps hand-off + NAVER fallback (G1); shopping walks released (preview removed): dongmyo_vintage, oldamu_seongsu, oldamu_hongdae, oldamu_myeongdong. Rollback: backup-main-1209.
 - 12/10 (dev only) S2: 'Near me / Choose a place' tabs stay on one line: no break inside a word, text shrinks to fit (min 12 px), the icon is dropped before going smaller; tab widths 0.9:1.1; Japanese label shortened to 'エリア・場所選択'.
 - 12/11 (dev only) F2: browsing an area with 'All': the chosen place comes first (KTO entry with the same name, else a card for the area point) with a 'Selected place' badge and the distance from you; the other places say 'N m from <place>' (short).
+- 12/11 production deploy (sw tc-shell-v37): mode tabs on one line (S2), chosen place first + 'N m from <place>' (F2). Rollback: backup-main-1211.
