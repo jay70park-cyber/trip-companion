@@ -463,4 +463,17 @@ openGuide=function(it){const r=_openGuideFb.apply(this,arguments);try{const w=el
 for(const name of ["openCourse","openHike"]){const f=window[name];if(typeof f!=="function")continue;
   window[name]=function(x){const r=f.apply(this,arguments);Promise.resolve(r).then(()=>{try{if(guideEl.querySelector(":scope>.fbwrap"))return;const w=el("div","fbwrap");
     const label=typeof x==="string"?x:(x&&(L10(x.name)||x.id))||"";w.append(fbButton(label));guideEl.append(w);}catch(e){}});return r;};}
+
+/* ---------- S. keep "Near me / Choose a place" on one line: shrink the text step by step until it fits (large system fonts, long labels) ---------- */
+function fitSeg(){for(const b of document.querySelectorAll(".seg button")){
+  if(b.dataset.full&&b.textContent!==b.dataset.full&&b.textContent!==b.dataset.short)delete b.dataset.full; // label changed (language switch)
+  if(!b.dataset.full){b.dataset.full=b.textContent;b.dataset.short=b.textContent.replace(/^\P{L}+\s*/u,"");}
+  b.textContent=b.dataset.full;b.style.fontSize="";let fs=parseFloat(getComputedStyle(b).fontSize);
+  const shrink=min=>{while(b.scrollWidth>b.clientWidth+1&&fs>min){fs-=0.5;b.style.fontSize=fs+"px";}};
+  shrink(12);
+  if(b.scrollWidth>b.clientWidth+1){b.textContent=b.dataset.short;b.style.fontSize="";fs=parseFloat(getComputedStyle(b).fontSize);shrink(11);} // drop the icon before going smaller
+}}
+fitSeg();addEventListener("resize",fitSeg);
+{const _al2=applyLang;applyLang=function(){const r=_al2.apply(this,arguments);try{fitSeg();}catch(e){}return r;};}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSeg);
 })();
