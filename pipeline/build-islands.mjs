@@ -30,11 +30,15 @@ async function snap(p) {
     await sleep(250);
     if (!res.ok) return { lat: p.lat, lng: p.lng, snapped: false };
     const list = (await res.json())?.searchPoiInfo?.pois?.poi || [];
+    // only accept a result whose name matches the search word (spaces ignored), within 3 km of the hand-placed point
+    const norm = (x) => String(x || "").replace(/\s+/g, "");
+    const want = norm(p.poi);
     let best = null;
     for (const x of list) {
       const q = { lat: +(x.frontLat || x.noorLat), lng: +(x.frontLon || x.noorLon) };
-      const d = meters(p, q);
-      if (d < 5000 && (!best || d < best.d)) best = { ...q, d, name: x.name };
+      const d = meters(p, q), n = norm(x.name);
+      console.log(`    ? ${x.name} ${q.lat.toFixed(5)},${q.lng.toFixed(5)} ${Math.round(d)} m`);
+      if (d < 3000 && (n === want || n.startsWith(want)) && (!best || d < best.d)) best = { ...q, d, name: x.name };
     }
     if (best) { console.log(`  · ${p.poi} → ${best.name} (${Math.round(best.d)} m)`); return { lat: +best.lat.toFixed(6), lng: +best.lng.toFixed(6), snapped: true }; }
   } catch (e) { console.log(`  ! poi ${p.poi}: ${e.message}`); }
@@ -77,11 +81,14 @@ for (const s of SRC.islands) {
   const h = fnv(JSON.stringify(fields));
   let tr = old && old.h === h ? old.tr : null;
   if (!tr && AI) {
-    try { tr = await translate(s.id, fields); console.log("  · translated"); }
-    catch (e) { console.log(`  ! translation failed: ${e.message}`); tr = old?.tr || null; }
+    for (let i = 0; i < 3 && !tr; i++) {
+      try { tr = await translate(s.id, fields); console.log("  · translated"); }
+      catch (e) { console.log(`  ! translation failed (${i + 1}/3): ${e.message}`); await sleep(2000); }
+    }
+    if (!tr) tr = old?.tr || null;
   }
   const full = (k) => ({ ...fields[k], ...(tr?.[k] || {}) });
-  const geoKey = fnv(JSON.stringify([s.port, s.points.map((p) => [p.poi, p.lat, p.lng])]));
+  const geoKey = fnv(JSON.stringify(["v2", s.port, s.points.map((p) => [p.poi, p.lat, p.lng])]));
   let geo = old && old.geoKey === geoKey ? old.geo : null;
   if (!geo) { geo = { port: await snap(s.port), points: [] }; for (const p of s.points) geo.points.push(await snap(p)); }
   out.push({
