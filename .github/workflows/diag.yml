@@ -17,4 +17,5 @@ jobs:
           node-version: "20"
       - env:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          TMAP_KEY: ${{ secrets.TMAP_KEY }}
         run: node pipeline/diag-codes.mjs
