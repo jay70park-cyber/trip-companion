@@ -92,3 +92,10 @@
 - 12/10 (dev only) S2: 'Near me / Choose a place' tabs stay on one line: no break inside a word, text shrinks to fit (min 12 px), the icon is dropped before going smaller; tab widths 0.9:1.1; Japanese label shortened to 'エリア・場所選択'.
 - 12/11 (dev only) F2: browsing an area with 'All': the chosen place comes first (KTO entry with the same name, else a card for the area point) with a 'Selected place' badge and the distance from you; the other places say 'N m from <place>' (short).
 - 12/11 production deploy (sw tc-shell-v37): mode tabs on one line (S2), chosen place first + 'N m from <place>' (F2). Rollback: backup-main-1211.
+
+## 2026-12-11 — Islands (dev)
+- A: "Islands / 섬 / 島 / 海岛 / 島嶼" category chip. Lists KTO island-class places (lclsSystm3 NA020500, old cat3 A01011300) within 30 km, nearest first, KTO order untouched.
+- B: hand-written island trip guides (pipeline/islands/islands.json → build-islands.mjs → data/islands/index.json via islands.yml): Udo, Oedo Botania, Purple Island.
+  Shown as a separate "Island trip guides" block (nationwide, nearest first); KTO rows of the same island also get the guide button.
+  Guide: get to the port (transit + Google/Naver/Kakao), crossing (time, frequency, fare, passport/ID, booking, weather), this season's last-boat/closing gauge, island points with stories + Listen, food near the port, sources.
+- sw cache tc-shell-v38.

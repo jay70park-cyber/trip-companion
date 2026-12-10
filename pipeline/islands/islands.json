@@ -1,0 +1,421 @@
+{
+ "note": "Hand-written island trip guides (ko + en, with sources). build-islands.mjs refines points with TMAP POI search, translates into ja/zhs/zht and publishes islands/index.json. Ferry times change by season: keep 'close' conservative and always tell people to confirm at the port.",
+ "islands": [
+  {
+   "id": "udo",
+   "type": "ferry",
+   "name": {
+    "ko": "우도",
+    "en": "Udo Island"
+   },
+   "region": {
+    "ko": "제주 성산",
+    "en": "Seongsan, Jeju"
+   },
+   "intro": {
+    "ko": "제주 동쪽 끝 성산항에서 배로 15분, '소가 누운 모양'이라 소섬(우도)이라 불린 섬입니다. 길이 3.8km, 둘레 17km의 작은 섬에 흰 산호 모래 해변과 에메랄드빛 바다, 땅콩 아이스크림이 있습니다. 쉬지 않고 걸으면 3~4시간이 걸려, 대부분 섬 순환버스나 전기자전거·소형 전기차로 돕니다.",
+    "en": "Fifteen minutes by ferry from Seongsan Port on Jeju's east tip, Udo ('cow island') is named for its shape — a cow lying down. The island is 3.8 km long with 17 km of coastline: white coral-sand beaches, emerald water and the famous peanut ice cream. Walking all the way round takes 3–4 hours, so most visitors use the island loop bus or rent an e-bike or small electric car."
+   },
+   "port": {
+    "poi": "성산포항종합여객터미널",
+    "lat": 33.474,
+    "lng": 126.934,
+    "label": {
+     "ko": "성산포항 종합여객터미널",
+     "en": "Seongsanpo Port Ferry Terminal"
+    }
+   },
+   "island": {
+    "lat": 33.503,
+    "lng": 126.952
+   },
+   "cross": {
+    "min": 15,
+    "every": {
+     "ko": "약 30분 간격",
+     "en": "About every 30 minutes"
+    },
+    "fare": {
+     "ko": "어른 왕복 약 11,000원 (우도해양도립공원 입장료 포함, 2026)",
+     "en": "About ₩11,000 return for adults, including the marine park fee (2026)"
+    },
+    "how": {
+     "ko": "예약 없이 당일 매표소에서 삽니다. 표를 사기 전에 승선신고서 2장(들어갈 때·나올 때)을 쓰고, 신분증을 보여 줘야 합니다. 외국인은 여권을 꼭 챙기세요. 렌터카는 원칙적으로 섬에 들어갈 수 없어 성산항에 세워 두고(하루 최대 8,000원) 배를 탑니다.",
+     "en": "No advance booking — buy tickets at the port window on the day. Before buying, fill in two boarding forms (one each way) and show ID: foreign visitors must bring their passport. Rental cars generally can't go to the island; park at Seongsan Port (max ₩8,000 a day) and walk on."
+    },
+    "close": [
+     {
+      "months": [
+       5,
+       6,
+       7,
+       8
+      ],
+      "time": "18:30"
+     },
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "17:00"
+     }
+    ],
+    "closeNote": {
+     "ko": "막배는 계절마다 바뀝니다(겨울 오후 5시, 여름 오후 6시 30분 무렵). 바람이 세면 결항할 수 있으니 당일 아침 확인하세요. 성산 064-782-5671 · 우도 064-783-0448",
+     "en": "Last boats change with the season (around 5 pm in winter, 6:30 pm in summer), and strong wind can cancel sailings — check on the day. Seongsan 064-782-5671 · Udo 064-783-0448"
+    },
+    "book": null,
+    "closeKind": "back"
+   },
+   "points": [
+    {
+     "poi": "서빈백사",
+     "lat": 33.5,
+     "lng": 126.942,
+     "name": {
+      "ko": "서빈백사 (홍조단괴 해빈)",
+      "en": "Seobin Baeksa Beach"
+     },
+     "text": {
+      "ko": "천진항 가까이에 있는 하얀 해변입니다. 모래처럼 보이는 알갱이는 홍조류가 만든 '홍조단괴'로, 이 해변은 천연기념물로 지정돼 있습니다. 그래서 바닷물이 맑은 날이면 열대 바다처럼 옥빛으로 빛납니다. 알갱이를 가져가는 것은 금지돼 있습니다.",
+      "en": "A white beach near Cheonjin Port. What looks like sand is rhodoliths — nodules grown by red algae — and the beach is a designated Natural Monument. On clear days the water glows jade like a tropical sea. Taking any of the nodules home is forbidden."
+     },
+     "sources": [
+      {
+       "label": "VISIT JEJU · Udo",
+       "url": "https://www.visitjeju.net/u/6vo"
+      }
+     ]
+    },
+    {
+     "poi": "우도봉",
+     "lat": 33.496,
+     "lng": 126.962,
+     "name": {
+      "ko": "우도봉 (소머리오름)",
+      "en": "Udobong Peak"
+     },
+     "text": {
+      "ko": "섬 남동쪽 끝, 소의 머리에 해당하는 언덕입니다. 완만한 초원길을 20~30분 오르면 정상의 등대 옆에서 성산일출봉과 제주 동쪽 바다, 섬 전체가 한눈에 들어옵니다. 바람이 강한 곳이니 모자는 꼭 붙잡으세요.",
+      "en": "The 'cow's head' at the island's south-east end. A gentle grassy path climbs for 20–30 minutes to the lighthouse at the top, where you see Seongsan Ilchulbong, Jeju's east coast and the whole island at once. It is very windy — hold on to your hat."
+     },
+     "sources": [
+      {
+       "label": "VISIT JEJU · Udo",
+       "url": "https://www.visitjeju.net/u/6vo"
+      }
+     ]
+    },
+    {
+     "poi": "하고수동해수욕장",
+     "lat": 33.519,
+     "lng": 126.953,
+     "name": {
+      "ko": "하고수동 해수욕장",
+      "en": "Hagosudong Beach"
+     },
+     "text": {
+      "ko": "섬 북쪽의 얕고 잔잔한 해변으로, 물이 맑아 여름 물놀이에 좋습니다. 해변 앞 카페 거리에서 우도 명물 땅콩 아이스크림을 맛볼 수 있습니다. 순환버스나 전기자전거로 천진항에서 약 15분입니다.",
+      "en": "A shallow, calm beach on the north side, clear enough for summer swimming. The café strip behind it is the place to try Udo's signature peanut ice cream. About 15 minutes from Cheonjin Port by loop bus or e-bike."
+     },
+     "sources": [
+      {
+       "label": "trvlogue · Udo ferry times (2026)",
+       "url": "https://www.trvlogue.com/en/udo-island-ferry-times"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "VISIT JEJU · Udo (ferry 15 min, 3.8 km / 17 km)",
+     "url": "https://www.visitjeju.net/u/6vo"
+    },
+    {
+     "label": "Klook · Udo guide (passport, two forms)",
+     "url": "https://www.klook.com/en-MY/blog/udo-island-guide"
+    },
+    {
+     "label": "Seongsan–Udo ferry times & fares 2026",
+     "url": "https://gusle.kr/%EC%84%B1%EC%82%B0%ED%95%AD-%EC%9A%B0%EB%8F%84-%EB%B0%B0%ED%8E%B8-%EC%8B%9C%EA%B0%84%ED%91%9C-%EC%9A%94%EA%B8%88-%EC%98%88%EC%95%BD-%EB%B0%A9%EB%B2%95-2026%EB%85%84-%EC%B5%9C%EC%8B%A0/"
+    },
+    {
+     "label": "Seasonal last ferries (winter 5 pm, summer 6:30 pm)",
+     "url": "https://brunch.co.kr/@tlmoney/339"
+    }
+   ]
+  },
+  {
+   "id": "oedo",
+   "type": "ferry",
+   "name": {
+    "ko": "외도 보타니아",
+    "en": "Oedo Botania"
+   },
+   "region": {
+    "ko": "경남 거제",
+    "en": "Geoje, Gyeongnam"
+   },
+   "intro": {
+    "ko": "거제 앞바다의 작은 섬 전체가 정원입니다. 1969년 한 부부가 무인도를 사들여 수십 년 동안 나무와 꽃을 심고 가꿔 1995년 해상 식물원으로 문을 열었습니다. 야자수와 조각상, 계단식 정원이 지중해를 떠올리게 합니다. 유람선으로만 갈 수 있고, 섬에 머무는 시간은 1시간 30분으로 정해져 있습니다.",
+    "en": "A whole small island off Geoje turned into a garden. In 1969 a couple bought the uninhabited island and spent decades planting it, opening it as a marine botanical garden in 1995. Palms, statues and terraced gardens make it feel Mediterranean. It can only be reached by cruise boat, and the time on the island is fixed at 1 hour 30 minutes."
+   },
+   "port": {
+    "poi": "장승포유람선터미널",
+    "lat": 34.8665,
+    "lng": 128.7285,
+    "label": {
+     "ko": "장승포 유람선 터미널",
+     "en": "Jangseungpo Cruise Terminal"
+    }
+   },
+   "island": {
+    "lat": 34.7695,
+    "lng": 128.7085
+   },
+   "cross": {
+    "min": 40,
+    "every": {
+     "ko": "성수기 주말 하루 약 12회, 평일 약 6회 (장승포 출발)",
+     "en": "Peak season: about 12 sailings a day at weekends, 6 on weekdays (from Jangseungpo)"
+    },
+    "fare": {
+     "ko": "어른 약 27,000원(평일)~28,000원(주말), 유람선 + 외도 입장료 포함",
+     "en": "Adults about ₩27,000 (weekday)–₩28,000 (weekend), cruise and garden ticket together"
+    },
+    "how": {
+     "ko": "유람선 회사 홈페이지나 전화로 미리 예약하는 것이 좋습니다(주말·연휴는 입도 인원 제한). 표를 사고 배에 탈 때 모든 탑승객의 실물 신분증이 필요하니 여권을 꼭 챙기세요. 가는 길에 해금강·바위섬을 바다에서 구경하고, 외도에서 1시간 30분을 보낸 뒤 같은 배로 돌아옵니다. 섬 안은 금연·금주이고 음식물 반입이 안 됩니다.",
+     "en": "Book ahead on the cruise company's website or by phone — numbers are capped at weekends and holidays. Every passenger must show real ID when buying and boarding, so bring your passport. The boat passes Haegeumgang's rock islands on the way, you get 1 hour 30 minutes on Oedo, then return on the same boat. The island is no-smoking and no-alcohol, and outside food isn't allowed."
+    },
+    "close": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "15:30"
+     }
+    ],
+    "closeNote": {
+     "ko": "장승포 출발 막배는 오후 3시 30분 무렵입니다(성수기 기준). 파도·안개로 출항이 늦거나 취소될 수 있으니 출발 전 확인하세요. 거제시 관광과 055-639-4163",
+     "en": "The last departure from Jangseungpo is around 3:30 pm (peak season). Waves or fog can delay or cancel sailings — check before you go. Geoje tourism office 055-639-4163"
+    },
+    "book": {
+     "label": {
+      "ko": "거제 관광문화 (유람선 안내)",
+      "en": "Geoje tourism (cruise info)"
+     },
+     "url": "https://tour.geoje.go.kr"
+    },
+    "closeKind": "depart"
+   },
+   "points": [
+    {
+     "poi": "외도보타니아",
+     "lat": 34.7695,
+     "lng": 128.7085,
+     "name": {
+      "ko": "외도 보타니아 정원",
+      "en": "Oedo Botania gardens"
+     },
+     "text": {
+      "ko": "선착장에서 오르는 길을 따라 선인장 정원, 하얀 기둥과 조각상이 서 있는 '비너스 가든', 바다를 내려다보는 계단 정원이 이어집니다. 정해진 관람로가 한 바퀴로 이어져 1시간 30분이면 충분히 둘러볼 수 있습니다. 돌아가는 배 시간을 표에서 확인하고 10분 전에는 선착장에 내려와 있으세요.",
+      "en": "From the pier a single loop path climbs through a cactus garden, the white-columned 'Venus Garden' with its statues, and terraces looking out to sea. The route takes about 1 hour 30 minutes. Check the return time on your ticket and be back at the pier 10 minutes early."
+     },
+     "sources": [
+      {
+       "label": "Telltrip · Venus Garden route, opening hours",
+       "url": "https://www.telltrip.com/domestic-travel/oedo-botania-geoje-island-garden-story/"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "News-wa · bought in 1969, 1 h 30 min on the island (2026)",
+     "url": "https://www.news-wa.com/article/travel/tour-korea/2026/09/20/20260920500035"
+    },
+    {
+     "label": "News-wa · fares, ID for every passenger, Geoje tourism office (2026-12)",
+     "url": "https://news-wa.com/article/travel/tour-korea/2026/12/04/20261204500076"
+    },
+    {
+     "label": "Jangseungpo sailings and last boat",
+     "url": "https://m.cafe.daum.net/sangsang-info/MZKq/2"
+    },
+    {
+     "label": "Reportera · garden hours, rules",
+     "url": "https://www.reportera.co.kr/travel/geoje-oedo-botania-summer-sea/?amp=1"
+    }
+   ]
+  },
+  {
+   "id": "purple",
+   "type": "bridge",
+   "name": {
+    "ko": "퍼플섬 (반월도·박지도)",
+    "en": "Purple Island (Banwoldo & Bakjido)"
+   },
+   "region": {
+    "ko": "전남 신안",
+    "en": "Sinan, Jeonnam"
+   },
+   "intro": {
+    "ko": "지붕, 다리, 벤치, 우체통까지 온통 보라색인 두 섬입니다. 섬에 흔히 피는 도라지꽃·꿀풀과 자색 고구마에서 색을 따왔고, UN 관광청 '세계 최우수 관광마을'로 뽑혔습니다. 배를 타지 않고 안좌도에서 나무 보행교(퍼플교)로 걸어서 건너갑니다. 보라색 옷이나 소품을 하나라도 걸치면 입장료가 무료입니다.",
+    "en": "Two islands where roofs, bridges, benches and even postboxes are purple — the colour of the bellflowers and self-heal that grow here and the purple sweet potatoes farmed on them. It was named one of UN Tourism's Best Tourism Villages. No ferry: you walk over the wooden Purple Bridge from Anjwado. Wear one purple item and entry is free."
+   },
+   "port": {
+    "poi": "퍼플섬 매표소",
+    "lat": 34.7335,
+    "lng": 126.138,
+    "label": {
+     "ko": "퍼플섬 매표소 (안좌도 두리마을)",
+     "en": "Purple Island ticket office (Duri village, Anjwado)"
+    }
+   },
+   "island": {
+    "lat": 34.733,
+    "lng": 126.122
+   },
+   "cross": {
+    "min": 0,
+    "walk": {
+     "ko": "두리마을 → 박지도 547m, 박지도 → 반월도 912m (보행교 합계 약 1.5km)",
+     "en": "Duri village → Bakjido 547 m, Bakjido → Banwoldo 912 m (about 1.5 km of footbridge)"
+    },
+    "fare": {
+     "ko": "어른 5,000원 · 보라색 옷·신발·모자·우산 착용 시 무료",
+     "en": "Adults ₩5,000 — free if you wear something purple (top, trousers, shoes, hat or umbrella)"
+    },
+    "how": {
+     "ko": "목포에서 천사대교를 건너 차로 약 1시간입니다. 섬 안 버스가 드물어 렌터카나 택시, 투어 상품이 편합니다. 매표소가 두 곳이니, 반월도가 목적이면 반월도 쪽(문브릿지) 매표소로 가면 380m만 걸으면 됩니다. 다리 위에는 그늘이 거의 없어 여름엔 모자와 물을 챙기세요.",
+     "en": "About an hour's drive from Mokpo over the Cheonsa Bridge. Buses on the islands are infrequent, so a rental car, taxi or tour is easiest. There are two ticket offices: if Banwoldo is your goal, use the Banwoldo (Moon Bridge) side — only 380 m to walk. There is almost no shade on the bridges, so bring a hat and water in summer."
+    },
+    "close": [
+     {
+      "months": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "time": "17:00"
+     },
+     {
+      "months": [
+       11,
+       12,
+       1,
+       2
+      ],
+      "time": "16:00"
+     }
+    ],
+    "closeNote": {
+     "ko": "하절기(3~10월) 09:00~18:00, 입장은 종료 1시간 전까지입니다. 겨울엔 더 일찍 닫을 수 있으니 확인하세요.",
+     "en": "Summer (Mar–Oct) 9 am–6 pm, last entry an hour before closing; winter hours can be shorter — check before you go."
+    },
+    "book": null,
+    "closeKind": "entry"
+   },
+   "points": [
+    {
+     "poi": "퍼플교",
+     "lat": 34.733,
+     "lng": 126.133,
+     "name": {
+      "ko": "퍼플교",
+      "en": "Purple Bridge"
+     },
+     "text": {
+      "ko": "박지도에서 평생 산 할머니의 소원은 '살아생전 두 발로 걸어서 목포에 가 보는 것'이었습니다. 그 바람에서 시작된 나무 다리가 2007년에 놓였고, 나중에 섬 전체를 보라색으로 꾸미며 퍼플교가 됐습니다. 바닥이 나무 데크라 발아래로 갯벌과 바다를 보며 걷습니다.",
+      "en": "A grandmother who spent her whole life on Bakjido wished to 'walk to Mokpo on my own two feet' before she died. A wooden bridge, built in 2007, began with that wish; when the islands were later painted purple it became the Purple Bridge. Its deck is timber, so you walk with the mudflats and sea right beneath you."
+     },
+     "sources": [
+      {
+       "label": "Wikitree · story of the bridge, free entry in purple",
+       "url": "https://www.wikitree.co.kr/articles/1117044"
+      }
+     ]
+    },
+    {
+     "poi": "박지도",
+     "lat": 34.734,
+     "lng": 126.126,
+     "name": {
+      "ko": "박지도 라벤더 정원",
+      "en": "Bakjido lavender garden"
+     },
+     "text": {
+      "ko": "5월이면 박지도에 프렌치 라벤더 정원이 피어 퍼플섬 라벤더 축제가 열립니다. 섬을 도는 해안 산책로는 약 4km로, 천천히 걸으며 보라색 지붕의 마을과 바다를 함께 볼 수 있습니다.",
+      "en": "In May the French lavender garden on Bakjido blooms for the Purple Island Lavender Festival. A coastal path of about 4 km circles the island past purple-roofed houses and the sea."
+     },
+     "sources": [
+      {
+       "label": "Wikitree · 2026 lavender festival",
+       "url": "https://www.wikitree.co.kr/articles/1137419"
+      },
+      {
+       "label": "Travelmapjourney · coastal paths, gardens (2026)",
+       "url": "https://travelmapjourney.com/sinan-purple-island-banwoldo-verbena-2026/"
+      }
+     ]
+    },
+    {
+     "poi": "반월도",
+     "lat": 34.73,
+     "lng": 126.115,
+     "name": {
+      "ko": "반월도 꽃 정원",
+      "en": "Banwoldo flower gardens"
+     },
+     "text": {
+      "ko": "반월도는 여름(6~9월)엔 버들마편초, 가을(9월 말~10월)엔 보라색 아스타 국화로 덮입니다. 해안로는 약 6km이고, 반월도 쪽 문브릿지를 건너면 달 조형물 앞이 대표 사진 장소입니다.",
+      "en": "Banwoldo is covered in purpletop vervain in summer (June–September) and purple asters in autumn (late September–October). Its coastal road runs about 6 km; the moon sculpture by the Moon Bridge is the classic photo spot."
+     },
+     "sources": [
+      {
+       "label": "Travelmapjourney · verbena and aster seasons (2026)",
+       "url": "https://travelmapjourney.com/sinan-purple-island-banwoldo-verbena-2026/"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "Wikitree · Purple Island, UN Tourism best village, purple dress code",
+     "url": "https://www.wikitree.co.kr/articles/1117044"
+    },
+    {
+     "label": "KTriptips · admission fees",
+     "url": "https://www.ktriptips.com/kor/tourspot/2662745"
+    },
+    {
+     "label": "Telltrip · 1,462 m footbridge",
+     "url": "https://www.telltrip.com/domestic-travel/shinan-purple-island-lavender-bridge-walk/"
+    }
+   ]
+  }
+ ]
+}

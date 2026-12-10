@@ -149,7 +149,7 @@ ul.food li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;bor
 ul.food li:first-child{border-top:0}
 ul.food li.pick{flex-wrap:wrap}
 #list .badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--rust,#b8532c);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:2px}
-#list .pm{font-size:12.5px;color:var(--muted,#5b625d);line-height:1.4;margin-top:2px}
+#list .pm,.islguides .pm{font-size:12.5px;color:var(--muted,#5b625d);line-height:1.4;margin-top:2px}
 ul.food li.pick .pk{flex:1 1 60%;min-width:0}
 ul.food li.pick .badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--rust,#b8532c);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
 ul.food li.pick .pm{display:block;font-size:12.5px;color:var(--muted,#5b625d);margin-top:2px;line-height:1.4}
@@ -321,7 +321,7 @@ const T={
   s3:"Walking route",s3btn:"Show walking directions",s3far:"You are more than 3 km away. Walking directions appear when you get closer.",
   s4:"About this place",s4none:"No description available yet.",
   audioTitle:"Audio guide",officialTitle:"Official description",audioNone:"No audio guide within 120 m of this place.",textOnly:"Text only (no audio yet)",phoneVoice:"No recording yet — your phone will read the script aloud.",script:"Read the script",odiiCredit:"Audio guide: Korea Tourism Organization (Odii)",install:"Install app",find:"Find",findPh:"Search a place, e.g. Bulguksa, Haeundae",findNone:"No places found. Try another spelling.",agree:"Agree",notNow:"Not now",privacy:"Privacy",terms:"Terms",locTerms:"Location terms",withdraw:"Stop using my location",credits:"Data: Korea Tourism Organization · TMAP · NAVER · Contact: ktrip.help@gmail.com",consentA:"To find places and routes from where you are, K-Trip Companion uses your location for that moment only and does not store it. Please read the ",consentB:" and tap Agree.",noConsent:"Location is off. You can still pick an area to browse.",withdrawn:"Location consent withdrawn. Pick an area to browse.",playGuide:"▶ Play the audio guide",followOn:"Follow me",followOff:"Stop following",whole:"Whole route",tapRoute:"Tap a route to show it on the map.",arrived:n=>"You have arrived at "+n+". See \"About this place\" below.",courseEyebrow:"Walking course",courseStats:(n,km,min)=>n+" stops · "+km+" · about "+min+" min",startWalk:"Start the walk",autoNote:"Built automatically from official tourism data and recent visitor posts.",updatedOn:d=>"Updated "+d+".",startHere:x=>"Starts at "+x,kindHot:"Popular with visitors",kindOfficial:"Official tourist site",kindSight:"Main sight",storyEyebrow:"History walk",storyNote:"Written from historical records; sources are listed at each stop.",shopEyebrow:"Shopping walk",shopNote:"Store details are checked by hand, but opening hours and floors can change — check at the store.",listen:"🔊 Listen",stopListen:"■ Stop",audioBtn:"Audio guide",report:"Report a problem",reportBody:"What is wrong? (closed, wrong place, wrong information…)\n\n",sources:"Sources",atStop:(n,x)=>"Stop "+n+": you are at "+x+".",readHere:"Read about this stop",courseDone:"You have visited every stop. Thanks for walking with us!",routeLangNote:"",audioEnNote:"",dest:"Destination",start:"Start",board:"Board at",alight:"get off at",sameStop:"Transfer at the same stop",modes:{WALK:"WALK",BUS:"BUS",SUBWAY:"SUBWAY",EXPRESSBUS:"COACH",TRAIN:"TRAIN",AIRPLANE:"FLIGHT",FERRY:"FERRY"},
-  cats:{"":"All",76:"Attractions",temple:"Temples",hike:"Hiking",78:"Culture",85:"Festivals",82:"Food",79:"Shopping",80:"Stay"},food:82},
+  cats:{"":"All",76:"Attractions",temple:"Temples",hike:"Hiking",island:"Islands",78:"Culture",85:"Festivals",82:"Food",79:"Shopping",80:"Stay"},food:82},
  ko:{eyebrow:"베타",modeNear:"📍 내 위치 주변",modeArea:"🗺 지역·장소 선택",gps:"내 위치 사용",browse:"둘러볼 지역",
   areaGps:"내 위치",
   idle:"위치 읽기 전",live:"내 위치 (실시간)",stopped:"위치를 읽지 못함",
@@ -343,7 +343,7 @@ const T={
   s3:"도보 동선",s3btn:"도보 경로 보기",s3far:"3km 이상 떨어져 있습니다. 가까워지면 도보 경로가 표시됩니다.",
   s4:"장소 소개",s4none:"아직 소개 글이 없습니다.",
   audioTitle:"오디오 해설",officialTitle:"공식 소개",audioNone:"이 장소 120m 안에 오디오 해설이 없습니다.",textOnly:"대본만 있음 (음성 없음)",phoneVoice:"녹음 음성이 없어 휴대폰 음성으로 읽어 드립니다.",script:"대본 보기",odiiCredit:"오디오 해설: 한국관광공사 오디(Odii)",install:"앱 설치",find:"찾기",findPh:"장소 검색 (예: 불국사, 해운대)",findNone:"찾는 장소가 없습니다. 다른 이름으로 검색해 보세요.",agree:"동의",notNow:"나중에",privacy:"개인정보처리방침",terms:"이용약관",locTerms:"위치기반서비스 이용약관",withdraw:"위치 이용 동의 철회",credits:"데이터: 한국관광공사 · TMAP · 네이버 · 문의: ktrip.help@gmail.com",consentA:"현재 위치 주변 장소와 경로를 안내하기 위해 그 순간의 위치만 사용하며 저장하지 않습니다. ",consentB:"을 확인하시고 동의를 눌러주세요.",noConsent:"위치를 쓰지 않습니다. 둘러볼 지역을 골라 계속 이용할 수 있습니다.",withdrawn:"위치 이용 동의를 철회했습니다. 둘러볼 지역을 골라주세요.",playGuide:"▶ 오디오 해설 듣기",followOn:"내 위치 따라가기",followOff:"따라가기 끄기",whole:"전체 경로",tapRoute:"경로를 누르면 지도에 표시됩니다.",arrived:n=>n+"에 도착했습니다. 아래 \"장소 소개\"를 보세요.",courseEyebrow:"도보 코스",courseStats:(n,km,min)=>n+"곳 · "+km+" · 약 "+min+"분",startWalk:"코스 시작",autoNote:"관광공사 공식 정보와 최근 방문 후기를 바탕으로 자동 생성된 코스입니다.",updatedOn:d=>d+" 갱신.",startHere:x=>"출발: "+x,kindHot:"방문객이 많이 찾는 곳",kindOfficial:"공식 관광지",kindSight:"주요 명소",storyEyebrow:"역사 스토리 코스",storyNote:"역사 기록을 바탕으로 작성했으며, 각 지점에 출처를 표시했습니다.",shopEyebrow:"쇼핑 코스",shopNote:"매장 정보는 직접 확인했지만, 영업시간과 층 구성은 바뀔 수 있으니 매장에서 확인하세요.",listen:"🔊 듣기",stopListen:"■ 멈춤",audioBtn:"오디오 해설",report:"정보 오류 신고",reportBody:"어떤 점이 틀렸나요? (폐업, 위치 오류, 잘못된 설명 등)\n\n",sources:"출처",atStop:(n,x)=>n+"번 지점 "+x+"에 도착했습니다.",readHere:"이 지점 설명 보기",courseDone:"모든 지점을 둘러보셨습니다. 함께해 주셔서 감사합니다!",routeLangNote:"",audioEnNote:"",dest:"도착지",start:"출발지",board:"승차",alight:"하차",sameStop:"같은 정류장에서 환승",modes:{WALK:"도보",BUS:"버스",SUBWAY:"지하철",EXPRESSBUS:"고속버스",TRAIN:"기차",AIRPLANE:"항공",FERRY:"배"},
-  cats:{"":"전체",12:"관광지",temple:"사찰",hike:"산행",14:"문화시설",15:"축제",39:"음식점",38:"쇼핑",32:"숙박"},food:39}
+  cats:{"":"전체",12:"관광지",temple:"사찰",hike:"산행",island:"섬",14:"문화시설",15:"축제",39:"음식점",38:"쇼핑",32:"숙박"},food:39}
 };
 T.ja={...T.en,courseEyebrow:"散策コース",courseStats:(n,km,min)=>n+"か所 · "+km+" · 約"+min+"分",startWalk:"コースを開始",autoNote:"韓国観光公社の公式情報と最近の訪問者の投稿をもとに自動作成したコースです。",updatedOn:d=>d+" 更新。",startHere:x=>"出発: "+x,kindHot:"訪問者に人気",kindOfficial:"公式観光地",kindSight:"主な名所",storyEyebrow:"歴史ストーリーコース",storyNote:"歴史の記録をもとに作成し、各地点に出典を示しています。",shopEyebrow:"ショッピングコース",shopNote:"店舗情報は手作業で確認していますが、営業時間や売り場は変わることがあるので店頭で確認してください。",listen:"🔊 聞く",stopListen:"■ 停止",audioBtn:"音声ガイド",report:"誤りを報告",reportBody:"どこが違っていましたか？（閉店、場所の誤り、説明の誤りなど）\n\n",sources:"出典",atStop:(n,x)=>n+"番目の地点「"+x+"」に到着しました。",readHere:"この地点の説明を見る",courseDone:"すべての地点を回りました。ご利用ありがとうございました！",eyebrow:"ベータ",modeNear:"📍 現在地の周辺",modeArea:"🗺 エリア・場所選択",gps:"現在地を使う",browse:"周辺を見るエリア",areaGps:"現在地",
   idle:"現在地はまだ取得していません",live:"現在地（リアルタイム）",stopped:"現在地を取得できません",
@@ -371,7 +371,7 @@ T.ja={...T.en,courseEyebrow:"散策コース",courseStats:(n,km,min)=>n+"か所 
   playGuide:"▶ 音声ガイドを再生",followOn:"現在地を追従",followOff:"追従をやめる",whole:"ルート全体",tapRoute:"経路をタップすると地図に表示されます。",
   arrived:n=>n+"に到着しました。下の「スポット紹介」をご覧ください。",dest:"目的地",start:"出発地",board:"乗車",alight:"下車",sameStop:"同じ停留所で乗換",
   modes:{WALK:"徒歩",BUS:"バス",SUBWAY:"地下鉄",EXPRESSBUS:"高速バス",TRAIN:"鉄道",AIRPLANE:"飛行機",FERRY:"フェリー"},
-  cats:{"":"すべて",76:"観光地",temple:"寺院",hike:"山歩き",78:"文化施設",85:"祭り",82:"グルメ",79:"ショッピング",80:"宿泊"},food:82,
+  cats:{"":"すべて",76:"観光地",temple:"寺院",hike:"山歩き",island:"島",78:"文化施設",85:"祭り",82:"グルメ",79:"ショッピング",80:"宿泊"},food:82,
   routeLangNote:"経路の駅名・路線名は英語で表示されます。",audioEnNote:"日本語の音声ガイドがないため、英語版を表示しています。"};
 T.zhs={...T.en,courseEyebrow:"步行路线",courseStats:(n,km,min)=>n+" 个地点 · "+km+" · 约 "+min+" 分钟",startWalk:"开始路线",autoNote:"本路线根据韩国观光公社官方信息和近期游客分享自动生成。",updatedOn:d=>d+" 更新。",startHere:x=>"起点: "+x,kindHot:"游客热门",kindOfficial:"官方景点",kindSight:"主要景点",storyEyebrow:"历史故事路线",storyNote:"依据历史记录编写，各站均注明出处。",shopEyebrow:"购物路线",shopNote:"门店信息经人工核实，但营业时间和楼层布局可能变动，请以门店现场为准。",listen:"🔊 收听",stopListen:"■ 停止",audioBtn:"语音导览",report:"报告错误",reportBody:"哪里不对？（已关闭、位置错误、介绍有误等）\n\n",sources:"来源",atStop:(n,x)=>"第 "+n+" 站: 您已到达"+x+"。",readHere:"查看本站介绍",courseDone:"您已走完所有地点，感谢使用！",eyebrow:"测试版",modeNear:"📍 我的附近",modeArea:"🗺 选择地区·地点",gps:"使用我的位置",browse:"浏览周边区域",areaGps:"我的位置",
   idle:"尚未获取位置",live:"我的位置（实时）",stopped:"无法获取位置",
@@ -399,7 +399,7 @@ T.zhs={...T.en,courseEyebrow:"步行路线",courseStats:(n,km,min)=>n+" 个地�
   playGuide:"▶ 播放语音导览",followOn:"跟随我的位置",followOff:"停止跟随",whole:"整条路线",tapRoute:"点击路线即可在地图上显示。",
   arrived:n=>"您已到达"+n+"。请查看下方“景点介绍”。",dest:"目的地",start:"出发地",board:"上车",alight:"下车",sameStop:"同一站点换乘",
   modes:{WALK:"步行",BUS:"公交",SUBWAY:"地铁",EXPRESSBUS:"长途巴士",TRAIN:"火车",AIRPLANE:"飞机",FERRY:"渡轮"},
-  cats:{"":"全部",76:"景点",temple:"寺庙",hike:"登山",78:"文化设施",85:"节庆",82:"美食",79:"购物",80:"住宿"},food:82,
+  cats:{"":"全部",76:"景点",temple:"寺庙",hike:"登山",island:"海岛",78:"文化设施",85:"节庆",82:"美食",79:"购物",80:"住宿"},food:82,
   routeLangNote:"路线中的站名和线路名以英文显示。",audioEnNote:"暂无中文语音导览，以下为英文版。"};
 T.zht={...T.zhs,courseEyebrow:"步行路線",courseStats:(n,km,min)=>n+" 個地點 · "+km+" · 約 "+min+" 分鐘",startWalk:"開始路線",autoNote:"本路線依據韓國觀光公社官方資訊和近期旅客分享自動產生。",updatedOn:d=>d+" 更新。",startHere:x=>"起點: "+x,kindHot:"旅客熱門",kindOfficial:"官方景點",kindSight:"主要景點",storyEyebrow:"歷史故事路線",storyNote:"依據歷史記錄編寫，各站均註明出處。",shopEyebrow:"購物路線",shopNote:"門市資訊經人工核實，但營業時間和樓層配置可能變動，請以門市現場為準。",listen:"🔊 收聽",stopListen:"■ 停止",audioBtn:"語音導覽",report:"回報錯誤",reportBody:"哪裡不對？（已歇業、位置錯誤、介紹有誤等）\n\n",sources:"來源",atStop:(n,x)=>"第 "+n+" 站: 您已抵達"+x+"。",readHere:"查看本站介紹",courseDone:"您已走完所有地點，感謝使用！",eyebrow:"測試版",modeNear:"📍 我的附近",modeArea:"🗺 選擇地區·地點",gps:"使用我的位置",browse:"瀏覽周邊區域",areaGps:"我的位置",
   idle:"尚未取得位置",live:"我的位置（即時）",stopped:"無法取得位置",
@@ -427,7 +427,7 @@ T.zht={...T.zhs,courseEyebrow:"步行路線",courseStats:(n,km,min)=>n+" 個地�
   playGuide:"▶ 播放語音導覽",followOn:"跟隨我的位置",followOff:"停止跟隨",whole:"整條路線",tapRoute:"點選路線即可在地圖上顯示。",
   arrived:n=>"您已抵達"+n+"。請查看下方「景點介紹」。",dest:"目的地",start:"出發地",board:"上車",alight:"下車",sameStop:"同一站轉乘",
   modes:{WALK:"步行",BUS:"公車",SUBWAY:"地鐵",EXPRESSBUS:"客運",TRAIN:"火車",AIRPLANE:"飛機",FERRY:"渡輪"},
-  cats:{"":"全部",76:"景點",temple:"寺廟",hike:"登山",78:"文化設施",85:"節慶",82:"美食",79:"購物",80:"住宿"},food:82,
+  cats:{"":"全部",76:"景點",temple:"寺廟",hike:"登山",island:"島嶼",78:"文化設施",85:"節慶",82:"美食",79:"購物",80:"住宿"},food:82,
   routeLangNote:"路線中的站名和路線名以英文顯示。",audioEnNote:"暫無中文語音導覽，以下為英文版。"};
 const LANGS=[["en","EN","en"],["ko","한국어","ko"],["ja","日本語","ja"],["zhs","简体","zh-Hans"],["zht","繁體","zh-Hant"]];
 const API_LANG={en:"en",ko:"ko",ja:"ja",zhs:"zh",zht:"zh"};
@@ -541,9 +541,9 @@ function renderStatus(){
 }
 function renderChips(){
   $("chips").innerHTML="";const cats=t("cats");if(!(cat in cats))cat="";
-  const order=lang==="ko"?["","12","temple","hike","14","15","39","38","32"]:["","76","temple","hike","78","85","82","79","80"];
+  const order=lang==="ko"?["","12","temple","hike","island","14","15","39","38","32"]:["","76","temple","hike","island","78","85","82","79","80"];
   for(const id of order){const name=cats[id];if(!name)continue;
-    const ic={"76":"🏯","12":"🏯",temple:"🪷",hike:"⛰️","78":"🎨","14":"🎨","85":"🎉","15":"🎉","82":"🍜","39":"🍜","79":"🛍","38":"🛍","80":"🛏","32":"🛏"}[id];
+    const ic={"76":"🏯","12":"🏯",temple:"🪷",hike:"⛰️",island:"🏝","78":"🎨","14":"🎨","85":"🎉","15":"🎉","82":"🍜","39":"🍜","79":"🛍","38":"🛍","80":"🛏","32":"🛏"}[id];
     const b=el("button",null,(ic?ic+" ":"")+name);b.type="button";b.setAttribute("aria-pressed",String(id===cat));
     b.onclick=()=>{cat=id;renderChips();search();};$("chips").append(b);
   }
@@ -667,10 +667,11 @@ async function parseDataGo(res){
 }
 function tour(op,extra){return dataGo(SERVICE[lang],op,extra);}
 async function search(){
-  for(const n of document.querySelectorAll(".hikefar"))n.remove();
+  for(const n of document.querySelectorAll(".hikefar,.islguides"))n.remove();
   show("apimsg","");
   renderCourseCard();
   if(cat==="hike"){const pos=areaPos()||gpsPos;searchHikes(pos);return;}
+  if(cat==="island"){searchIslands(areaPos()||gpsPos);return;}
   if(!SERVER.tour&&!localKey("key")){show("apimsg",t("needKey"));$("keybox").open=true;return;}
   const pos=areaPos();if(!pos){show("apimsg",t("needPos"));return;}
   $("count").textContent=t("loading");$("list").innerHTML="";$("search").disabled=true;
@@ -1062,6 +1063,132 @@ async function openHike(m){
   if(m.leg&&m.leg.path)addLine(routePts,{color:cssVar("--accent"),weight:5,opacity:.85});
   courseMarkers.push(addNum([m.station.lat,m.station.lng],"🚇",false),addNum([m.trailhead.lat,m.trailhead.lng],"🥾",false));
   for(const p of m.points){courseMarkers.push(addNum([p.lat,p.lng],p.n,false));routePts.push([p.lat,p.lng]);}
+  setFollow(false);fitAll();
+}
+
+
+/* ---------- Islands (A: KTO's island class near here · B: hand-written island trip guides, data branch islands/index.json) ---------- */
+const ISLANDS_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/islands/index.json";
+const IK_ALL={
+ en:{head:"Island trip guides",headNote:"Ferry, last boat back and stories — all of Korea, nearest first",guide:"Island guide",near:n=>n+(n===1?" island":" islands")+" within 30 km · official tourist info · nearest first",noNear:"No islands listed within 30 km of here.",none:"Could not load the island guides. Check your connection.",
+  eyebrow:"Island trip",s1:"Get to the port",s1b:"Get to the ticket office",s2:"Crossing",s2b:"Walk over the bridges",s3:"On the island",s4:"Food near the port",
+  ferry:m=>"Ferry about "+m+" min",passport:"Bring your passport — ID is checked to buy a ticket and to board.",book:"Booking / timetable",
+  last:(x,h)=>"Last boat about "+x+" (this season) — "+h+" left.",lastLate:x=>"The last boat is about "+x+". You may not get back today: check before you go.",lastDep:(x,h)=>"Last sailing from the port about "+x+" (this season) — "+h+" left.",lastDepGone:x=>"Today's last sailing (about "+x+") has gone. Plan for another day.",lastShut:x=>"Closes about "+x+" (this season), last entry an hour before.",hm:(h,m)=>(h?h+" h ":"")+m+" min",away:d=>d+" away"},
+ ko:{head:"섬 여행 안내",headNote:"배편·막배·이야기 — 전국, 가까운 순",guide:"섬 안내",near:n=>"30km 안의 섬 "+n+"곳 · 관광공사 정보 · 가까운 순",noNear:"30km 안에 등록된 섬이 없습니다.",none:"섬 안내를 불러오지 못했습니다. 연결을 확인하세요.",
+  eyebrow:"섬 여행",s1:"항구까지 가기",s1b:"매표소까지 가기",s2:"바다 건너기",s2b:"다리 건너기",s3:"섬에서",s4:"항구 주변 음식점",
+  ferry:m=>"배로 약 "+m+"분",passport:"신분증(외국인은 여권)을 꼭 챙기세요 — 표를 살 때와 배에 탈 때 확인합니다.",book:"예약·시간표",
+  last:(x,h)=>"막배 약 "+x+" (현재 계절) — "+h+" 남음",lastLate:x=>"막배는 약 "+x+"입니다. 오늘 돌아오기 어려울 수 있으니 출발 전 확인하세요.",lastDep:(x,h)=>"항구 출발 마지막 배 약 "+x+" (현재 계절) — "+h+" 남음",lastDepGone:x=>"오늘 마지막 배(약 "+x+")는 이미 떠났습니다. 다른 날로 계획하세요.",lastShut:x=>"운영 종료 약 "+x+" (현재 계절), 입장은 1시간 전까지",hm:(h,m)=>(h?h+"시간 ":"")+m+"분",away:d=>"여기서 "+d},
+ ja:{head:"島旅ガイド",headNote:"船・最終便・ストーリー — 韓国全土、近い順",guide:"島ガイド",near:n=>"30km以内の島 "+n+"か所・観光公社の情報・近い順",noNear:"30km以内に登録された島はありません。",none:"島ガイドを読み込めませんでした。接続を確認してください。",
+  eyebrow:"島旅",s1:"港まで",s1b:"チケット売り場まで",s2:"海を渡る",s2b:"橋を歩いて渡る",s3:"島で",s4:"港の近くの食事",
+  ferry:m=>"船で約"+m+"分",passport:"パスポートを必ず持参 — 乗船券の購入時と乗船時に確認されます。",book:"予約・時刻表",
+  last:(x,h)=>"最終便 約"+x+"（今の季節）— 残り"+h,lastLate:x=>"最終便は約"+x+"です。今日中に戻れないかもしれません。出発前に確認してください。",lastDep:(x,h)=>"港発の最終便 約"+x+"（今の季節）— 残り"+h,lastDepGone:x=>"今日の最終便（約"+x+"）は出発済みです。別の日に計画してください。",lastShut:x=>"営業終了 約"+x+"（今の季節）、入場は1時間前まで",hm:(h,m)=>(h?h+"時間":"")+m+"分",away:d=>"ここから"+d},
+ zhs:{head:"海岛旅行指南",headNote:"船班·末班船·故事 — 全韩国，由近到远",guide:"海岛指南",near:n=>"30公里内的海岛 "+n+" 个 · 韩国观光公社信息 · 由近到远",noNear:"30公里内没有登记的海岛。",none:"无法加载海岛指南，请检查网络。",
+  eyebrow:"海岛旅行",s1:"前往码头",s1b:"前往售票处",s2:"渡海",s2b:"步行过桥",s3:"在岛上",s4:"码头附近美食",
+  ferry:m=>"乘船约 "+m+" 分钟",passport:"请务必携带护照 — 购票和登船时都要查验证件。",book:"预订 / 时刻表",
+  last:(x,h)=>"末班船约 "+x+"（当前季节）— 还剩 "+h,lastLate:x=>"末班船约 "+x+"，今天可能来不及返回，出发前请确认。",lastDep:(x,h)=>"码头末班出发约 "+x+"（当前季节）— 还剩 "+h,lastDepGone:x=>"今天的末班船（约 "+x+"）已开出，请改天安排。",lastShut:x=>"约 "+x+" 关闭（当前季节），关闭前 1 小时停止入场",hm:(h,m)=>(h?h+" 小时 ":"")+m+" 分钟",away:d=>"距此 "+d},
+ zht:{head:"島嶼旅行指南",headNote:"船班·末班船·故事 — 全韓國，由近到遠",guide:"島嶼指南",near:n=>"30公里內的島嶼 "+n+" 個 · 韓國觀光公社資訊 · 由近到遠",noNear:"30公里內沒有登記的島嶼。",none:"無法載入島嶼指南，請檢查網路。",
+  eyebrow:"島嶼旅行",s1:"前往碼頭",s1b:"前往售票處",s2:"渡海",s2b:"步行過橋",s3:"在島上",s4:"碼頭附近美食",
+  ferry:m=>"搭船約 "+m+" 分鐘",passport:"請務必攜帶護照 — 購票和登船時都會查驗證件。",book:"預訂 / 時刻表",
+  last:(x,h)=>"末班船約 "+x+"（目前季節）— 還剩 "+h,lastLate:x=>"末班船約 "+x+"，今天可能來不及返回，出發前請確認。",lastDep:(x,h)=>"碼頭末班出發約 "+x+"（目前季節）— 還剩 "+h,lastDepGone:x=>"今天的末班船（約 "+x+"）已開出，請改天安排。",lastShut:x=>"約 "+x+" 關閉（目前季節），關閉前 1 小時停止入場",hm:(h,m)=>(h?h+" 小時 ":"")+m+" 分鐘",away:d=>"距此 "+d}};
+const ik=k=>(IK_ALL[lang]||IK_ALL.en)[k];
+let islandsReq=null;
+function loadIslands(){if(!islandsReq)islandsReq=fetch(ISLANDS_URL+"?d="+new Date().toISOString().slice(0,10),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>d&&Array.isArray(d.islands)?d.islands:null).catch(()=>{islandsReq=null;return null;});return islandsReq;}
+const isIsland=x=>x.lclsSystm3==="NA020500"||x.cat3==="A01011300";
+// the guide whose island this KTO item is (within 4 km of the guide's island centre or one of its points)
+function guideFor(it,gs){if(!gs)return null;const la=+it.mapy,lo=+it.mapx;
+  return gs.find(s=>[s.island,...s.points].some(p=>meters(la,lo,p.lat,p.lng)<4000))||null;}
+async function searchIslands(pos){
+  $("count").textContent=t("loading");$("list").innerHTML="";lastItems=null;
+  const gReq=loadIslands();
+  let items=[],err=null;
+  if(pos&&(SERVER.tour||localKey("key"))){
+    try{
+      const typeId=lang==="ko"?"12":"76";
+      items=await tour("locationBasedList2",{mapX:String(pos.lng),mapY:String(pos.lat),radius:"20000",contentTypeId:typeId,numOfRows:"300",pageNo:"1",arrange:"E"});
+      try{items=await withAreaList(items,pos,30000,typeId);}catch(e){}
+      items=items.filter(isIsland);
+      for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
+    }catch(e){err=e;items=[];}
+  }
+  const gs=await gReq;
+  if(cat!=="island")return;
+  lastItems=items;renderList(items);
+  $("count").textContent=items.length?ik("near")(items.length):pos?ik("noNear"):"";
+  if(err&&!items.length)show("apimsg",err&&err.api?t("apiErr")(err.api):t("netErr"));
+  // rows for islands that have a trip guide get the guide button too
+  if(gs)[...$("list").children].forEach((li,i)=>{const s=guideFor(items[i],gs);if(!s)return;
+    const b=el("button","small",ik("guide"));b.type="button";b.onclick=()=>openIsland(s);
+    const acts=li.querySelector(".acts");if(acts)acts.prepend(b);});
+  // B: the hand-written island trip guides, nationwide, nearest first — a separate block, the list above stays as KTO returns it
+  for(const n of document.querySelectorAll(".islguides"))n.remove();
+  const box=el("div","islguides");
+  if(!gs){box.append(el("div","meta",ik("none")));$("list").before(box);return;}
+  box.append(el("div","t",ik("head")),el("div","meta",ik("headNote")));
+  const ol=el("ol","places");
+  const rows=gs.map(s=>({s,d:pos?meters(pos.lat,pos.lng,s.port.lat,s.port.lng):null})).sort((a,b)=>a.d!=null&&b.d!=null?a.d-b.d:0);
+  for(const {s,d} of rows){
+    const li=el("li");const info=el("div","info");
+    info.append(el("div","t",L10(s.name)));
+    const dl=el("div","dl");if(d!=null)dl.append(el("span","d",ik("away")(fmtD(d))));dl.append(document.createTextNode(L10(s.region)));info.append(dl);
+    const c=s.cross;info.append(el("div","pm",[s.type==="ferry"?"⛴ "+ik("ferry")(c.min):"🌉 "+L10(c.walk),c.every?L10(c.every):""].filter(Boolean).join(" · ")));
+    const acts=el("div","acts");const g=el("button","small",ik("guide"));g.type="button";g.onclick=()=>openIsland(s);acts.append(g);
+    li.append(el("div","thumb hikethumb",s.type==="ferry"?"⛴":"🏝"),info,acts);ol.append(li);
+  }
+  box.append(ol);$("list").before(box);
+}
+// this season's closing time ("HH:MM", Korea time) for the month now
+function closeToday(c){const m=+new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul",month:"numeric"});const r=(c.close||[]).find(x=>x.months.includes(m));return r?r.time:null;}
+function minsUntilKst(hhmmStr){const [h,mi]=hhmmStr.split(":").map(Number);const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));return h*60+mi-(now.getHours()*60+now.getMinutes());}
+async function openIsland(s){
+  stopSpeaking();activeCourse=null;
+  const g=$("guide");g.innerHTML="";g.hidden=false;
+  const it={course:{id:"island-"+s.id},contentid:"island:"+s.id,title:L10(s.name),mapy:s.port.lat,mapx:s.port.lng};
+  current=it;const c=s.cross,ferry=s.type==="ferry";
+  g.append(el("div","eyebrow",ik("eyebrow")),el("h2",null,L10(s.name)),el("div","meta",L10(s.region)),
+    el("div","meta",ferry?"⛴ "+ik("ferry")(c.min):"🌉 "+L10(c.walk)));
+  if(s.intro)g.append(el("p","overview",L10(s.intro)));
+  // last boat / closing gauge for this season
+  const ct=closeToday(c);
+  if(ct){const left=minsUntilKst(ct);
+    const kind=c.closeKind||(ferry?"back":"entry"),hm=left>0?ik("hm")(Math.floor(left/60),left%60):"";
+    const txt=kind==="entry"?ik("lastShut")(ct):kind==="depart"?(left>0?ik("lastDep")(ct,hm):ik("lastDepGone")(ct)):(left>0?ik("last")(ct,hm):ik("lastLate")(ct));
+    g.append(el("div",kind!=="entry"&&left<150?"msg":"meta",(ferry?"⛴ ":"🕔 ")+txt));}
+  const mapBox=el("div");mapBox.id="map";g.append(mapBox);
+  const tools=el("div","maptools");
+  const fb=el("button","small",t("followOn"));fb.type="button";fb.id="followBtn";
+  fb.onclick=()=>{if(!gpsPos&&watchId===null)$("gps").click();setFollow(!follow);if(follow&&gpsPos&&map){if(engine==="naver"){map.setCenter(N([gpsPos.lat,gpsPos.lng]));if(map.getZoom()<17)map.setZoom(17);}else map.setView([gpsPos.lat,gpsPos.lng],Math.max(map.getZoom(),17));}};
+  const ab=el("button","ghost small",t("whole"));ab.type="button";ab.onclick=()=>{setFollow(false);fitAll();};
+  const mn=el("span","meta");mn.id="mapnote";tools.append(fb,ab,mn);g.append(tools);
+  // 1. to the port / ticket office, from where you are now
+  const st={title:L10(s.port.label),mapy:s.port.lat,mapx:s.port.lng};
+  const s1=step(1,ferry?ik("s1"):ik("s1b"));s1.body.append(el("div","t",(ferry?"⛴ ":"🎫 ")+L10(s.port.label)));
+  const fromLine=el("div","meta");s1.body.append(fromLine);
+  const setFrom=()=>{fromLine.textContent=t("from")+": "+(gpsPos?t("fromGps"):areaPos()?t("fromArea")(areaName()):"—");};setFrom();
+  const r1=el("div");const b1=el("button",null,t("s1btn"));b1.type="button";s1.body.append(b1);
+  b1.onclick=async()=>{b1.disabled=true;try{const o=await freshOrigin();setFrom();if(!o){show("gpsmsg",t("needPos"));return;}await loadTransit(st,o,r1);}finally{b1.disabled=false;}};
+  s1.body.append(r1,handoffRow(async()=>{const o=await freshOrigin();setFrom();return o;},{lat:+st.mapy,lng:+st.mapx},st.title));
+  // 2. the crossing: ferry facts, ID, booking, last boat
+  const s2=step(2,ferry?ik("s2"):ik("s2b"));
+  if(ferry){s2.body.append(el("div","t","⛴ "+[ik("ferry")(c.min),c.every?L10(c.every):""].filter(Boolean).join(" · ")));
+    s2.body.append(el("div","msg","🛂 "+ik("passport")));}
+  else s2.body.append(el("div","t","🌉 "+L10(c.walk)));
+  s2.body.append(el("div","meta","💳 "+L10(c.fare)),el("p",null,L10(c.how)),el("p","meta",L10(c.closeNote)));
+  if(c.book){const a=el("a","btn ghost small",ik("book")+" ↗");a.href=c.book.url;a.target="_blank";a.rel="noopener";a.title=L10(c.book.label);s2.body.append(a);}
+  // 3. points on the island
+  const s3=step(3,ik("s3"));for(const p of s.points)s3.body.append(hikeStop(p,true));
+  // 4. food near the port, nearest first
+  const s4=step(4,ik("s4"));const r4=el("div","loading",t("loading"));s4.body.append(r4);
+  g.append(s1.s,s2.s,s3.s,s4.s);
+  if(s.sources&&s.sources.length)g.append(srcList(s.sources));
+  g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  loadFood({mapy:s.port.lat,mapx:s.port.lng},r4);
+  if(watchId===null&&hasConsent()&&navigator.geolocation&&window.isSecureContext)$("gps").click();
+  await initMap(it,{lat:s.port.lat,lng:s.port.lng},{noDest:true});
+  if(current!==it||!map)return;
+  clearRoute();for(const x of courseMarkers){try{engine==="naver"?x.setMap(null):x.remove();}catch(e){}}courseMarkers=[];
+  routePts=[[s.port.lat,s.port.lng]];
+  courseMarkers.push(addNum([s.port.lat,s.port.lng],ferry?"⛴":"🎫",false));
+  for(const p of s.points){courseMarkers.push(addNum([p.lat,p.lng],p.n,false));routePts.push([p.lat,p.lng]);}
   setFollow(false);fitAll();
 }
 

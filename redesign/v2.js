@@ -53,12 +53,13 @@ const CHIP_IC={
  sight:svgI('<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d="M6.5 9.5v8M10.5 9.5v8M13.5 9.5v8M17.5 9.5v8"/><path d="M4 20h16"/>'),
  temple:svgI('<path d="M12 20c-4 0-7-2.5-7-5.5 2 0 4 .8 5.2 2.2"/><path d="M12 20c4 0 7-2.5 7-5.5-2 0-4 .8-5.2 2.2"/><path d="M12 19c-2-2-2.6-6 0-10 2.6 4 2 8 0 10z"/>'),
  hike:svgI('<path d="M3 19l6.5-11 4 6.5 2.5-4 5 8.5z"/>'),
+ island:svgI('<path d="M3 18.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M6.5 15.5c1.5-2.5 4-3.5 7-3.5s5.5 1 7 3.5"/><path d="M12.5 12c-.3-3 .2-5.5 1.5-7.5"/><path d="M14 4.5c-2-.8-4-.3-5 1.2M14 4.5c1.8-.9 3.8-.4 4.8 1.1M14 4.5c.3 1.8-.4 3.3-1.6 4"/>'),
  culture:svgI('<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a3.5 3.5 0 0 0 3.5-3.5c0-5.2-3.8-9.5-8.5-9.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/>'),
  festival:svgI('<path d="M4 20l5-13 8 8z"/><path d="M14 4.5l.5 2M18.5 6l-1.5 1.5M19.5 10.5l-2 .5"/>'),
  food:svgI('<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 4.5v3.5M12 3.5v4.5M15 4.5v3.5"/>'),
  shop:svgI('<path d="M5 8h14l-1 12H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>'),
  stay:svgI('<path d="M3 18V7M3 14h18v4M21 14v-2.5a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11" r="1.8"/>')};
-const EMOJI2IC={"🏯":"sight","🪷":"temple","⛰️":"hike","🎨":"culture","🎉":"festival","🍜":"food","🛍":"shop","🛏":"stay"};
+const EMOJI2IC={"🏯":"sight","🪷":"temple","⛰️":"hike","🏝":"island","🎨":"culture","🎉":"festival","🍜":"food","🛍":"shop","🛏":"stay"};
 const _renderChips=renderChips;
 renderChips=function(){_renderChips.apply(this,arguments);
   for(const b of document.querySelectorAll("#chips button")){
