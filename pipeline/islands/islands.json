@@ -17,13 +17,16 @@
     "en": "Fifteen minutes by ferry from Seongsan Port on Jeju's east tip, Udo ('cow island') is named for its shape — a cow lying down. The island is 3.8 km long with 17 km of coastline: white coral-sand beaches, emerald water and the famous peanut ice cream. Walking all the way round takes 3–4 hours, so most visitors use the island loop bus or rent an e-bike or small electric car."
    },
    "port": {
-    "poi": "성산포종합여객터미널",
     "lat": 33.47206,
     "lng": 126.93299,
     "label": {
      "ko": "성산포항 종합여객터미널",
      "en": "Seongsanpo Port Ferry Terminal"
-    }
+    },
+    "check": [
+     "성산포종합여객터미널",
+     "성산포항"
+    ]
    },
    "island": {
     "lat": 33.503,
@@ -76,9 +79,8 @@
    },
    "points": [
     {
-     "poi": "서빈백사",
-     "lat": 33.5,
-     "lng": 126.942,
+     "lat": 33.50265,
+     "lng": 126.94374,
      "name": {
       "ko": "서빈백사 (홍조단괴 해빈)",
       "en": "Seobin Baeksa Beach"
@@ -92,12 +94,14 @@
        "label": "VISIT JEJU · Udo",
        "url": "https://www.visitjeju.net/u/6vo"
       }
+     ],
+     "check": [
+      "서빈백사"
      ]
     },
     {
-     "poi": "쇠머리오름",
-     "lat": 33.49372,
-     "lng": 126.9596,
+     "lat": 33.49153,
+     "lng": 126.96513,
      "name": {
       "ko": "우도봉 (소머리오름)",
       "en": "Udobong Peak"
@@ -111,12 +115,16 @@
        "label": "VISIT JEJU · Udo",
        "url": "https://www.visitjeju.net/u/6vo"
       }
+     ],
+     "check": [
+      "우도봉",
+      "소머리오름",
+      "쇠머리오름"
      ]
     },
     {
-     "poi": "하고수동해수욕장",
-     "lat": 33.519,
-     "lng": 126.953,
+     "lat": 33.51424,
+     "lng": 126.95744,
      "name": {
       "ko": "하고수동 해수욕장",
       "en": "Hagosudong Beach"
@@ -130,6 +138,9 @@
        "label": "trvlogue · Udo ferry times (2026)",
        "url": "https://www.trvlogue.com/en/udo-island-ferry-times"
       }
+     ],
+     "check": [
+      "하고수동"
      ]
     }
    ],
@@ -168,17 +179,20 @@
     "en": "A whole small island off Geoje turned into a garden. In 1969 a couple bought the uninhabited island and spent decades planting it, opening it as a marine botanical garden in 1995. Palms, statues and terraced gardens make it feel Mediterranean. It can only be reached by cruise boat, and the time on the island is fixed at 1 hour 30 minutes."
    },
    "port": {
-    "poi": "외도유람선 장승포선착장",
     "lat": 34.86568,
     "lng": 128.72413,
     "label": {
      "ko": "장승포 유람선 터미널",
      "en": "Jangseungpo Cruise Terminal"
-    }
+    },
+    "check": [
+     "장승포유람선선착장",
+     "외도유람선 장승포선착장"
+    ]
    },
    "island": {
-    "lat": 34.7695,
-    "lng": 128.7085
+    "lat": 34.76927,
+    "lng": 128.71192
    },
    "cross": {
     "min": 40,
@@ -228,9 +242,8 @@
    },
    "points": [
     {
-     "poi": "외도보타니아",
-     "lat": 34.7695,
-     "lng": 128.7085,
+     "lat": 34.76927,
+     "lng": 128.71192,
      "name": {
       "ko": "외도 보타니아 정원",
       "en": "Oedo Botania gardens"
@@ -244,6 +257,9 @@
        "label": "Telltrip · Venus Garden route, opening hours",
        "url": "https://www.telltrip.com/domestic-travel/oedo-botania-geoje-island-garden-story/"
       }
+     ],
+     "check": [
+      "외도보타니아"
      ]
     }
    ],
@@ -282,13 +298,15 @@
     "en": "Two islands where roofs, bridges, benches and even postboxes are purple — the colour of the bellflowers and self-heal that grow here and the purple sweet potatoes farmed on them. It was named one of UN Tourism's Best Tourism Villages. No ferry: you walk over the wooden Purple Bridge from Anjwado. Wear one purple item and entry is free."
    },
    "port": {
-    "poi": "퍼플섬 매표소",
     "lat": 34.71646,
     "lng": 126.11698,
     "label": {
      "ko": "퍼플섬 매표소 (안좌도 두리마을)",
      "en": "Purple Island ticket office (Duri village, Anjwado)"
-    }
+    },
+    "check": [
+     "퍼플섬매표소"
+    ]
    },
    "island": {
     "lat": 34.715,
@@ -341,9 +359,8 @@
    },
    "points": [
     {
-     "poi": "퍼플교",
-     "lat": 34.71802,
-     "lng": 126.1207,
+     "lat": 34.71751,
+     "lng": 126.12187,
      "name": {
       "ko": "퍼플교",
       "en": "Purple Bridge"
@@ -357,19 +374,21 @@
        "label": "Wikitree · story of the bridge, free entry in purple",
        "url": "https://www.wikitree.co.kr/articles/1117044"
       }
+     ],
+     "check": [
+      "퍼플교"
      ]
     },
     {
-     "poi": "박지도",
-     "lat": 34.71704,
-     "lng": 126.12092,
+     "lat": 34.70823,
+     "lng": 126.12852,
      "name": {
-      "ko": "박지도 라벤더 정원",
-      "en": "Bakjido lavender garden"
+      "ko": "박지도와 라벤더 정원",
+      "en": "Bakjido and its lavender garden"
      },
      "text": {
-      "ko": "5월이면 박지도에 프렌치 라벤더 정원이 피어 퍼플섬 라벤더 축제가 열립니다. 섬을 도는 해안 산책로는 약 4km로, 천천히 걸으며 보라색 지붕의 마을과 바다를 함께 볼 수 있습니다.",
-      "en": "In May the French lavender garden on Bakjido blooms for the Purple Island Lavender Festival. A coastal path of about 4 km circles the island past purple-roofed houses and the sea."
+      "ko": "퍼플교를 건너면 닿는 첫 섬입니다. 5월이면 섬 동쪽의 프렌치 라벤더 정원이 피어 퍼플섬 라벤더 축제가 열립니다. 섬을 도는 해안 산책로는 약 4km로, 천천히 걸으며 보라색 지붕의 마을과 바다를 함께 볼 수 있습니다.",
+      "en": "The first island you reach over the Purple Bridge. In May the French lavender garden on the island's east side blooms for the Purple Island Lavender Festival. A coastal path of about 4 km circles the island past purple-roofed houses and the sea."
      },
      "sources": [
       {
@@ -380,12 +399,14 @@
        "label": "Travelmapjourney · coastal paths, gardens (2026)",
        "url": "https://travelmapjourney.com/sinan-purple-island-banwoldo-verbena-2026/"
       }
+     ],
+     "check": [
+      "박지도"
      ]
     },
     {
-     "poi": "반월도",
-     "lat": 34.71246,
-     "lng": 126.11192,
+     "lat": 34.70435,
+     "lng": 126.10316,
      "name": {
       "ko": "반월도 꽃 정원",
       "en": "Banwoldo flower gardens"
@@ -399,6 +420,9 @@
        "label": "Travelmapjourney · verbena and aster seasons (2026)",
        "url": "https://travelmapjourney.com/sinan-purple-island-banwoldo-verbena-2026/"
       }
+     ],
+     "check": [
+      "반월도"
      ]
     }
    ],
@@ -414,6 +438,301 @@
     {
      "label": "Telltrip · 1,462 m footbridge",
      "url": "https://www.telltrip.com/domestic-travel/shinan-purple-island-lavender-bridge-walk/"
+    }
+   ]
+  },
+  {
+   "id": "nami",
+   "type": "ferry",
+   "name": {
+    "ko": "남이섬",
+    "en": "Nami Island"
+   },
+   "region": {
+    "ko": "강원 춘천 (가평에서 배)",
+    "en": "Chuncheon, Gangwon (boat from Gapyeong)"
+   },
+   "intro": {
+    "ko": "북한강 위의 작은 섬으로, 가평나루에서 배로 몇 분이면 닿습니다. 곧게 뻗은 메타세쿼이아·잣나무 길과 가을 은행잎, 겨울 눈 풍경으로 유명하고, 서울에서 당일로 다녀오기 좋습니다. 섬 스스로 '남이나라공화국'이라 부르며 입장권을 '입국 비자'처럼 꾸며 둔 것도 재미입니다.",
+    "en": "A small island in the Bukhangang River, a few minutes by boat from Gapyeong Wharf. It is famous for its straight lanes of metasequoia and Korean pine, golden ginkgo leaves in autumn and snow scenes in winter, and is an easy day trip from Seoul. The island playfully calls itself the 'Naminara Republic' and treats your ticket like an entry visa."
+   },
+   "port": {
+    "lat": 37.80384,
+    "lng": 127.52531,
+    "check": [
+     "남이섬 매표소",
+     "남이섬 선착장"
+    ],
+    "label": {
+     "ko": "가평나루 (남이섬 매표소·선착장)",
+     "en": "Gapyeong Wharf (Nami Island ticket office & ferry)"
+    }
+   },
+   "island": {
+    "lat": 37.79173,
+    "lng": 127.52514
+   },
+   "cross": {
+    "min": 5,
+    "every": {
+     "ko": "낮에는 10~20분 간격",
+     "en": "Every 10–20 minutes in the daytime"
+    },
+    "fare": {
+     "ko": "어른 약 19,000원 (입장료에 왕복 배삯 포함, 2026)",
+     "en": "About ₩19,000 for adults, round-trip ferry included (2026)"
+    },
+    "how": {
+     "ko": "서울 청량리역이나 용산역에서 ITX-청춘, 또는 경춘선 전철로 가평역까지 간 뒤, 택시(약 5분)나 가평 시티투어버스로 가평나루에 갑니다. 서울에서 출발하는 셔틀버스 상품도 있습니다. 매표소에서 표를 사면 배를 타고, 짚와이어를 타고 섬으로 들어갈 수도 있습니다(별도 요금).",
+     "en": "Take the ITX-Cheongchun from Cheongnyangni or Yongsan, or the Gyeongchun Line subway, to Gapyeong Station, then a taxi (about 5 min) or the Gapyeong City Tour Bus to the wharf. Shuttle buses from Seoul are also sold. Buy your ticket at the office, then board the ferry — or ride the zip wire onto the island (extra fee)."
+    },
+    "close": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "21:00"
+     }
+    ],
+    "closeKind": "back",
+    "closeNote": {
+     "ko": "배는 대략 08:00~21:00 운항하며, 계절·요일에 따라 더 이르게 시작하거나 늦게 끝나기도 합니다. 매표 마감 시간은 따로 있으니 저녁에 가려면 미리 확인하세요.",
+     "en": "Ferries run roughly 8 am–9 pm, starting earlier or ending later on some days and seasons. Ticket sales close earlier than the last boat, so check before an evening visit."
+    },
+    "book": {
+     "label": {
+      "ko": "남이섬 공식 홈페이지",
+      "en": "Nami Island official site"
+     },
+     "url": "https://namisum.com"
+    }
+   },
+   "points": [
+    {
+     "lat": 37.79618,
+     "lng": 127.52546,
+     "check": [
+      "남이섬선착장"
+     ],
+     "name": {
+      "ko": "남이나루 (섬 선착장)",
+      "en": "Nami pier"
+     },
+     "text": {
+      "ko": "배에서 내리면 섬 안의 선착장입니다. 여기서부터 섬 가운데를 지나는 길이 시작되고, 돌아갈 때도 같은 곳에서 배를 탑니다. 돌아가는 배 시간을 여기서 한 번 확인해 두세요.",
+      "en": "Where the boat lands on the island. The lanes through the middle of the island start here, and you take the boat back from the same pier — check the return times here before you wander off."
+     },
+     "sources": [
+      {
+       "label": "Tripzilla · Nami Island 2026",
+       "url": "https://www.tripzilla.com/guide-nami-island-best-day-trip-seoul/15457"
+      }
+     ]
+    },
+    {
+     "lat": 37.79173,
+     "lng": 127.52514,
+     "check": [
+      "남이섬"
+     ],
+     "name": {
+      "ko": "섬 가운데 나무길",
+      "en": "The tree lanes in the middle of the island"
+     },
+     "text": {
+      "ko": "남이섬의 상징인 메타세쿼이아 길과 잣나무 길이 섬 가운데를 지납니다. 키 큰 나무가 양쪽으로 줄지어 터널처럼 보이는 곳으로, 가을에는 은행잎이 노랗게 깔립니다. 섬을 한 바퀴 둘러보는 데 2~3시간이면 충분합니다.",
+      "en": "Nami's signature metasequoia and Korean pine lanes run through the middle of the island, tall trees lining both sides like a tunnel; in autumn the paths turn gold with ginkgo leaves. Two to three hours is enough to see the island."
+     },
+     "sources": [
+      {
+       "label": "trvlogue · Nami Island guide 2026",
+       "url": "https://www.trvlogue.com/en/nami-island-autumn-foliage-guide"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "Klook · ferry schedule",
+     "url": "https://www.klook.com/activity/44416-nami-island-summer-package-10-coupons/?aid=11271"
+    },
+    {
+     "label": "trvlogue · ₩19,000 incl. ferry (2026)",
+     "url": "https://www.trvlogue.com/en/nami-island-autumn-foliage-guide"
+    },
+    {
+     "label": "Tripzilla · getting there",
+     "url": "https://www.tripzilla.com/guide-nami-island-best-day-trip-seoul/15457"
+    }
+   ]
+  },
+  {
+   "id": "muuido",
+   "type": "bridge",
+   "name": {
+    "ko": "무의도",
+    "en": "Muuido Island"
+   },
+   "region": {
+    "ko": "인천 영종 (공항 옆)",
+    "en": "Yeongjong, Incheon (next to the airport)"
+   },
+   "intro": {
+    "ko": "인천공항 바로 옆의 섬으로, 2019년 무의대교가 놓여 배 없이 버스로 들어갑니다. 넓은 갯벌의 하나개해수욕장과 바다 위 데크길, 썰물 때만 걸어서 건너는 실미도, 다리로 이어진 작은 섬 소무의도의 해안 둘레길을 하루에 둘러볼 수 있습니다. 공항에 가기 전후 반나절 여행으로도 좋습니다.",
+    "en": "An island right next to Incheon Airport, linked by the Muui Bridge since 2019, so you go in by bus — no ferry. In one day you can see Hanagae Beach with its wide tidal flats and boardwalk over the sea, Silmido which you can walk to only at low tide, and the coastal trail around little Somuuido, joined by a footbridge. Good for half a day before or after a flight."
+   },
+   "port": {
+    "lat": 37.42378,
+    "lng": 126.4244,
+    "check": [
+     "무의도입구"
+    ],
+    "label": {
+     "ko": "무의도입구 버스정류장 (용유역 앞)",
+     "en": "Muuido Entrance bus stop (by Yongyu Station)"
+    }
+   },
+   "island": {
+    "lat": 37.38879,
+    "lng": 126.42131
+   },
+   "cross": {
+    "min": 0,
+    "walk": {
+     "ko": "무의대교를 버스로 건넙니다 (배 없음)",
+     "en": "Cross the Muui Bridge by bus (no ferry)"
+    },
+    "fare": {
+     "ko": "교통카드 버스요금만 듭니다 · 섬 입장료 없음",
+     "en": "Just the bus fare on a transit card — no island entry fee"
+    },
+    "how": {
+     "ko": "인천공항 제1터미널에서 자기부상열차를 타고 종점 용유역까지 약 15분, 길 건너 정류장에서 '무의1번' 마을버스로 갈아타면 무의대교를 건너 하나개해수욕장·광명항까지 갑니다. 공항에서 222번 버스를 타는 방법도 있습니다. 주말엔 다리 앞 도로가 많이 막히고, 섬 안 버스가 30분~1시간 간격이라 돌아오는 버스 시간을 미리 보세요.",
+     "en": "From Incheon Airport Terminal 1 take the maglev to its last stop, Yongyu (about 15 min), then the 'Muui 1' village bus from the stop across the road, which crosses the bridge to Hanagae Beach and Gwangmyeong Port. Bus 222 from the airport is another option. Weekend traffic before the bridge is heavy, and island buses run every 30–60 minutes, so check the bus back in advance."
+    },
+    "close": [],
+    "closeKind": "entry",
+    "closeNote": {
+     "ko": "실미도는 썰물 때만 바닷길이 열립니다. 물때표로 간조 시간을 확인하고, 물이 들어오기 전에 돌아오세요.",
+     "en": "Silmido can only be reached on foot at low tide. Check the tide table for low water and come back before the sea returns."
+    },
+    "book": {
+     "label": {
+      "ko": "대무의도 물때표 (바다타임)",
+      "en": "Muuido tide table (badatime)"
+     },
+     "url": "https://www.badatime.com"
+    }
+   },
+   "points": [
+    {
+     "lat": 37.41493,
+     "lng": 126.41052,
+     "check": [
+      "무의대교"
+     ],
+     "name": {
+      "ko": "무의대교",
+      "en": "Muui Bridge"
+     },
+     "text": {
+      "ko": "2019년에 놓인 다리입니다. 그 전에는 잠진도 선착장에서 5분 남짓 배를 타야 섬에 들어갈 수 있었습니다. 이제 배 시간과 날씨에 상관없이 언제든 들어갈 수 있게 됐습니다.",
+      "en": "Opened in 2019. Before then you took a five-minute boat from Jamjindo pier; now you can go in any time, whatever the boats or the weather."
+     },
+     "sources": [
+      {
+       "label": "Bravo (etoday) · Muuido after the bridge",
+       "url": "https://bravo.etoday.co.kr/view/atc_view/9895"
+      }
+     ]
+    },
+    {
+     "lat": 37.40075,
+     "lng": 126.39128,
+     "check": [
+      "실미도"
+     ],
+     "name": {
+      "ko": "실미도",
+      "en": "Silmido"
+     },
+     "text": {
+      "ko": "무의도 서쪽의 작은 무인도로, 썰물 때 드러나는 바닷길로만 걸어서 건널 수 있습니다. 영화 '실미도'의 배경이 된 곳입니다. 바닷물이 빠르게 들어오니 간조 시간을 꼭 확인하고 일찍 돌아오세요.",
+      "en": "A small uninhabited island west of Muuido that you can walk to only along the seabed path exposed at low tide; it gave its name to the film 'Silmido'. The tide comes in fast — check low water and come back early."
+     },
+     "sources": [
+      {
+       "label": "Nate travel · Muuido 5 spots (2026)",
+       "url": "https://view.nate.com/travel/view/402962/"
+      }
+     ]
+    },
+    {
+     "lat": 37.38464,
+     "lng": 126.40927,
+     "check": [
+      "하나개해수욕장"
+     ],
+     "name": {
+      "ko": "하나개해수욕장",
+      "en": "Hanagae Beach"
+     },
+     "text": {
+      "ko": "'큰 갯벌'이라는 뜻의 이름처럼 썰물이면 갯벌이 끝없이 펼쳐지는 해변입니다. 해변 옆 산자락을 따라 바다 위로 놓인 데크길(해상관광탐방로)을 걸으면 바위 절벽과 바다를 가까이에서 볼 수 있습니다.",
+      "en": "Its name means 'big tidal flat', and at low tide the flats stretch almost to the horizon. Beside the beach a boardwalk runs over the sea along the foot of the hill, past rock cliffs right above the water."
+     },
+     "sources": [
+      {
+       "label": "Nate travel · Muuido 5 spots (2026)",
+       "url": "https://view.nate.com/travel/view/402962/"
+      }
+     ]
+    },
+    {
+     "lat": 37.37421,
+     "lng": 126.43909,
+     "check": [
+      "소무의인도교"
+     ],
+     "name": {
+      "ko": "소무의인도교와 소무의도",
+      "en": "Somuuido footbridge"
+     },
+     "text": {
+      "ko": "광명항에서 사람만 건널 수 있는 다리로 작은 섬 소무의도에 들어갑니다. 섬을 한 바퀴 도는 '무의바다누리길'은 해변과 전망대를 이어 천천히 걸어 1시간 남짓입니다. 옛날 주민들이 풍어제를 지내던 '부처깨미' 전망대에서는 멀리 대부도와 영흥도가 보입니다.",
+      "en": "From Gwangmyeong Port a footbridge leads to tiny Somuuido. The Muui Badanuri trail loops the island past beaches and lookouts in a little over an hour; from the Buchokkaemi lookout, where islanders once held rites for a good catch, you can see Daebudo and Yeongheungdo."
+     },
+     "sources": [
+      {
+       "label": "Bravo (etoday) · Somuuido trail",
+       "url": "https://bravo.etoday.co.kr/view/atc_view/9895"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "Maglev to Yongyu + Muui 1 bus (2026)",
+     "url": "https://infoarounds.com/2025-%EC%97%AC%ED%96%89-%EC%A0%95%EB%B3%B4/muuido-tidal-flat-guide-2026/"
+    },
+    {
+     "label": "Incheon city · Somuuido travel info",
+     "url": "https://www.incheon.go.kr/IC010601/2146467"
+    },
+    {
+     "label": "Bravo (etoday) · Muuido",
+     "url": "https://bravo.etoday.co.kr/view/atc_view/9895"
     }
    ]
   }

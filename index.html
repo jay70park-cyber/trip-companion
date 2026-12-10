@@ -745,7 +745,7 @@ function handoffRow(getO,d,name){
   return row;}
 function kakaoLink(it){return "https://map.kakao.com/link/map/"+encodeURIComponent(it.title||"")+","+it.mapy+","+it.mapx;}
 /* No photo in the list item: show a type icon, then (when the card scrolls into view) try KTO's extra photos (detailImage2). */
-const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d="M6.5 9.5v8M10.5 9.5v8M13.5 9.5v8M17.5 9.5v8"/><path d="M4 20h16"/>',
+const TYPE_IC={island:'<path d="M3 18.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M6.5 15.5c1.5-2.5 4-3.5 7-3.5s5.5 1 7 3.5"/><path d="M12.5 12c-.3-3 .2-5.5 1.5-7.5"/><path d="M14 4.5c-2-.8-4-.3-5 1.2M14 4.5c1.8-.9 3.8-.4 4.8 1.1"/>',sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d="M6.5 9.5v8M10.5 9.5v8M13.5 9.5v8M17.5 9.5v8"/><path d="M4 20h16"/>',
  culture:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a3.5 3.5 0 0 0 3.5-3.5c0-5.2-3.8-9.5-8.5-9.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/>',
  festival:'<path d="M4 20l5-13 8 8z"/><path d="M14 4.5l.5 2M18.5 6l-1.5 1.5M19.5 10.5l-2 .5"/>',
  food:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 4.5v3.5M12 3.5v4.5M15 4.5v3.5"/>',
@@ -755,7 +755,7 @@ const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d=
  mountain:'<path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/>',
  pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'};
 const TYPE_OF={12:"sight",76:"sight",25:"sight",14:"culture",78:"culture",15:"festival",85:"festival",39:"food",82:"food",38:"shop",79:"shop",32:"stay",80:"stay",28:"sport",75:"sport"};
-function typeIcon(it){const k=it.pick?"food":(it.lclsSystm3==="NA010100"||it.cat3==="A01010400")?"mountain":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
+function typeIcon(it){const k=it.pick?"food":(it.__guide||isIsland(it))?"island":(it.lclsSystm3==="NA010100"||it.cat3==="A01010400")?"mountain":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
 const extraImg={};
 function moreImage(it){
   const id=String(it.contentid||"");if(!id||id.startsWith("pick:"))return Promise.resolve("");
@@ -1070,23 +1070,23 @@ async function openHike(m){
 /* ---------- Islands (A: KTO's island class near here · B: hand-written island trip guides, data branch islands/index.json) ---------- */
 const ISLANDS_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/islands/index.json";
 const IK_ALL={
- en:{head:"Island trip guides",headNote:"Ferry, last boat back and stories — all of Korea, nearest first",guide:"Island guide",near:n=>n+(n===1?" island":" islands")+" within 30 km · official tourist info · nearest first",noNear:"No islands listed within 30 km of here.",none:"Could not load the island guides. Check your connection.",
+ en:{others:"Island trip guides farther away",badge:"Guide",nearN:(n,all)=>"Nearest "+n+" of "+all+" islands in Korea · official tourist info · nearest first",head:"Island trip guides",headNote:"Getting there, ferry or bridge, last boat and stories",guide:"Island guide",near:n=>n+(n===1?" island":" islands")+" within 30 km · official tourist info · nearest first",noNear:"No islands listed within 30 km of here.",none:"Could not load the island guides. Check your connection.",
   eyebrow:"Island trip",s1:"Get to the port",s1b:"Get to the ticket office",s2:"Crossing",s2b:"Walk over the bridges",s3:"On the island",s4:"Food near the port",
   ferry:m=>"Ferry about "+m+" min",passport:"Bring your passport — ID is checked to buy a ticket and to board.",book:"Booking / timetable",
   last:(x,h)=>"Last boat about "+x+" (this season) — "+h+" left.",lastLate:x=>"The last boat is about "+x+". You may not get back today: check before you go.",lastDep:(x,h)=>"Last sailing from the port about "+x+" (this season) — "+h+" left.",lastDepGone:x=>"Today's last sailing (about "+x+") has gone. Plan for another day.",lastShut:x=>"Closes about "+x+" (this season), last entry an hour before.",hm:(h,m)=>(h?h+" h ":"")+m+" min",away:d=>d+" away"},
- ko:{head:"섬 여행 안내",headNote:"배편·막배·이야기 — 전국, 가까운 순",guide:"섬 안내",near:n=>"30km 안의 섬 "+n+"곳 · 관광공사 정보 · 가까운 순",noNear:"30km 안에 등록된 섬이 없습니다.",none:"섬 안내를 불러오지 못했습니다. 연결을 확인하세요.",
+ ko:{others:"더 먼 곳의 섬 여행 안내",badge:"안내",nearN:(n,all)=>"전국 섬 "+all+"곳 중 가까운 "+n+"곳 · 관광공사 정보 · 가까운 순",head:"섬 여행 안내",headNote:"가는 길, 배·다리, 막배, 이야기",guide:"섬 안내",near:n=>"30km 안의 섬 "+n+"곳 · 관광공사 정보 · 가까운 순",noNear:"30km 안에 등록된 섬이 없습니다.",none:"섬 안내를 불러오지 못했습니다. 연결을 확인하세요.",
   eyebrow:"섬 여행",s1:"항구까지 가기",s1b:"매표소까지 가기",s2:"바다 건너기",s2b:"다리 건너기",s3:"섬에서",s4:"항구 주변 음식점",
   ferry:m=>"배로 약 "+m+"분",passport:"신분증(외국인은 여권)을 꼭 챙기세요 — 표를 살 때와 배에 탈 때 확인합니다.",book:"예약·시간표",
   last:(x,h)=>"막배 약 "+x+" (현재 계절) — "+h+" 남음",lastLate:x=>"막배는 약 "+x+"입니다. 오늘 돌아오기 어려울 수 있으니 출발 전 확인하세요.",lastDep:(x,h)=>"항구 출발 마지막 배 약 "+x+" (현재 계절) — "+h+" 남음",lastDepGone:x=>"오늘 마지막 배(약 "+x+")는 이미 떠났습니다. 다른 날로 계획하세요.",lastShut:x=>"운영 종료 약 "+x+" (현재 계절), 입장은 1시간 전까지",hm:(h,m)=>(h?h+"시간 ":"")+m+"분",away:d=>"여기서 "+d},
- ja:{head:"島旅ガイド",headNote:"船・最終便・ストーリー — 韓国全土、近い順",guide:"島ガイド",near:n=>"30km以内の島 "+n+"か所・観光公社の情報・近い順",noNear:"30km以内に登録された島はありません。",none:"島ガイドを読み込めませんでした。接続を確認してください。",
+ ja:{others:"もっと遠くの島旅ガイド",badge:"ガイド",nearN:(n,all)=>"韓国の島 "+all+"か所のうち近い "+n+"か所・観光公社の情報・近い順",head:"島旅ガイド",headNote:"行き方、船・橋、最終便、ストーリー",guide:"島ガイド",near:n=>"30km以内の島 "+n+"か所・観光公社の情報・近い順",noNear:"30km以内に登録された島はありません。",none:"島ガイドを読み込めませんでした。接続を確認してください。",
   eyebrow:"島旅",s1:"港まで",s1b:"チケット売り場まで",s2:"海を渡る",s2b:"橋を歩いて渡る",s3:"島で",s4:"港の近くの食事",
   ferry:m=>"船で約"+m+"分",passport:"パスポートを必ず持参 — 乗船券の購入時と乗船時に確認されます。",book:"予約・時刻表",
   last:(x,h)=>"最終便 約"+x+"（今の季節）— 残り"+h,lastLate:x=>"最終便は約"+x+"です。今日中に戻れないかもしれません。出発前に確認してください。",lastDep:(x,h)=>"港発の最終便 約"+x+"（今の季節）— 残り"+h,lastDepGone:x=>"今日の最終便（約"+x+"）は出発済みです。別の日に計画してください。",lastShut:x=>"営業終了 約"+x+"（今の季節）、入場は1時間前まで",hm:(h,m)=>(h?h+"時間":"")+m+"分",away:d=>"ここから"+d},
- zhs:{head:"海岛旅行指南",headNote:"船班·末班船·故事 — 全韩国，由近到远",guide:"海岛指南",near:n=>"30公里内的海岛 "+n+" 个 · 韩国观光公社信息 · 由近到远",noNear:"30公里内没有登记的海岛。",none:"无法加载海岛指南，请检查网络。",
+ zhs:{others:"更远的海岛旅行指南",badge:"指南",nearN:(n,all)=>"全韩国 "+all+" 个海岛中最近的 "+n+" 个 · 韩国观光公社信息 · 由近到远",head:"海岛旅行指南",headNote:"交通、船或桥、末班船、故事",guide:"海岛指南",near:n=>"30公里内的海岛 "+n+" 个 · 韩国观光公社信息 · 由近到远",noNear:"30公里内没有登记的海岛。",none:"无法加载海岛指南，请检查网络。",
   eyebrow:"海岛旅行",s1:"前往码头",s1b:"前往售票处",s2:"渡海",s2b:"步行过桥",s3:"在岛上",s4:"码头附近美食",
   ferry:m=>"乘船约 "+m+" 分钟",passport:"请务必携带护照 — 购票和登船时都要查验证件。",book:"预订 / 时刻表",
   last:(x,h)=>"末班船约 "+x+"（当前季节）— 还剩 "+h,lastLate:x=>"末班船约 "+x+"，今天可能来不及返回，出发前请确认。",lastDep:(x,h)=>"码头末班出发约 "+x+"（当前季节）— 还剩 "+h,lastDepGone:x=>"今天的末班船（约 "+x+"）已开出，请改天安排。",lastShut:x=>"约 "+x+" 关闭（当前季节），关闭前 1 小时停止入场",hm:(h,m)=>(h?h+" 小时 ":"")+m+" 分钟",away:d=>"距此 "+d},
- zht:{head:"島嶼旅行指南",headNote:"船班·末班船·故事 — 全韓國，由近到遠",guide:"島嶼指南",near:n=>"30公里內的島嶼 "+n+" 個 · 韓國觀光公社資訊 · 由近到遠",noNear:"30公里內沒有登記的島嶼。",none:"無法載入島嶼指南，請檢查網路。",
+ zht:{others:"更遠的島嶼旅行指南",badge:"指南",nearN:(n,all)=>"全韓國 "+all+" 個島嶼中最近的 "+n+" 個 · 韓國觀光公社資訊 · 由近到遠",head:"島嶼旅行指南",headNote:"交通、船或橋、末班船、故事",guide:"島嶼指南",near:n=>"30公里內的島嶼 "+n+" 個 · 韓國觀光公社資訊 · 由近到遠",noNear:"30公里內沒有登記的島嶼。",none:"無法載入島嶼指南，請檢查網路。",
   eyebrow:"島嶼旅行",s1:"前往碼頭",s1b:"前往售票處",s2:"渡海",s2b:"步行過橋",s3:"在島上",s4:"碼頭附近美食",
   ferry:m=>"搭船約 "+m+" 分鐘",passport:"請務必攜帶護照 — 購票和登船時都會查驗證件。",book:"預訂 / 時刻表",
   last:(x,h)=>"末班船約 "+x+"（目前季節）— 還剩 "+h,lastLate:x=>"末班船約 "+x+"，今天可能來不及返回，出發前請確認。",lastDep:(x,h)=>"碼頭末班出發約 "+x+"（目前季節）— 還剩 "+h,lastDepGone:x=>"今天的末班船（約 "+x+"）已開出，請改天安排。",lastShut:x=>"約 "+x+" 關閉（目前季節），關閉前 1 小時停止入場",hm:(h,m)=>(h?h+" 小時 ":"")+m+" 分鐘",away:d=>"距此 "+d}};
@@ -1094,47 +1094,49 @@ const ik=k=>(IK_ALL[lang]||IK_ALL.en)[k];
 let islandsReq=null;
 function loadIslands(){if(!islandsReq)islandsReq=fetch(ISLANDS_URL+"?d="+new Date().toISOString().slice(0,10),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>d&&Array.isArray(d.islands)?d.islands:null).catch(()=>{islandsReq=null;return null;});return islandsReq;}
 const isIsland=x=>x.lclsSystm3==="NA020500"||x.cat3==="A01011300";
-// the guide whose island this KTO item is (within 4 km of the guide's island centre or one of its points)
+// the guide whose island this KTO item is (KTO's point for the island within 2.5 km of the guide's island centre)
 function guideFor(it,gs){if(!gs)return null;const la=+it.mapy,lo=+it.mapx;
-  return gs.find(s=>[s.island,...s.points].some(p=>meters(la,lo,p.lat,p.lng)<4000))||null;}
+  return gs.find(s=>meters(la,lo,s.island.lat,s.island.lng)<2500)||null;}
+// all islands KTO lists, nationwide (≈270 in Korean, ≈230 in English), loaded once per language
+const islandsAll={};
+function loadKtoIslands(){const k=lang;if(!islandsAll[k])islandsAll[k]=tour("areaBasedList2",{lclsSystm1:"NA",lclsSystm2:"NA02",lclsSystm3:"NA020500",numOfRows:"1000",pageNo:"1",arrange:"A"})
+  .then(xs=>{for(const x of xs){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}return xs.filter(x=>+x.mapy&&+x.mapx);}).catch(e=>{delete islandsAll[k];throw e;});return islandsAll[k];}
+const ISL_SHOW=20;
 async function searchIslands(pos){
   $("count").textContent=t("loading");$("list").innerHTML="";lastItems=null;
+  for(const n of document.querySelectorAll(".islguides"))n.remove();
   const gReq=loadIslands();
-  let items=[],err=null;
-  if(pos&&(SERVER.tour||localKey("key"))){
-    try{
-      const typeId=lang==="ko"?"12":"76";
-      items=await tour("locationBasedList2",{mapX:String(pos.lng),mapY:String(pos.lat),radius:"20000",contentTypeId:typeId,numOfRows:"300",pageNo:"1",arrange:"E"});
-      try{items=await withAreaList(items,pos,30000,typeId);}catch(e){}
-      items=items.filter(isIsland);
-      for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
-    }catch(e){err=e;items=[];}
-  }
+  let all=[],err=null;
+  if(SERVER.tour||localKey("key")){try{all=await loadKtoIslands();}catch(e){err=e;}}
   const gs=await gReq;
   if(cat!=="island")return;
+  // nearest islands from the whole country, in distance order; a hand-written guide whose island KTO doesn't list
+  // is slotted in at its own distance (never moved up)
+  const rows=all.map(x=>({...x,dist:pos?String(meters(pos.lat,pos.lng,+x.mapy,+x.mapx)):""}));
+  const extra=[];
+  for(const s of gs||[])if(!rows.some(x=>guideFor(x,[s])))extra.push({title:L10(s.name),addr1:L10(s.region),mapy:s.island.lat,mapx:s.island.lng,
+    dist:pos?String(meters(pos.lat,pos.lng,s.island.lat,s.island.lng)):"",__guide:s});
+  let items=rows.concat(extra);
+  if(pos)items.sort((a,b)=>+a.dist-+b.dist);
+  const total=items.length;items=items.slice(0,ISL_SHOW);
   lastItems=items;renderList(items);
-  $("count").textContent=items.length?ik("near")(items.length):pos?ik("noNear"):"";
+  $("count").textContent=items.length?ik("nearN")(items.length,total):"";
   if(err&&!items.length)show("apimsg",err&&err.api?t("apiErr")(err.api):t("netErr"));
-  // rows for islands that have a trip guide get the guide button too
-  if(gs)[...$("list").children].forEach((li,i)=>{const s=guideFor(items[i],gs);if(!s)return;
+  const shown=new Set();
+  [...$("list").children].forEach((li,i)=>{const it=items[i];const s=it.__guide||guideFor(it,gs);if(!s)return;shown.add(s.id);
+    li.classList.add("hasguide");
+    const tt=li.querySelector(".info .t");if(tt)tt.prepend(el("span","badge gd",ik("badge")));
     const b=el("button","small",ik("guide"));b.type="button";b.onclick=()=>openIsland(s);
-    const acts=li.querySelector(".acts");if(acts)acts.prepend(b);});
-  // B: the hand-written island trip guides, nationwide, nearest first — a separate block, the list above stays as KTO returns it
-  for(const n of document.querySelectorAll(".islguides"))n.remove();
-  const box=el("div","islguides");
-  if(!gs){box.append(el("div","meta",ik("none")));$("list").before(box);return;}
-  box.append(el("div","t",ik("head")),el("div","meta",ik("headNote")));
-  const ol=el("ol","places");
-  const rows=gs.map(s=>({s,d:pos?meters(pos.lat,pos.lng,s.port.lat,s.port.lng):null})).sort((a,b)=>a.d!=null&&b.d!=null?a.d-b.d:0);
-  for(const {s,d} of rows){
-    const li=el("li");const info=el("div","info");
-    info.append(el("div","t",L10(s.name)));
-    const dl=el("div","dl");if(d!=null)dl.append(el("span","d",ik("away")(fmtD(d))));dl.append(document.createTextNode(L10(s.region)));info.append(dl);
-    const c=s.cross;info.append(el("div","pm",[s.type==="ferry"?"⛴ "+ik("ferry")(c.min):"🌉 "+L10(c.walk),c.every?L10(c.every):""].filter(Boolean).join(" · ")));
-    const acts=el("div","acts");const g=el("button","small",ik("guide"));g.type="button";g.onclick=()=>openIsland(s);acts.append(g);
-    li.append(el("div","thumb hikethumb",s.type==="ferry"?"⛴":"🏝"),info,acts);ol.append(li);
-  }
-  box.append(ol);$("list").before(box);
+    const acts=li.querySelector(".acts");if(!acts)return;
+    if(it.__guide)acts.innerHTML="";   // no KTO record behind it: the island guide is the guide
+    acts.prepend(b);});
+  // the other island guides (farther away), as a short line at the end — the list above stays in distance order
+  const rest=(gs||[]).filter(s=>!shown.has(s.id)).map(s=>({s,d:pos?meters(pos.lat,pos.lng,s.island.lat,s.island.lng):0})).sort((a,b)=>a.d-b.d);
+  if(!gs){const box=el("div","islguides");box.append(el("div","meta",ik("none")));$("list").after(box);return;}
+  if(rest.length){const box=el("div","islguides");box.append(el("div","t",ik("others")),el("div","meta",ik("headNote")));
+    const row=el("div","row");
+    for(const {s,d} of rest){const b=el("button","ghost small",L10(s.name)+(pos?" · "+fmtD(d):""));b.type="button";b.onclick=()=>openIsland(s);row.append(b);}
+    box.append(row);$("list").after(box);}
 }
 // this season's closing time ("HH:MM", Korea time) for the month now
 function closeToday(c){const m=+new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul",month:"numeric"});const r=(c.close||[]).find(x=>x.months.includes(m));return r?r.time:null;}

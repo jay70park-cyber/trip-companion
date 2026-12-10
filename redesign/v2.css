@@ -181,4 +181,6 @@ ol.places>li .dl .d{white-space:normal}
 .islguides{margin:6px 0 12px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--jade) 7%,var(--surface))}
 .islguides>.t{font-weight:800;font-size:15px}
 .islguides>.meta{font-size:12.5px;margin-top:2px}
-.islguides ol.places>li{background:var(--surface)}
+.islguides .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#list .badge.gd{background:var(--jade);color:#fff}
+ol.places>li.hasguide{border-color:color-mix(in srgb,var(--jade) 55%,var(--line))}

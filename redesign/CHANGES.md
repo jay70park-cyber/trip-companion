@@ -99,3 +99,11 @@
   Shown as a separate "Island trip guides" block (nationwide, nearest first); KTO rows of the same island also get the guide button.
   Guide: get to the port (transit + Google/Naver/Kakao), crossing (time, frequency, fare, passport/ID, booking, weather), this season's last-boat/closing gauge, island points with stories + Listen, food near the port, sources.
 - sw cache tc-shell-v38.
+
+## 2026-12-11 (2) — Islands, after Jay's check
+- List is now the nearest 20 of all ~270 KTO islands nationwide (areaBasedList2, class NA020500), in distance order from the chosen place / you. From Gyeongbokgung: Seoraeseom, Wolmido, Yeongjongdo, Muuido, Nami… — no longer Jeolla first.
+- Island guides sit inside that list at their own distance (badge "안내", never moved up); guides farther away are a short button line below the list.
+- New guides: Nami Island, Muuido (bridge, Silmido tide note).
+- Pins fixed: Purple Island points (Bakjido / Banwoldo were on Anjwado — now OSM island positions), Udobong summit, Oedo.
+- build-islands.mjs no longer moves pins; it checks every pin against KTO, OpenStreetMap and TMAP and refuses to publish if a named match is >500 m away.
+- Island placeholder icon.

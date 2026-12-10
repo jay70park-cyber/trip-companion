@@ -29,6 +29,7 @@ jobs:
       - name: Route, translate and publish
         env:
           TMAP_KEY: ${{ secrets.TMAP_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node pipeline/build-islands.mjs out
       - name: Publish to the data branch

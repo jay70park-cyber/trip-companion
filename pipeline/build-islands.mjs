@@ -1,7 +1,6 @@
 // Publishes the Islands guides (pipeline/islands/islands.json → <outDir>/islands/index.json).
 // Korean and English text is written by hand with sources. This script:
-//  (1) checks each hand-placed coordinate against TMAP's place search and snaps it to the match
-//      when one is found within 5 km (so pins land on the real terminal / beach),
+//  (1) checks every pin against KTO, OpenStreetMap and TMAP (see verify below) and refuses to publish a wrong one,
 //  (2) translates the text into Japanese and Chinese (simplified / traditional) with Claude,
 //      only for text that changed since the last run (cached by hash in the published file),
 //  (3) writes islands/index.json for the app.
@@ -22,28 +21,40 @@ let usd = 0;
 const meters = (a, b) => { const R = 6371000, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
   const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
-async function snap(p) {
-  if (!TMAP || !p.poi) return { lat: p.lat, lng: p.lng, snapped: false };
+// Every pin is checked against the place databases before publishing: KTO (TourAPI), OpenStreetMap and TMAP.
+// A pin passes when a result whose name contains one of its "check" words lies within 500 m of it.
+// If results with that name exist but all are farther away, the pin is wrong: the run stops and nothing is published.
+const KTO = process.env.TOURAPI_KEY || "";
+const norm = (x) => String(x || "").replace(/[\s()·]/g, "").toLowerCase();
+async function candidates(word) {
+  const out = [];
+  if (KTO) try {
+    const qs = new URLSearchParams({ serviceKey: KTO, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", keyword: word, numOfRows: "10", pageNo: "1", arrange: "A" });
+    const it = (await (await fetch(`https://apis.data.go.kr/B551011/KorService2/searchKeyword2?${qs}`)).json())?.response?.body?.items?.item;
+    for (const x of Array.isArray(it) ? it : it ? [it] : []) if (x.mapy) out.push({ src: "KTO", name: x.title, lat: +x.mapy, lng: +x.mapx });
+  } catch (e) {}
   try {
-    const u = `https://apis.openapi.sk.com/tmap/pois?version=1&count=5&reqCoordType=WGS84GEO&resCoordType=WGS84GEO&searchKeyword=${encodeURIComponent(p.poi)}`;
-    const res = await fetch(u, { headers: { appKey: TMAP, Accept: "application/json" } });
-    await sleep(250);
-    if (!res.ok) return { lat: p.lat, lng: p.lng, snapped: false };
-    const list = (await res.json())?.searchPoiInfo?.pois?.poi || [];
-    // only accept a result whose name matches the search word (spaces ignored), within 3 km of the hand-placed point
-    const norm = (x) => String(x || "").replace(/\s+/g, "");
-    const want = norm(p.poi);
-    let best = null;
-    for (const x of list) {
-      const q = { lat: +(x.frontLat || x.noorLat), lng: +(x.frontLon || x.noorLon) };
-      const d = meters(p, q), n = norm(x.name);
-      console.log(`    ? ${x.name} ${q.lat.toFixed(5)},${q.lng.toFixed(5)} ${Math.round(d)} m`);
-      if (d < 3000 && (n === want || n.startsWith(want)) && (!best || d < best.d)) best = { ...q, d, name: x.name };
-    }
-    if (best) { console.log(`  · ${p.poi} → ${best.name} (${Math.round(best.d)} m)`); return { lat: +best.lat.toFixed(6), lng: +best.lng.toFixed(6), snapped: true }; }
-  } catch (e) { console.log(`  ! poi ${p.poi}: ${e.message}`); }
-  console.log(`  · ${p.poi}: kept hand coordinate`);
-  return { lat: p.lat, lng: p.lng, snapped: false };
+    const j = await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=kr&q=${encodeURIComponent(word)}`, { headers: { "User-Agent": "KTripCompanion/1.0 (ktrip.help@gmail.com)" } })).json();
+    for (const x of j) out.push({ src: "OSM", name: x.display_name.split(",")[0], lat: +x.lat, lng: +x.lon });
+  } catch (e) {}
+  await sleep(1100); // OpenStreetMap asks for at most one request a second
+  if (TMAP) try {
+    const j = await (await fetch(`https://apis.openapi.sk.com/tmap/pois?version=1&count=6&reqCoordType=WGS84GEO&resCoordType=WGS84GEO&searchKeyword=${encodeURIComponent(word)}`, { headers: { appKey: TMAP, Accept: "application/json" } })).json();
+    for (const x of j?.searchPoiInfo?.pois?.poi || []) out.push({ src: "TMAP", name: x.name, lat: +(x.frontLat || x.noorLat), lng: +(x.frontLon || x.noorLon) });
+  } catch (e) {}
+  return out;
+}
+const problems = [];
+async function verify(label, p) {
+  if (!p.check || !p.check.length) { console.log(`  ? ${label}: no check words`); return "unchecked"; }
+  const named = [];
+  for (const w of p.check) for (const c of await candidates(w)) if (norm(c.name).includes(norm(w))) named.push({ ...c, d: meters(p, c) });
+  named.sort((a, b) => a.d - b.d);
+  const ok = named.filter((c) => c.d <= 500);
+  if (ok.length) { console.log(`  ✓ ${label}: ${ok.map((c) => `${c.src} ${c.name} ${Math.round(c.d)} m`).slice(0, 3).join(" · ")}`); return "ok"; }
+  if (!named.length) { console.log(`  ? ${label}: not found in KTO / OSM / TMAP — kept as written`); return "unchecked"; }
+  const msg = `${label} (${p.lat},${p.lng}) — nearest named match ${named[0].src} ${named[0].name} at ${named[0].lat.toFixed(5)},${named[0].lng.toFixed(5)}, ${Math.round(named[0].d)} m away`;
+  console.log(`  ✗ ${msg}`); problems.push(msg); return "mismatch";
 }
 
 async function translate(id, strings) {
@@ -88,19 +99,19 @@ for (const s of SRC.islands) {
     if (!tr) tr = old?.tr || null;
   }
   const full = (k) => ({ ...fields[k], ...(tr?.[k] || {}) });
-  const geoKey = fnv(JSON.stringify(["v2", s.port, s.points.map((p) => [p.poi, p.lat, p.lng])]));
-  let geo = old && old.geoKey === geoKey ? old.geo : null;
-  if (!geo) { geo = { port: await snap(s.port), points: [] }; for (const p of s.points) geo.points.push(await snap(p)); }
+  const checked = { port: await verify("port " + s.port.label.ko, s.port), points: [] };
+  for (const p of s.points) checked.points.push(await verify(p.name.ko, p));
   out.push({
-    id: s.id, h, tr, geoKey, geo, type: s.type,
+    id: s.id, h, tr, checked, type: s.type,
     name: full("name"), region: full("region"), intro: full("intro"),
-    port: { lat: geo.port.lat, lng: geo.port.lng, label: full("port.label") },
+    port: { lat: s.port.lat, lng: s.port.lng, label: full("port.label") },
     island: s.island,
     cross: { min: c.min, every: c.every ? full("every") : null, walk: c.walk ? full("walk") : null, fare: full("fare"), how: full("how"),
       close: c.close, closeKind: c.closeKind || (s.type === "ferry" ? "back" : "entry"), closeNote: full("closeNote"), book: c.book ? { url: c.book.url, label: full("book.label") } : null },
-    points: s.points.map((p, i) => ({ n: i + 1, lat: geo.points[i].lat, lng: geo.points[i].lng, name: full(`p${i}.name`), text: full(`p${i}.text`), sources: p.sources || [] })),
+    points: s.points.map((p, i) => ({ n: i + 1, lat: p.lat, lng: p.lng, name: full(`p${i}.name`), text: full(`p${i}.text`), sources: p.sources || [] })),
     sources: s.sources || [],
   });
 }
+if (problems.length) { console.log(`\n${problems.length} pin(s) disagree with the place databases — not publishing:\n- ${problems.join("\n- ")}`); process.exit(1); }
 fs.writeFileSync(prevPath, JSON.stringify({ updated: TODAY, islands: out }) + "\n");
 console.log(`Done: ${out.length} islands, translation cost ~$${usd.toFixed(3)}`);
