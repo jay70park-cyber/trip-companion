@@ -17,9 +17,9 @@
     "en": "Fifteen minutes by ferry from Seongsan Port on Jeju's east tip, Udo ('cow island') is named for its shape — a cow lying down. The island is 3.8 km long with 17 km of coastline: white coral-sand beaches, emerald water and the famous peanut ice cream. Walking all the way round takes 3–4 hours, so most visitors use the island loop bus or rent an e-bike or small electric car."
    },
    "port": {
-    "poi": "성산포항종합여객터미널",
-    "lat": 33.474,
-    "lng": 126.934,
+    "poi": "성산포종합여객터미널",
+    "lat": 33.47206,
+    "lng": 126.93299,
     "label": {
      "ko": "성산포항 종합여객터미널",
      "en": "Seongsanpo Port Ferry Terminal"
@@ -95,9 +95,9 @@
      ]
     },
     {
-     "poi": "우도봉",
-     "lat": 33.496,
-     "lng": 126.962,
+     "poi": "쇠머리오름",
+     "lat": 33.49372,
+     "lng": 126.9596,
      "name": {
       "ko": "우도봉 (소머리오름)",
       "en": "Udobong Peak"
@@ -168,9 +168,9 @@
     "en": "A whole small island off Geoje turned into a garden. In 1969 a couple bought the uninhabited island and spent decades planting it, opening it as a marine botanical garden in 1995. Palms, statues and terraced gardens make it feel Mediterranean. It can only be reached by cruise boat, and the time on the island is fixed at 1 hour 30 minutes."
    },
    "port": {
-    "poi": "장승포유람선터미널",
-    "lat": 34.8665,
-    "lng": 128.7285,
+    "poi": "외도유람선 장승포선착장",
+    "lat": 34.86568,
+    "lng": 128.72413,
     "label": {
      "ko": "장승포 유람선 터미널",
      "en": "Jangseungpo Cruise Terminal"
@@ -283,16 +283,16 @@
    },
    "port": {
     "poi": "퍼플섬 매표소",
-    "lat": 34.7335,
-    "lng": 126.138,
+    "lat": 34.71646,
+    "lng": 126.11698,
     "label": {
      "ko": "퍼플섬 매표소 (안좌도 두리마을)",
      "en": "Purple Island ticket office (Duri village, Anjwado)"
     }
    },
    "island": {
-    "lat": 34.733,
-    "lng": 126.122
+    "lat": 34.715,
+    "lng": 126.116
    },
    "cross": {
     "min": 0,
@@ -342,8 +342,8 @@
    "points": [
     {
      "poi": "퍼플교",
-     "lat": 34.733,
-     "lng": 126.133,
+     "lat": 34.71802,
+     "lng": 126.1207,
      "name": {
       "ko": "퍼플교",
       "en": "Purple Bridge"
@@ -361,8 +361,8 @@
     },
     {
      "poi": "박지도",
-     "lat": 34.734,
-     "lng": 126.126,
+     "lat": 34.71704,
+     "lng": 126.12092,
      "name": {
       "ko": "박지도 라벤더 정원",
       "en": "Bakjido lavender garden"
@@ -384,8 +384,8 @@
     },
     {
      "poi": "반월도",
-     "lat": 34.73,
-     "lng": 126.115,
+     "lat": 34.71246,
+     "lng": 126.11192,
      "name": {
       "ko": "반월도 꽃 정원",
       "en": "Banwoldo flower gardens"
