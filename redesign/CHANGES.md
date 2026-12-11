@@ -118,3 +118,7 @@
 - +6 guides: Gapado, Marado, Biyangdo (Hallim), Somaemuldo, Hansando (Jeseungdang), Jebudo (sea road + cable car) → 11 guides.
 - Guides can name their own step titles (Muuido "bus stop / Muui Bridge", Jebudo "cable car / sea road").
 - KTO rows are matched to a guide by name (Korean or English) within 20 km, else by position (KTO pins Biyangdo at Hallim Port).
+
+## 2026-12-11 (5) — Kakao as 4th pin source
+- KAKAO_REST_KEY (GitHub Secret) added; build-islands.mjs checks pins against KTO, OSM, TMAP and Kakao.
+- Bakjido lavender garden pinned from Kakao (34.70847,126.13496, east end of Bakjido); text updated (35,000 m², 1.2 km from the bridge).

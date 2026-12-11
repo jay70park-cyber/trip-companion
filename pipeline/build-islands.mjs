@@ -21,10 +21,11 @@ let usd = 0;
 const meters = (a, b) => { const R = 6371000, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
   const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
-// Every pin is checked against the place databases before publishing: KTO (TourAPI), OpenStreetMap and TMAP.
+// Every pin is checked against the place databases before publishing: KTO (TourAPI), OpenStreetMap, TMAP and Kakao.
 // A pin passes when a result whose name contains one of its "check" words lies within 500 m of it.
 // If results with that name exist but all are farther away, the pin is wrong: the run stops and nothing is published.
 const KTO = process.env.TOURAPI_KEY || "";
+const KAKAO = process.env.KAKAO_REST_KEY || "";
 const norm = (x) => String(x || "").replace(/[\s()·]/g, "").toLowerCase();
 async function candidates(word) {
   const out = [];
@@ -42,6 +43,10 @@ async function candidates(word) {
     const j = await (await fetch(`https://apis.openapi.sk.com/tmap/pois?version=1&count=6&reqCoordType=WGS84GEO&resCoordType=WGS84GEO&searchKeyword=${encodeURIComponent(word)}`, { headers: { appKey: TMAP, Accept: "application/json" } })).json();
     for (const x of j?.searchPoiInfo?.pois?.poi || []) out.push({ src: "TMAP", name: x.name, lat: +(x.frontLat || x.noorLat), lng: +(x.frontLon || x.noorLon) });
   } catch (e) {}
+  if (KAKAO) try {
+    const j = await (await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?size=8&query=${encodeURIComponent(word)}`, { headers: { Authorization: `KakaoAK ${KAKAO}` } })).json();
+    for (const x of j?.documents || []) out.push({ src: "Kakao", name: x.place_name, lat: +x.y, lng: +x.x });
+  } catch (e) {}
   return out;
 }
 const problems = [];
@@ -52,7 +57,7 @@ async function verify(label, p) {
   named.sort((a, b) => a.d - b.d);
   const ok = named.filter((c) => c.d <= 500);
   if (ok.length) { console.log(`  ✓ ${label}: ${ok.map((c) => `${c.src} ${c.name} ${Math.round(c.d)} m`).slice(0, 3).join(" · ")}`); return "ok"; }
-  if (!named.length) { console.log(`  ? ${label}: not found in KTO / OSM / TMAP — kept as written`); return "unchecked"; }
+  if (!named.length) { console.log(`  ? ${label}: not found in KTO / OSM / TMAP / Kakao — kept as written`); return "unchecked"; }
   const msg = `${label} (${p.lat},${p.lng}) — nearest named match ${named[0].src} ${named[0].name} at ${named[0].lat.toFixed(5)},${named[0].lng.toFixed(5)}, ${Math.round(named[0].d)} m away`;
   console.log(`  ✗ ${msg}`); problems.push(msg); return "mismatch";
 }

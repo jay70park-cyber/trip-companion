@@ -386,28 +386,32 @@
      ]
     },
     {
-     "lat": 34.70823,
-     "lng": 126.12852,
+     "lat": 34.70847,
+     "lng": 126.13496,
      "name": {
-      "ko": "박지도와 라벤더 정원",
-      "en": "Bakjido and its lavender garden"
+      "ko": "박지도 라벤더 정원",
+      "en": "Bakjido lavender garden"
      },
      "text": {
-      "ko": "퍼플교를 건너면 닿는 첫 섬입니다. 5월이면 섬 동쪽의 프렌치 라벤더 정원이 피어 퍼플섬 라벤더 축제가 열립니다. 섬을 도는 해안 산책로는 약 4km로, 천천히 걸으며 보라색 지붕의 마을과 바다를 함께 볼 수 있습니다.",
-      "en": "The first island you reach over the Purple Bridge. In May the French lavender garden on the island's east side blooms for the Purple Island Lavender Festival. A coastal path of about 4 km circles the island past purple-roofed houses and the sea."
+      "ko": "박지도 동쪽 끝에 있는 약 3만 5천㎡ 규모의 프렌치 라벤더 정원입니다. 퍼플교를 건너 박지도 입구에서 약 1.2km를 걸으면 닿습니다. 5월이면 라벤더가 피어 퍼플섬 라벤더 축제가 열리고, 축제가 끝난 뒤에도 2주 정도 더 개방합니다. 섬을 도는 해안 산책로를 따라 보라색 지붕의 마을과 바다를 함께 볼 수 있습니다.",
+      "en": "A French lavender garden of about 35,000 m² at the eastern end of Bakjido, about 1.2 km on foot from where the Purple Bridge lands. The lavender blooms in May for the Purple Island Lavender Festival, and the garden stays open for about two weeks after it. The coastal path around the island passes purple-roofed houses and the sea."
      },
      "sources": [
       {
-       "label": "Wikitree · 2026 lavender festival",
-       "url": "https://www.wikitree.co.kr/articles/1137419"
+       "label": "Newsis via FN News · 35,000 m² lavender garden",
+       "url": "https://www.fnnews.com/news/202304241741280252"
       },
       {
-       "label": "Travelmapjourney · coastal paths, gardens (2026)",
-       "url": "https://travelmapjourney.com/sinan-purple-island-banwoldo-verbena-2026/"
+       "label": "Brunch · 1.2 km from the Bakjido entrance (2026)",
+       "url": "https://brunch.co.kr/@jhyang2020/201"
+      },
+      {
+       "label": "Telltrip · open ~2 weeks after the festival",
+       "url": "https://www.telltrip.com/domestic-travel/shinan-purple-island-lavender-bridge-walk/"
       }
      ],
      "check": [
-      "박지도"
+      "박지도라벤더정원"
      ]
     },
     {
