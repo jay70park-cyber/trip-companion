@@ -107,3 +107,8 @@
 - Pins fixed: Purple Island points (Bakjido / Banwoldo were on Anjwado — now OSM island positions), Udobong summit, Oedo.
 - build-islands.mjs no longer moves pins; it checks every pin against KTO, OpenStreetMap and TMAP and refuses to publish if a named match is >500 m away.
 - Island placeholder icon.
+
+## 2026-12-11 (3) — Search radius
+- Changing the radius now searches again right away (before: only after pressing Search).
+- Islands and Hikes now obey the radius. They get trip-sized choices: 10 / 30 / 50 / 100 km / All Korea (islands default 100 km, hikes 30 km); places keep 1–20 km. Each kind remembers its own choice.
+- Nothing inside the radius → "Nothing within 10 km. Nearest: Ueumdo (24.3 km)" + "Widen the radius" button.
