@@ -18,4 +18,5 @@ jobs:
       - env:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
           TMAP_KEY: ${{ secrets.TMAP_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
         run: node pipeline/diag-codes.mjs
