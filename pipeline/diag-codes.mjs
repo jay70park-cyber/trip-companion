@@ -5,7 +5,7 @@ async function call(sv, op, p) {
   const t = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/${op}?${qs}`)).text();
   try { const j = JSON.parse(t); const it = j?.response?.body?.items?.item; return { n: j?.response?.body?.totalCount, items: Array.isArray(it) ? it : it ? [it] : [] }; } catch { console.log("raw", op, t.slice(0, 200)); return { items: [] }; }
 }
-const words = ["가평나루", "남이섬선착장", "남이섬 매표소", "메타세쿼이아", "남이섬 메타세쿼이아길", "남이나루", "용유역", "무의도입구", "소무의인도교", "소무의도", "광명항", "하나개해상관광탐방로", "실미도해수욕장", "실미도유원지", "무의대교", "퍼플섬매표소", "문브릿지", "반월도 매표소", "박지도선착장", "외도보타니아 선착장", "성산포항"];
+const words = ["운진항", "마라도", "마라도 국토최남단비", "송악산항", "산이수동항", "비양도", "비양봉", "한림항 도선대합실", "비양도선착장", "통영항여객선터미널", "통영여객선터미널", "소매물도선착장", "망태봉", "제승당", "한산도", "제승당선착장", "전곡항", "서해랑 제부도해상케이블카", "제부도", "제부도 매바위", "제부도해수욕장", "제부도 바닷길", "가파도선착장", "가파도 상동포구"];
 for (const w of words) {
   const r = await call("KorService2", "searchKeyword2", { keyword: w, numOfRows: "8", pageNo: "1", arrange: "A" });
   console.log(`== KTO "${w}"`); for (const x of r.items) console.log(`   ${x.title} | ${x.mapy},${x.mapx} | ${x.addr1}`);
