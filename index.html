@@ -1126,8 +1126,12 @@ let islandsReq=null;
 function loadIslands(){if(!islandsReq)islandsReq=fetch(ISLANDS_URL+"?d="+new Date().toISOString().slice(0,10),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>d&&Array.isArray(d.islands)?d.islands:null).catch(()=>{islandsReq=null;return null;});return islandsReq;}
 const isIsland=x=>x.lclsSystm3==="NA020500"||x.cat3==="A01011300";
 // the guide whose island this KTO item is (KTO's point for the island within 2.5 km of the guide's island centre)
-function guideFor(it,gs){if(!gs)return null;const la=+it.mapy,lo=+it.mapx;
-  return gs.find(s=>meters(la,lo,s.island.lat,s.island.lng)<2500)||null;}
+function guideFor(it,gs){if(!gs||!it||it.__guide)return null;const la=+it.mapy,lo=+it.mapx;
+  // by name (KTO sometimes pins an island at its ferry port, e.g. Biyangdo at Hallim) within 20 km, else by position
+  const nm=String(it.title||"").replace(/\s/g,"").toLowerCase();
+  const keys=s=>[...(s.kto||[]),String((s.name&&s.name.en)||"").replace(/\(.*?\)|island|botania/gi,"").replace(/\s/g,"").toLowerCase()].filter(k=>k.length>=2);
+  return gs.find(s=>keys(s).some(k=>nm.includes(k))&&meters(la,lo,s.island.lat,s.island.lng)<20000)
+    ||gs.find(s=>meters(la,lo,s.island.lat,s.island.lng)<2500)||null;}
 // all islands KTO lists, nationwide (≈270 in Korean, ≈230 in English), loaded once per language
 const islandsAll={};
 function loadKtoIslands(){const k=lang;if(!islandsAll[k])islandsAll[k]=tour("areaBasedList2",{lclsSystm1:"NA",lclsSystm2:"NA02",lclsSystm3:"NA020500",numOfRows:"1000",pageNo:"1",arrange:"A"})
@@ -1198,14 +1202,14 @@ async function openIsland(s){
   const mn=el("span","meta");mn.id="mapnote";tools.append(fb,ab,mn);g.append(tools);
   // 1. to the port / ticket office, from where you are now
   const st={title:L10(s.port.label),mapy:s.port.lat,mapx:s.port.lng};
-  const s1=step(1,ferry?ik("s1"):ik("s1b"));s1.body.append(el("div","t",(ferry?"⛴ ":"🎫 ")+L10(s.port.label)));
+  const s1=step(1,c.step1?L10(c.step1):ferry?ik("s1"):ik("s1b"));s1.body.append(el("div","t",(ferry?"⛴ ":"🎫 ")+L10(s.port.label)));
   const fromLine=el("div","meta");s1.body.append(fromLine);
   const setFrom=()=>{fromLine.textContent=t("from")+": "+(gpsPos?t("fromGps"):areaPos()?t("fromArea")(areaName()):"—");};setFrom();
   const r1=el("div");const b1=el("button",null,t("s1btn"));b1.type="button";s1.body.append(b1);
   b1.onclick=async()=>{b1.disabled=true;try{const o=await freshOrigin();setFrom();if(!o){show("gpsmsg",t("needPos"));return;}await loadTransit(st,o,r1);}finally{b1.disabled=false;}};
   s1.body.append(r1,handoffRow(async()=>{const o=await freshOrigin();setFrom();return o;},{lat:+st.mapy,lng:+st.mapx},st.title));
   // 2. the crossing: ferry facts, ID, booking, last boat
-  const s2=step(2,ferry?ik("s2"):ik("s2b"));
+  const s2=step(2,c.step2?L10(c.step2):ferry?ik("s2"):ik("s2b"));
   if(ferry){s2.body.append(el("div","t","⛴ "+[ik("ferry")(c.min),c.every?L10(c.every):""].filter(Boolean).join(" · ")));
     s2.body.append(el("div","msg","🛂 "+ik("passport")));}
   else s2.body.append(el("div","t","🌉 "+L10(c.walk)));

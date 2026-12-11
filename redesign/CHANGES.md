@@ -112,3 +112,9 @@
 - Changing the radius now searches again right away (before: only after pressing Search).
 - Islands and Hikes now obey the radius. They get trip-sized choices: 10 / 30 / 50 / 100 km / All Korea (islands default 100 km, hikes 30 km); places keep 1–20 km. Each kind remembers its own choice.
 - Nothing inside the radius → "Nothing within 10 km. Nearest: Ueumdo (24.3 km)" + "Widen the radius" button.
+
+## 2026-12-11 (4) — More island guides
+- Production deploy of everything above (main@2a82a8f).
+- +6 guides: Gapado, Marado, Biyangdo (Hallim), Somaemuldo, Hansando (Jeseungdang), Jebudo (sea road + cable car) → 11 guides.
+- Guides can name their own step titles (Muuido "bus stop / Muui Bridge", Jebudo "cable car / sea road").
+- KTO rows are matched to a guide by name (Korean or English) within 20 km, else by position (KTO pins Biyangdo at Hallim Port).

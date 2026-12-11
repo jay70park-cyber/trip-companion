@@ -161,6 +161,9 @@
      "label": "Seasonal last ferries (winter 5 pm, summer 6:30 pm)",
      "url": "https://brunch.co.kr/@tlmoney/339"
     }
+   ],
+   "kto": [
+    "우도"
    ]
   },
   {
@@ -280,6 +283,9 @@
      "label": "Reportera · garden hours, rules",
      "url": "https://www.reportera.co.kr/travel/geoje-oedo-botania-summer-sea/?amp=1"
     }
+   ],
+   "kto": [
+    "외도"
    ]
   },
   {
@@ -439,6 +445,10 @@
      "label": "Telltrip · 1,462 m footbridge",
      "url": "https://www.telltrip.com/domestic-travel/shinan-purple-island-lavender-bridge-walk/"
     }
+   ],
+   "kto": [
+    "박지도",
+    "반월도"
    ]
   },
   {
@@ -575,6 +585,9 @@
      "label": "Tripzilla · getting there",
      "url": "https://www.tripzilla.com/guide-nami-island-best-day-trip-seoul/15457"
     }
+   ],
+   "kto": [
+    "남이섬"
    ]
   },
   {
@@ -633,6 +646,14 @@
       "en": "Muuido tide table (badatime)"
      },
      "url": "https://www.badatime.com"
+    },
+    "step1": {
+     "ko": "버스 정류장까지 가기",
+     "en": "Get to the bus stop"
+    },
+    "step2": {
+     "ko": "무의대교 건너기",
+     "en": "Over the Muui Bridge"
     }
    },
    "points": [
@@ -733,6 +754,758 @@
     {
      "label": "Bravo (etoday) · Muuido",
      "url": "https://bravo.etoday.co.kr/view/atc_view/9895"
+    }
+   ],
+   "kto": [
+    "무의도"
+   ]
+  },
+  {
+   "id": "gapado",
+   "type": "ferry",
+   "kto": [
+    "가파도"
+   ],
+   "name": {
+    "ko": "가파도",
+    "en": "Gapado Island"
+   },
+   "region": {
+    "ko": "제주 대정 (운진항에서 배)",
+    "en": "Daejeong, Jeju (boat from Unjin Port)"
+   },
+   "intro": {
+    "ko": "제주 남서쪽 운진항에서 배로 10여 분 거리의 납작한 섬입니다. 가장 높은 곳이 20m 남짓이라 섬 어디서나 바다와 한라산, 산방산이 함께 보입니다. 봄이면 섬 전체가 청보리밭으로 덮여 청보리축제가 열리고, 돌담길과 바다를 따라 걷는 제주올레 10-1코스가 섬을 한 바퀴 돕니다.",
+    "en": "A flat island about ten minutes by boat from Unjin Port in south-west Jeju. Its highest point is only about 20 m, so from anywhere on the island you see the sea together with Hallasan and Sanbangsan. In spring the whole island turns green with barley for the Green Barley Festival, and Jeju Olle Route 10-1 loops the island along stone walls and the shore."
+   },
+   "port": {
+    "lat": 33.2095,
+    "lng": 126.2583,
+    "check": [
+     "운진항"
+    ],
+    "label": {
+     "ko": "운진항 여객선터미널 (모슬포 남항)",
+     "en": "Unjin Port ferry terminal (Moseulpo South Port)"
+    }
+   },
+   "island": {
+    "lat": 33.1701,
+    "lng": 126.27158
+   },
+   "cross": {
+    "min": 10,
+    "every": {
+     "ko": "하루 여러 편 (계절별 시간표)",
+     "en": "Several sailings a day (seasonal timetable)"
+    },
+    "fare": {
+     "ko": "어른 왕복 약 15,500원 (해상공원 입장료 포함, 2026)",
+     "en": "About ₩15,500 return for adults, marine park fee included (2026)"
+    },
+    "how": {
+     "ko": "온라인 예약 없이 운진항에서 당일 현장 발권만 합니다. 표를 살 때 들어가는 배와 나오는 배가 함께 정해지고, 섬에 머무는 시간은 보통 2시간 정도입니다. 승선자 모두 신분증 원본이 필요하니 여권을 꼭 챙기세요. 출항 20분 전에 발권이 마감되니 넉넉히 일찍 가세요.",
+     "en": "No online booking — buy tickets on the day at Unjin Port. Your boat in and boat out are fixed together when you buy, usually giving about two hours on the island. Every passenger needs original ID, so bring your passport. Ticket sales close 20 minutes before departure, so arrive early."
+    },
+    "close": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "16:10"
+     }
+    ],
+    "closeKind": "back",
+    "closeNote": {
+     "ko": "가파도에서 나오는 마지막 배는 약 오후 4시 10분(2026년 여름 기준)입니다. 날씨로 결항이 잦으니 당일 운항 정보를 확인하세요.",
+     "en": "The last boat back from Gapado is around 4:10 pm (summer 2026). Bad weather often cancels sailings — check on the day."
+    },
+    "book": null
+   },
+   "points": [
+    {
+     "lat": 33.174219,
+     "lng": 126.270789,
+     "check": [
+      "가파도 올레"
+     ],
+     "name": {
+      "ko": "상동포구와 올레 10-1코스",
+      "en": "Sangdong pier and Olle Route 10-1"
+     },
+     "text": {
+      "ko": "배가 닿는 상동포구에서 제주올레 10-1코스가 시작됩니다. 돌담 사이 밭길과 해안길을 따라 섬을 한 바퀴 도는 길로, 천천히 걸어도 돌아가는 배 시간 안에 충분히 둘러볼 수 있습니다. 봄에는 청보리, 가을에는 코스모스가 길을 채웁니다.",
+      "en": "Jeju Olle Route 10-1 starts at Sangdong pier where the boat lands. It loops the island along field paths between stone walls and the coast, easy to finish before your return boat. Green barley fills it in spring, cosmos in autumn."
+     },
+     "sources": [
+      {
+       "label": "trvlogue · Gapado ferry guide",
+       "url": "https://www.trvlogue.com/ko/gapado-island-ferry-guide"
+      }
+     ]
+    },
+    {
+     "lat": 33.169011,
+     "lng": 126.268899,
+     "check": [
+      "소망전망대"
+     ],
+     "name": {
+      "ko": "가파도 소망전망대",
+      "en": "Somang Observatory"
+     },
+     "text": {
+      "ko": "섬 한가운데의 가장 높은 언덕입니다. 낮은 섬이라 이 작은 언덕에서도 사방이 트여, 북쪽으로 산방산과 한라산이, 남쪽으로 마라도가 보입니다.",
+      "en": "The highest hill, in the middle of the island. Because Gapado is so low, even this small rise gives views all round: Sanbangsan and Hallasan to the north, Marado to the south."
+     },
+     "sources": []
+    }
+   ],
+   "sources": [
+    {
+     "label": "trvlogue · ferry 10 min, ID, on-site tickets, ~2 h stay",
+     "url": "https://www.trvlogue.com/ko/gapado-island-ferry-guide"
+    },
+    {
+     "label": "Gapado fares 2026",
+     "url": "https://gusle.kr/%EA%B0%80%ED%8C%8C%EB%8F%84-%EB%B0%B0-%EC%98%88%EC%95%BD-%EC%8B%9C%EA%B0%84%ED%91%9C-%EC%9A%94%EA%B8%88-%EC%B4%9D%EC%A0%95%EB%A6%AC-2026%EB%85%84-%EC%B5%9C%EC%8B%A0/"
+    },
+    {
+     "label": "Gapado → Unjin timetable (2026)",
+     "url": "https://info.koreacharts.com/shiptime/492/515/contents.html"
+    }
+   ]
+  },
+  {
+   "id": "marado",
+   "type": "ferry",
+   "kto": [
+    "마라도"
+   ],
+   "name": {
+    "ko": "마라도",
+    "en": "Marado Island"
+   },
+   "region": {
+    "ko": "제주 대정 (운진항·송악산항에서 배)",
+    "en": "Daejeong, Jeju (boat from Unjin or Songaksan Port)"
+   },
+   "intro": {
+    "ko": "대한민국 가장 남쪽의 섬입니다. 나무가 거의 없는 초원 섬을 걸어서 한 바퀴 돌 수 있고, '국토 최남단' 표지석과 하얀 등대가 있습니다. 섬에 숙박시설이 없어 당일로만 다녀오며, 섬에서 먹는 짜장면이 명물입니다.",
+    "en": "Korea's southernmost island. You can walk all the way round this almost treeless grassy island, past the 'southernmost point' stone and a white lighthouse. There is nowhere to stay, so it is a day trip only — and jjajangmyeon on the island is the classic thing to eat."
+   },
+   "port": {
+    "lat": 33.2095,
+    "lng": 126.2583,
+    "check": [
+     "운진항"
+    ],
+    "label": {
+     "ko": "운진항 여객선터미널",
+     "en": "Unjin Port ferry terminal"
+    }
+   },
+   "island": {
+    "lat": 33.11847,
+    "lng": 126.26749
+   },
+   "cross": {
+    "min": 30,
+    "every": {
+     "ko": "하루 4~7회 (항구별로 다름)",
+     "en": "4–7 sailings a day, depending on the port"
+    },
+    "fare": {
+     "ko": "어른 왕복 약 21,000원 (송악산항 기준, 2026)",
+     "en": "About ₩21,000 return for adults (from Songaksan, 2026)"
+    },
+    "how": {
+     "ko": "배는 운진항과 송악산항(산이수동항) 두 곳에서 떠나며, 선사와 예약 방법이 서로 다릅니다. 예약한 항구로 가야 탈 수 있어요. 정원이 정해져 있어 하루 전까지 온라인으로 예약하는 것이 안전합니다. 승선권과 함께 신분증(외국인은 여권)이 필요하고, 섬에 머무는 시간은 약 1시간 40분~2시간입니다.",
+     "en": "Boats leave from two ports, Unjin and Songaksan (Sanisudong), run by different companies with separate booking — go to the port you booked. Seats are limited, so booking online by the day before is safest. You need your ticket and ID (passport for foreign visitors); time on the island is about 1 h 40 min to 2 h."
+    },
+    "close": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "15:50"
+     }
+    ],
+    "closeKind": "back",
+    "closeNote": {
+     "ko": "마라도에서 나오는 마지막 배는 대략 오후 3시 50분 무렵이며 매달 시간표가 바뀝니다. 날씨에 따라 갑자기 바뀌거나 결항하니 출발 직전까지 확인하세요.",
+     "en": "The last boat back from Marado is roughly 3:50 pm, and the timetable changes month to month. Weather can change or cancel sailings at short notice — check right up to departure."
+    },
+    "book": {
+     "label": {
+      "ko": "송악산항 선사 (마라도가는여객선)",
+      "en": "Songaksan ferry company"
+     },
+     "url": "https://www.songakferry.com"
+    }
+   },
+   "points": [
+    {
+     "lat": 33.11698,
+     "lng": 126.26922,
+     "check": [
+      "마라도 등대"
+     ],
+     "name": {
+      "ko": "마라도 등대와 최남단 표지석",
+      "en": "Marado lighthouse and the southernmost point"
+     },
+     "text": {
+      "ko": "선착장에서 섬을 따라 걸으면 하얀 마라도 등대에 닿고, 그 아래 해안에 '대한민국 최남단' 표지석이 있습니다. 섬 둘레는 천천히 걸어도 1시간 남짓이라 돌아가는 배 시간 안에 짜장면 한 그릇까지 여유롭게 즐길 수 있습니다.",
+      "en": "Follow the path from the pier to the white Marado lighthouse; below it on the shore stands the stone marking Korea's southernmost point. The loop takes little more than an hour at an easy pace, leaving time for a bowl of jjajangmyeon before your boat."
+     },
+     "sources": [
+      {
+       "label": "Waug · Marado ferry guide",
+       "url": "https://www.waug.com/magazines/1483"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "Marado ferry 2026 (two ports, fares)",
+     "url": "https://gusle.kr/%EB%A7%88%EB%9D%BC%EB%8F%84-%EB%B0%B0%ED%8E%B8-%EC%98%88%EB%A7%A4-%EC%8B%9C%EA%B0%84%ED%91%9C-%EC%9A%94%EA%B8%88-%EC%B4%9D%EC%A0%95%EB%A6%AC-2026%EB%85%84-%EC%B5%9C%EC%8B%A0/"
+    },
+    {
+     "label": "Brunch · booking, stay time",
+     "url": "https://brunch.co.kr/@tlmoney/341"
+    },
+    {
+     "label": "Waug · ID, no lodging",
+     "url": "https://www.waug.com/magazines/1483"
+    }
+   ]
+  },
+  {
+   "id": "biyangdo",
+   "type": "ferry",
+   "kto": [
+    "비양도"
+   ],
+   "name": {
+    "ko": "비양도 (제주 한림)",
+    "en": "Biyangdo Island (Hallim, Jeju)"
+   },
+   "region": {
+    "ko": "제주 한림 (한림항에서 배)",
+    "en": "Hallim, Jeju (boat from Hallim Port)"
+   },
+   "intro": {
+    "ko": "협재해수욕장 앞바다에 떠 있는 작은 화산섬으로, '날아온 섬'이라는 이름처럼 탄생을 기록한 옛 문헌이 남아 있는 곳입니다. 한림항에서 배로 15분이면 닿고, 섬 가운데 비양봉에 오르거나 해안길을 따라 섬을 한 바퀴 돌 수 있습니다.",
+    "en": "A small volcanic island off Hyeopjae Beach. Its name means 'the island that flew here', and old records describing its birth survive. It is 15 minutes by boat from Hallim Port; climb Biyangbong in the middle or walk the coastal loop."
+   },
+   "port": {
+    "lat": 33.41906,
+    "lng": 126.26256,
+    "check": [
+     "비양도선착장"
+    ],
+    "label": {
+     "ko": "한림항 도선대합실 (비양도 배 타는 곳)",
+     "en": "Hallim Port ferry waiting room (Biyangdo boats)"
+    }
+   },
+   "island": {
+    "lat": 33.40831,
+    "lng": 126.22749
+   },
+   "cross": {
+    "min": 15,
+    "every": {
+     "ko": "하루 약 4회씩, 두 선사 (비양도호·2천년호)",
+     "en": "About 4 sailings a day each, two companies (Biyangdo-ho, 2000nyeon-ho)"
+    },
+    "fare": {
+     "ko": "어른 약 9,000원",
+     "en": "Adults about ₩9,000"
+    },
+    "how": {
+     "ko": "온라인 예약 없이 한림항 대합실 창구에서 당일 표를 삽니다. 주말·성수기에는 원하는 배가 매진될 수 있으니 20~30분 먼저 도착하세요. 두 선사의 시간표가 서로 다르니 돌아오는 배를 확인해 두세요. 신분증(외국인은 여권)을 챙기세요.",
+     "en": "No online booking — buy tickets on the day at the Hallim Port window. At weekends and in peak season boats sell out, so arrive 20–30 minutes early. The two companies run different timetables, so note your boat back. Bring ID (passport for foreign visitors)."
+    },
+    "close": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "15:20"
+     }
+    ],
+    "closeKind": "depart",
+    "closeNote": {
+     "ko": "비양도호의 한림항 마지막 출발은 오후 3시 20분입니다(2천년호는 시간표가 다름). 날씨로 결항이 잦으니 당일 아침 선사에 확인하세요. 비양도호 064-796-3515 · 2천년호 064-796-7522",
+     "en": "Biyangdo-ho's last departure from Hallim is 3:20 pm (2000nyeon-ho runs its own timetable). Sailings are often cancelled in bad weather — call on the morning. Biyangdo-ho 064-796-3515 · 2000nyeon-ho 064-796-7522"
+    },
+    "book": null
+   },
+   "points": [
+    {
+     "lat": 33.408546,
+     "lng": 126.227103,
+     "check": [
+      "비양봉"
+     ],
+     "name": {
+      "ko": "비양봉과 해안 일주길",
+      "en": "Biyangbong and the coastal loop"
+     },
+     "text": {
+      "ko": "섬 가운데의 오름 비양봉에 오르면 협재 바다와 한림 일대가 내려다보입니다. 해안 일주길에서는 아기를 업은 모습의 '애기업은돌'과 코끼리 바위 같은 기암, 바닷물로 된 염습지 '펄랑못'을 볼 수 있습니다.",
+      "en": "Climb Biyangbong, the cone in the middle, for views over Hyeopjae's sea and Hallim. The coastal loop passes rock formations such as 'the stone carrying a baby' and Elephant Rock, and Peollangmot, a rare saltwater marsh."
+     },
+     "sources": [
+      {
+       "label": "KTO via koreacharts · Biyangdo pier",
+       "url": "https://info.koreacharts.com/tour/2799740/contents.html"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "KTO · Biyangdo pier (15 min, timetable, phone)",
+     "url": "https://info.koreacharts.com/tour/2799740/contents.html"
+    },
+    {
+     "label": "On-site tickets only (2026)",
+     "url": "https://thinknection.idelighter.com/2026/07/blog-post_96.html"
+    },
+    {
+     "label": "NOL · Hallim Port fare",
+     "url": "https://world.nol.com/en/content/pois/5c5aa3d7-666b-4079-8ae3-7accd41e8054"
+    }
+   ]
+  },
+  {
+   "id": "somaemuldo",
+   "type": "ferry",
+   "kto": [
+    "소매물도"
+   ],
+   "name": {
+    "ko": "소매물도",
+    "en": "Somaemuldo Island"
+   },
+   "region": {
+    "ko": "경남 통영 (통영항·거제 저구항에서 배)",
+    "en": "Tongyeong, Gyeongnam (boat from Tongyeong or Jeogu, Geoje)"
+   },
+   "intro": {
+    "ko": "하얀 등대가 서 있는 등대섬과 이어진 작은 섬으로, 국가 명승으로 지정된 남해의 절경입니다. 소매물도와 등대섬 사이 약 70m의 몽돌길은 하루 두 번 썰물 때만 드러나 걸어서 건널 수 있습니다. 섬을 도는 4.2km 길은 해발 152m 망태봉을 지나며 약 2시간 30분이 걸립니다.",
+    "en": "A small island joined to Lighthouse Island and its white lighthouse — a designated national scenic site on the south coast. The roughly 70 m pebble path between them appears only at low tide, twice a day, when you can walk across. A 4.2 km loop over 152 m Mangtaebong takes about two and a half hours."
+   },
+   "port": {
+    "lat": 34.83978,
+    "lng": 128.42027,
+    "check": [
+     "통영항여객선터미널"
+    ],
+    "label": {
+     "ko": "통영항 여객선터미널",
+     "en": "Tongyeong Port ferry terminal"
+    }
+   },
+   "island": {
+    "lat": 34.62662,
+    "lng": 128.54936
+   },
+   "cross": {
+    "min": 90,
+    "every": {
+     "ko": "통영항 평일 3회·주말 5회 (거제 저구항은 30~50분, 하루 3~4회)",
+     "en": "From Tongyeong 3 a day on weekdays, 5 at weekends (from Jeogu, Geoje: 30–50 min, 3–4 a day)"
+    },
+    "fare": {
+     "ko": "소매물도→통영 편도 어른 약 16,600원부터",
+     "en": "Somaemuldo → Tongyeong one way from about ₩16,600 for adults"
+    },
+    "how": {
+     "ko": "통영항에서는 비진도를 거쳐 1시간 30분~1시간 50분 걸리고, 거제 저구항에서 가면 30~50분으로 짧습니다. '가보고 싶은 섬' 웹사이트·앱에서 예약할 수 있고 주말엔 매진이 빠릅니다. 신분증이 없으면 배를 탈 수 없으니 여권을 꼭 챙기세요. 등대섬 몽돌길은 물때표로 썰물 시간을 확인하고 가야 합니다.",
+     "en": "From Tongyeong the boat calls at Bijindo and takes 1 h 30 min to 1 h 50 min; from Jeogu Port on Geoje it is only 30–50 minutes. Book on the 'Gabogo sipeun seom' website or app — weekends sell out fast. You can't board without ID, so bring your passport. Check the tide table for low water before heading to the pebble path."
+    },
+    "close": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "16:30"
+     }
+    ],
+    "closeKind": "back",
+    "closeNote": {
+     "ko": "소매물도에서 통영으로 나오는 마지막 배는 약 오후 4시 30분입니다. 섬에서는 야영이 금지돼 있어, 묵으려면 민박을 미리 예약해야 합니다.",
+     "en": "The last boat from Somaemuldo to Tongyeong is around 4:30 pm. Camping is banned on the island, so book a minbak in advance if you stay."
+    },
+    "book": {
+     "label": {
+      "ko": "가보고 싶은 섬 (여객선 예약)",
+      "en": "Gabogo sipeun seom (ferry booking)"
+     },
+     "url": "https://island.theksa.co.kr"
+    }
+   },
+   "points": [
+    {
+     "lat": 34.62536,
+     "lng": 128.54988,
+     "check": [
+      "망태봉"
+     ],
+     "name": {
+      "ko": "망태봉",
+      "en": "Mangtaebong"
+     },
+     "text": {
+      "ko": "해발 152m의 섬 정상으로, 이곳에서 등대섬과 깎아지른 해안 절벽이 한눈에 내려다보입니다. 사진가들이 가장 많이 찾는 전망 자리입니다.",
+      "en": "The island's 152 m summit, looking straight down on Lighthouse Island and the sheer sea cliffs — the favourite viewpoint of photographers."
+     },
+     "sources": [
+      {
+       "label": "Telltrip · 4.2 km loop, Mangtaebong",
+       "url": "https://www.telltrip.com/domestic-travel/tongyeong-somaemuldo-island-trekking-course/"
+      }
+     ]
+    },
+    {
+     "lat": 34.61952,
+     "lng": 128.54806,
+     "check": [
+      "등대섬"
+     ],
+     "name": {
+      "ko": "열목개 몽돌길과 등대섬",
+      "en": "The pebble path to Lighthouse Island"
+     },
+     "text": {
+      "ko": "하루 두 번 물이 빠질 때만 드러나는 약 70m의 몽돌 바닷길을 건너면 하얀 등대가 서 있는 등대섬입니다. 물이 들어오기 시작하면 금방 잠기니, 간조 시간 앞뒤로 여유 있게 다녀오세요.",
+      "en": "Cross the roughly 70 m pebble path, uncovered only twice a day at low tide, to reach Lighthouse Island and its white lighthouse. It floods quickly once the tide turns, so go and return well around low water."
+     },
+     "sources": [
+      {
+       "label": "Brunch · pebble path twice a day",
+       "url": "https://brunch.co.kr/@qrssa/5176"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "Tongyeong / Jeogu sailings, ID rule",
+     "url": "https://baby.tali.kr/%EC%86%8C%EB%A7%A4%EB%AC%BC%EB%8F%84-%EB%AC%BC%EB%95%8C-%EB%B0%B0%ED%8E%B8-%EB%82%A0%EC%94%A8"
+    },
+    {
+     "label": "Somaemuldo → Tongyeong timetable (2026)",
+     "url": "https://info.koreacharts.com/shiptime/435/403/contents.html"
+    },
+    {
+     "label": "Telltrip · trekking",
+     "url": "https://www.telltrip.com/domestic-travel/tongyeong-somaemuldo-island-trekking-course/"
+    }
+   ]
+  },
+  {
+   "id": "hansando",
+   "type": "ferry",
+   "kto": [
+    "한산도"
+   ],
+   "name": {
+    "ko": "한산도 (제승당)",
+    "en": "Hansando Island (Jeseungdang)"
+   },
+   "region": {
+    "ko": "경남 통영 (통영항에서 배)",
+    "en": "Tongyeong, Gyeongnam (boat from Tongyeong Port)"
+   },
+   "intro": {
+    "ko": "이순신 장군이 삼도수군통제영을 두고 한산대첩을 이끈 섬입니다. 통영항에서 배로 30분 남짓이면 제승당 선착장에 닿고, 선착장에서 걸어서 5분이면 장군이 작전을 짜던 제승당 유적에 이릅니다.",
+    "en": "The island where Admiral Yi Sun-sin based his naval command and led the Battle of Hansando. About half an hour by boat from Tongyeong Port to Jeseungdang pier, then a five-minute walk to the Jeseungdang shrine where he planned his campaigns."
+   },
+   "port": {
+    "lat": 34.83978,
+    "lng": 128.42027,
+    "check": [
+     "통영항여객선터미널"
+    ],
+    "label": {
+     "ko": "통영항 여객선터미널",
+     "en": "Tongyeong Port ferry terminal"
+    }
+   },
+   "island": {
+    "lat": 34.78758,
+    "lng": 128.47924
+   },
+   "cross": {
+    "min": 30,
+    "every": {
+     "ko": "낮에는 거의 매시간",
+     "en": "Roughly hourly in the daytime"
+    },
+    "fare": {
+     "ko": "편도 어른 약 6,300원 (2026)",
+     "en": "About ₩6,300 one way for adults (2026)"
+    },
+    "how": {
+     "ko": "통영항 여객선터미널에서 한산도(제승당)행 배를 탑니다. 승선 신고서를 쓰고 신분증(외국인은 여권)을 보여 줘야 하니 출항 30분 전에 도착하세요. 제승당만 보고 돌아오면 2~3시간이면 충분합니다.",
+     "en": "Take the Hansando (Jeseungdang) boat from Tongyeong Port ferry terminal. You fill in a boarding form and show ID (passport for foreign visitors), so arrive 30 minutes before departure. Two to three hours is enough if you only visit Jeseungdang."
+    },
+    "close": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "time": "16:30"
+     }
+    ],
+    "closeKind": "depart",
+    "closeNote": {
+     "ko": "통영항에서 제승당으로 가는 마지막 배는 약 오후 4시 30분입니다(2026년 여름 기준). 계절과 날씨에 따라 바뀌니 터미널에 확인하세요.",
+     "en": "The last boat from Tongyeong to Jeseungdang is around 4:30 pm (summer 2026). It changes with season and weather — check at the terminal."
+    },
+    "book": {
+     "label": {
+      "ko": "가보고 싶은 섬 (여객선 예약)",
+      "en": "Gabogo sipeun seom (ferry booking)"
+     },
+     "url": "https://island.theksa.co.kr"
+    }
+   },
+   "points": [
+    {
+     "lat": 34.7943,
+     "lng": 128.4719,
+     "check": [
+      "제승당"
+     ],
+     "name": {
+      "ko": "제승당",
+      "en": "Jeseungdang"
+     },
+     "text": {
+      "ko": "이순신 장군이 머물며 작전을 지휘하던 곳으로, 지금은 영정을 모신 사당과 활터, 장군이 바다를 바라보며 시를 읊었다는 수루가 남아 있습니다. 선착장에서 바닷가 숲길을 따라 5분이면 닿습니다.",
+      "en": "Where Admiral Yi lived and commanded his fleet. A shrine with his portrait, an archery ground and the watchtower where he is said to have written poems looking out to sea remain. It is a five-minute walk from the pier along a seaside wooded path."
+     },
+     "sources": [
+      {
+       "label": "KTO via koreacharts · 5 min walk, ID",
+       "url": "https://info.koreacharts.com/tour/2784243/contents.html"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "Tongyeong → Jeseungdang timetable (2026)",
+     "url": "https://info.koreacharts.com/shiptime/403/502/contents.html"
+    },
+    {
+     "label": "Daum · Hansando ferry, ~30 min",
+     "url": "https://v.daum.net/v/7C9SiOSgPh"
+    },
+    {
+     "label": "KTO via koreacharts · Hansando",
+     "url": "https://info.koreacharts.com/tour/2784243/contents.html"
+    }
+   ]
+  },
+  {
+   "id": "jebudo",
+   "type": "bridge",
+   "kto": [
+    "제부도"
+   ],
+   "name": {
+    "ko": "제부도",
+    "en": "Jebudo Island"
+   },
+   "region": {
+    "ko": "경기 화성 (바닷길·해상케이블카)",
+    "en": "Hwaseong, Gyeonggi (sea road or cable car)"
+   },
+   "intro": {
+    "ko": "하루 두 번 썰물 때 바닷길이 열려 차와 사람이 건너는 섬으로, '모세의 기적'이라 불립니다. 물때와 상관없이 가려면 전곡항에서 바다 위 2.12km를 가로지르는 서해랑 해상케이블카를 타면 됩니다. 섬 서쪽 해안의 매바위와 해안산책로에서 서해 낙조를 볼 수 있습니다.",
+    "en": "An island reached by a sea road that opens twice a day at low tide — locals call it 'Moses' miracle'. To go whatever the tide, ride the Seohaerang cable car 2.12 km over the sea from Jeongok Port. Maebawi rock and the coastal walk on the west side are sunset spots."
+   },
+   "port": {
+    "lat": 37.1839,
+    "lng": 126.65005,
+    "check": [
+     "제부도 해상케이블카"
+    ],
+    "label": {
+     "ko": "서해랑 제부도 해상케이블카 (전곡항 정류장)",
+     "en": "Seohaerang Jebudo cable car (Jeongok Port station)"
+    }
+   },
+   "island": {
+    "lat": 37.16855,
+    "lng": 126.62256
+   },
+   "cross": {
+    "min": 0,
+    "walk": {
+     "ko": "케이블카 2.12km, 또는 썰물 때 열리는 바닷길",
+     "en": "Cable car over 2.12 km, or the sea road at low tide"
+    },
+    "step1": {
+     "ko": "케이블카 정류장까지 가기",
+     "en": "Get to the cable car"
+    },
+    "step2": {
+     "ko": "바다 건너기 (케이블카·바닷길)",
+     "en": "Across the sea (cable car or sea road)"
+    },
+    "fare": {
+     "ko": "케이블카 왕복 어른 19,000원 (바닥 투명 캐빈 24,000원) · 바닷길은 무료",
+     "en": "Cable car return ₩19,000 for adults (glass-floor cabin ₩24,000); the sea road is free"
+    },
+    "how": {
+     "ko": "바닷길은 날짜마다 열리는 시간이 다르고, 하루 두 구간으로 나뉘는 날이 많습니다. 화성시청 통행시간표에서 들어갈 때와 나올 때를 모두 확인하세요. 표의 시간은 날씨에 따라 30분 이상 차이 날 수 있어, 마감 30분 전에는 건너는 것이 안전합니다. 물때를 맞추기 어렵다면 케이블카가 편합니다(주말엔 온라인 예매 권장).",
+     "en": "The sea road opens at different times each day, often in two windows. Check both your way in and your way out on the Hwaseong City crossing timetable. Actual times can differ by 30 minutes or more with the weather, so cross at least 30 minutes before a window closes. If the tide doesn't suit you, the cable car is easier (book online at weekends)."
+    },
+    "close": [],
+    "closeKind": "entry",
+    "closeNote": {
+     "ko": "바닷길이 잠기는 시간에는 차도 사람도 건널 수 없습니다. 비·강풍·안개가 있는 날에는 실제 통행 시간이 표보다 짧아질 수 있습니다.",
+     "en": "When the sea road floods, neither cars nor people can cross. On rainy, windy or foggy days the real crossing window can be shorter than the table says."
+    },
+    "book": {
+     "label": {
+      "ko": "제부도 바닷길 통행시간 (바다타임)",
+      "en": "Jebudo sea-road times (badatime)"
+     },
+     "url": "https://www.badatime.com"
+    }
+   },
+   "points": [
+    {
+     "lat": 37.17657,
+     "lng": 126.64425,
+     "check": [
+      "제부도 모세거리"
+     ],
+     "name": {
+      "ko": "제부도 바닷길 (모세거리)",
+      "en": "The sea road ('Moses Street')"
+     },
+     "text": {
+      "ko": "썰물이 되면 바다 밑에 있던 2km 남짓한 길이 드러나 차와 사람이 건넙니다. 길 양옆으로 끝없는 갯벌이 펼쳐지고, 물이 들어오면 다시 바다가 됩니다.",
+      "en": "At low tide a road of about two kilometres rises out of the sea for cars and people. Tidal flats stretch away on both sides, and when the tide returns it becomes sea again."
+     },
+     "sources": [
+      {
+       "label": "Daum · Jebudo crossing times 2026",
+       "url": "https://v.daum.net/v/8ONjsphDOx"
+      }
+     ]
+    },
+    {
+     "lat": 37.1783,
+     "lng": 126.6207,
+     "check": [
+      "제비꼬리길"
+     ],
+     "name": {
+      "ko": "해안산책로 (제비꼬리길)",
+      "en": "Coastal walk (Jebi-kkori-gil)"
+     },
+     "text": {
+      "ko": "섬 북서쪽 등대에서 시작하는 바다 위 데크 산책로입니다. 바다로 길게 뻗어 나간 길 끝에서 서해 바다와 갯벌을 가까이 볼 수 있습니다.",
+      "en": "A boardwalk over the sea starting at the lighthouse on the north-west tip, reaching far out over the water and the tidal flats."
+     },
+     "sources": []
+    },
+    {
+     "lat": 37.156295,
+     "lng": 126.617888,
+     "check": [
+      "제부도 매바위"
+     ],
+     "name": {
+      "ko": "매바위",
+      "en": "Maebawi rock"
+     },
+     "text": {
+      "ko": "섬 남쪽 끝 바닷가에 우뚝 선 바위로, 매가 많이 살았다고 해서 붙은 이름입니다. 해 질 녘 바위 뒤로 지는 노을이 제부도의 대표 풍경입니다.",
+      "en": "A tall rock on the beach at the island's southern tip, named for the hawks that once nested there. Sunset behind the rock is Jebudo's signature view."
+     },
+     "sources": []
+    }
+   ],
+   "sources": [
+    {
+     "label": "Daum · crossing timetable (Hwaseong City)",
+     "url": "https://v.daum.net/v/8ONjsphDOx"
+    },
+    {
+     "label": "Brunch · cable car fares",
+     "url": "https://brunch.co.kr/@dasauto/41"
+    },
+    {
+     "label": "Brunch · safety, 30 min margin",
+     "url": "https://brunch.co.kr/@lignosahub/187"
     }
    ]
   }

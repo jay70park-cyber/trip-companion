@@ -88,6 +88,8 @@ for (const s of SRC.islands) {
   if (c.every) fields.every = c.every;
   if (c.walk) fields.walk = c.walk;
   if (c.book) fields["book.label"] = c.book.label;
+  if (c.step1) fields.step1 = c.step1;
+  if (c.step2) fields.step2 = c.step2;
   s.points.forEach((p, i) => { fields[`p${i}.name`] = p.name; fields[`p${i}.text`] = p.text; });
   const h = fnv(JSON.stringify(fields));
   let tr = old && old.h === h ? old.tr : null;
@@ -102,12 +104,13 @@ for (const s of SRC.islands) {
   const checked = { port: await verify("port " + s.port.label.ko, s.port), points: [] };
   for (const p of s.points) checked.points.push(await verify(p.name.ko, p));
   out.push({
-    id: s.id, h, tr, checked, type: s.type,
+    id: s.id, h, tr, checked, type: s.type, kto: s.kto || [],
     name: full("name"), region: full("region"), intro: full("intro"),
     port: { lat: s.port.lat, lng: s.port.lng, label: full("port.label") },
     island: s.island,
     cross: { min: c.min, every: c.every ? full("every") : null, walk: c.walk ? full("walk") : null, fare: full("fare"), how: full("how"),
-      close: c.close, closeKind: c.closeKind || (s.type === "ferry" ? "back" : "entry"), closeNote: full("closeNote"), book: c.book ? { url: c.book.url, label: full("book.label") } : null },
+      close: c.close, closeKind: c.closeKind || (s.type === "ferry" ? "back" : "entry"), closeNote: full("closeNote"), book: c.book ? { url: c.book.url, label: full("book.label") } : null,
+      step1: c.step1 ? full("step1") : null, step2: c.step2 ? full("step2") : null },
     points: s.points.map((p, i) => ({ n: i + 1, lat: p.lat, lng: p.lng, name: full(`p${i}.name`), text: full(`p${i}.text`), sources: p.sources || [] })),
     sources: s.sources || [],
   });
