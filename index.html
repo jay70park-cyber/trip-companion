@@ -495,7 +495,9 @@ function areaName(){if(areaId==="gps")return t("areaGps");const a=findArea(areaI
 function origin(){return gpsPos||areaPos();}
 function areaShort(){const n=String(areaName()||"");return n.split(/[,，(（]/)[0].trim()||n;}
 /* browsing an area: put the chosen place itself first (the KTO entry whose name matches it, else a simple card for the area point) */
-function featureArea(items){
+// The chosen place itself goes first as "selected" — also inside a category (관광지 → 화성행궁) when the results contain it;
+// a stand-in card is only made for "All", where the place must always appear.
+function featureArea(items,pseudo=true){
   const a=findArea(areaId);if(!a||areaId==="gps")return items;
   const norm=x=>String(x||"").toLowerCase().replace(/[\s·・.,'’()（）\-]/g,"");
   const keys=[a[lang],a.en,a.ko,a.name].filter(Boolean).map(n=>norm(String(n).split(/[,，(（]/)[0])).filter(k=>k.length>=2);
@@ -506,6 +508,7 @@ function featureArea(items){
     const d=meters(a.lat,a.lng,+x.mapy,+x.mapx);if(d<1500&&d<bestD){best=i;bestD=d;}});
   let f;
   if(best>=0){f=items.splice(best,1)[0];}
+  else if(!pseudo)return items;
   else f={title:areaName(),mapx:String(a.lng),mapy:String(a.lat),contenttypeid:lang==="ko"?"12":"76",addr1:""};
   f.__featured=true;return [f].concat(items);}
 function meters(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
@@ -718,7 +721,7 @@ async function search(){
     if(!res.e&&items.length<15){try{items=await withAreaList(items,pos,+$("radius").value,extra.contentTypeId);}catch(e){}}
     if(temple)items=items.filter(isTemple);
     for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
-    lastItems=mergePicks(near,items);if(!cat&&areaId!=="gps")lastItems=featureArea(lastItems);renderList(lastItems);
+    lastItems=mergePicks(near,items);if(areaId!=="gps")lastItems=featureArea(lastItems,!cat);renderList(lastItems);
   }
   catch(e){$("count").textContent="";show("apimsg",e&&e.api?t("apiErr")(e.api):t("netErr"));}
   finally{$("search").disabled=false;}
