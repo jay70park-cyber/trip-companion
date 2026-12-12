@@ -25,3 +25,15 @@ for (const [label, pt] of [["KTO point", ktoPt], ["Kakao 화성행궁", kk["화�
     for (const x of s) console.log(`   ${x.audioTitle || x.title} | ${x.mapY || x.mapy},${x.mapX || x.mapx} | audio:${x.audioUrl ? 1 : 0} | ${Math.round(meters(pt, { lat: +(x.mapY || x.mapy), lng: +(x.mapX || x.mapx) }))} m`);
   }
 }
+
+// raw fields of Odii stories (to see how a story is tied to its spot)
+{
+  const s = await go("Odii", "storyLocationBasedList", { langCode: "ko", mapX: "127.01404", mapY: "37.28191", radius: "120", numOfRows: "50", pageNo: "1" });
+  for (const x of s.slice(0, 3)) console.log("RAW", JSON.stringify({ ...x, script: String(x.script || "").slice(0, 40) }));
+  console.log("TIDS", [...new Set(s.map((x) => x.tid + ":" + x.title))].join(" | "));
+  const th = await go("Odii", "themeLocationBasedList", { langCode: "ko", mapX: "127.0163732353", mapY: "37.2818163237", radius: "1000", numOfRows: "50", pageNo: "1" });
+  for (const x of th) console.log("THEME", x.tid, x.title, x.mapY, x.mapX, x.themeCategory || "");
+  const sk = await go("Odii", "themeSearchList", { langCode: "ko", keyword: "화성행궁", numOfRows: "10", pageNo: "1" });
+  for (const x of sk) console.log("TSEARCH", x.tid, x.title, x.mapY, x.mapX);
+  for (const lc of ["en", "ja", "zh"]) { const e = await go("Odii", "storyLocationBasedList", { langCode: lc, mapX: "127.01404", mapY: "37.28191", radius: "120", numOfRows: "50", pageNo: "1" }); console.log("LANG", lc, e.length, e.slice(0, 2).map((x) => x.title + " / " + x.audioTitle + " audio:" + (x.audioUrl ? 1 : 0)).join(" ; ")); }
+}
