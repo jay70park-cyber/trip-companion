@@ -13,7 +13,9 @@ const LANG = process.argv[3];                       // ja | zhs | zht
 const NAMES = { ja: "Japanese", zhs: "Simplified Chinese", zht: "Traditional Chinese (Taiwan)" };
 if (!NAMES[LANG]) { console.error("usage: build-odii-tr.mjs <outDir> ja|zhs|zht"); process.exit(2); }
 const KEY = process.env.TOURAPI_KEY, AI = process.env.ANTHROPIC_API_KEY, MODEL = process.env.AI_MODEL || "claude-haiku-5-5";
-const LIMIT = +(process.env.ODII_LIMIT || 0);       // for test runs
+// test runs: a number in ODII_LIMIT, or in the file named by ODII_LIMIT_FILE (pushing that file on dev starts a run)
+let LIMIT = +(process.env.ODII_LIMIT || 0);
+if (!LIMIT && process.env.ODII_LIMIT_FILE && fs.existsSync(process.env.ODII_LIMIT_FILE)) LIMIT = +(fs.readFileSync(process.env.ODII_LIMIT_FILE, "utf8").match(/limit\s*=\s*(\d+)/) || [])[1] || 0;
 const DIR = path.join(OUT, "odii-tr", LANG);
 const BUCKETS = 200, BATCH = 4, PAR = 6;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

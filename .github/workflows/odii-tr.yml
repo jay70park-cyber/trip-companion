@@ -3,6 +3,9 @@ name: Translate Odii audio guides (ja / zh)
 # Korean Odii scripts → Japanese, Simplified and Traditional Chinese (data branch odii-tr/<lang>/).
 # Only changed stories are re-translated, so the monthly run is cheap.
 on:
+  push:
+    branches: [dev]
+    paths: [pipeline/odii-tr-run.txt]
   workflow_dispatch:
     inputs:
       limit:
@@ -37,6 +40,7 @@ jobs:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ODII_LIMIT: ${{ github.event.inputs.limit || '0' }}
+          ODII_LIMIT_FILE: pipeline/odii-tr-run.txt
         run: node pipeline/build-odii-tr.mjs out ${{ matrix.lang }}
       - name: Publish to the data branch
         run: |

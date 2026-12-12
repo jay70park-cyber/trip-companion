@@ -1,0 +1,2 @@
+# Push a change to this file on dev to run the Odii ja/zh translation. limit=0 translates everything.
+limit=8
