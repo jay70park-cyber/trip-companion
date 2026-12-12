@@ -184,3 +184,13 @@ ol.places>li .dl .d{white-space:normal}
 .islguides .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #list .badge.gd{background:var(--jade);color:#fff}
 ol.places>li.hasguide{border-color:color-mix(in srgb,var(--jade) 55%,var(--line))}
+
+/* audio guide: this place first, nearby after (with distance) */
+.odii-sec{font-weight:800;font-size:13.5px;margin:12px 0 6px;color:var(--jade)}
+ul.odii.near>li{opacity:.92}
+/* festival status */
+#list .badge.ev{margin-right:6px}
+#list .badge.ev.now{background:var(--jade);color:#fff}
+#list .badge.ev.soon{background:color-mix(in srgb,var(--jade) 18%,var(--surface));color:var(--ink)}
+#list .badge.ev.ended{background:var(--line);color:var(--muted)}
+ol.places>li.evended{opacity:.6}

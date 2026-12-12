@@ -122,3 +122,11 @@
 ## 2026-12-11 (5) — Kakao as 4th pin source
 - KAKAO_REST_KEY (GitHub Secret) added; build-islands.mjs checks pins against KTO, OSM, TMAP and Kakao.
 - Bakjido lavender garden pinned from Kakao (34.70847,126.13496, east end of Bakjido); text updated (35,000 m², 1.2 km from the bridge).
+
+## 2026-12-12 — Audio guide & place list, reviewed as a tourist
+- Audio guide: Odii stories are searched 1 km around and split into "About this place" (Odii spot name matches the place, Odii's order) and "Nearby stories" (≤300 m, nearest first, each with its distance; 3 shown + "show more"). Haenggung no longer opens with Yeomingak (outside the palace).
+- No story for the place itself → "No audio guide for this place itself" (nearby ones still listed).
+- Official description: "🔊 Listen to the description" (phone voice) on every place that has one in the current language.
+- Festivals/events in the list: status badge from detailIntro2 — Ended M.D (row dimmed) / On now ~M.D / Upcoming M.D–M.D.
+- Several different spots on one KTO point (e.g. Seojangdae on Haenggung's address): map button searches the name in Kakao Map; the guide shows a note with a name-search link.
+- sw cache tc-shell-v39.
