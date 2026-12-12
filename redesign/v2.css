@@ -196,3 +196,5 @@ ul.odii.near>li{opacity:.92}
 ol.places>li.evended{opacity:.6}
 
 .overview>.introlisten{margin:0 0 10px}
+
+ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}

@@ -146,3 +146,5 @@
 - 12/12: Temples — Korean list missed most temples: Korean titles carry the city in brackets ("반야사(수원)") and the name test read "수원". Now KTO's class decides (lclsSystm3 HS0301xx = Buddhist temple); 궐리사 (Confucian shrine, HS010900) no longer counts as a temple. Same 10 temples in ko and en from the same point. Up to 500 rows checked.
 - 12/12: "🔊 Listen to the description" moved above the description (it was hidden under "Read more").
 - 12/12: Odii duplicates removed (same stid, same recording or same script — e.g. 경복궁의 정문 listed under two tours with one recording); keep the one with a recording. Up to 300 stories fetched (central Seoul hit the 100 cap).
+- 12/12: Audio guide — one row per spot: several different Odii recordings about one spot (光化門 / 光化門、朝鮮の歴史 / 光化門、近代の歴史) show as one (recording first, plainest title) + "N more about this spot"; nearby stories about a spot that is already "this place" join it.
+- 12/12: Walking courses — Japanese/Chinese stops no longer show the English Odii recording (the stop has its own narration in that language).
