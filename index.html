@@ -708,7 +708,7 @@ async function search(){
   $("count").textContent=t("loading");$("list").innerHTML="";$("search").disabled=true;
   const extra={numOfRows:"30",pageNo:"1",arrange:"E",mapX:String(pos.lng),mapY:String(pos.lat),radius:$("radius").value};
   const temple=cat==="temple";
-  if(temple){extra.contentTypeId=lang==="ko"?"12":"76";extra.numOfRows="200";}
+  if(temple){extra.contentTypeId=lang==="ko"?"12":"76";extra.numOfRows="500";}
   else if(cat)extra.contentTypeId=cat;
   try{
     const pickKind=!cat?"":String(cat)===String(t("food"))?"food":(cat==="12"||cat==="76")?"sight":null;
@@ -746,15 +746,18 @@ async function withAreaList(items,pos,radiusM,typeId){
   }
   return out.sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0)).slice(0,60);
 }
-/* Temples: KTO classification (old cat3 A02010800 / new lclsSystm) when present, otherwise the name */
+/* Temples: KTO classification first — new lclsSystm HS0301 (Buddhist temples) or old cat3 A02010800.
+   Confucian shrines and academies (궐리사 HS010900, 화령전 HS010100) are not temples. Name only when KTO gives no class.
+   (Korean titles carry the city in brackets — "반야사(수원)" — so the name test looks at the part before the brackets.) */
 function isTemple(it){
-  const codes=[it.cat3,it.lclsSystm3,it.lclsSystm2].filter(Boolean).join(" ");
-  if(/A02010800/.test(codes))return true;
+  if(/^HS0301/.test(it.lclsSystm3||"")||/A02010800/.test(it.cat3||""))return true;
+  if(it.lclsSystm3||it.cat3)return false;
   const ttl=it.title||"";
   if(/\btemple\b|hermitage/i.test(ttl))return true;
   if(/[寺庵]/.test(ttl))return true;
-  const ko=(ttl.match(/\(([^)]*[\uac00-\ud7a3][^)]*)\)\s*$/)||[,ttl])[1].trim();
-  return /(사|암|사찰|선원)(\s*\([^)]*\))?$/.test(ko)&&!/(회사|대사관|공사|기념사|신문사|출판사|여행사|검사|조사)$/.test(ko);
+  const inBr=(ttl.match(/\(([^)]*[가-힣][^)]*)\)\s*$/)||[])[1];
+  const ko=(inBr&&/[a-z]/i.test(ttl.replace(/\(.*\)/,""))?inBr:ttl.replace(/\s*\([^)]*\)\s*$/,"")).trim();
+  return /(사|암|사찰|선원)$/.test(ko)&&!/(회사|대사관|공사|기념사|신문사|출판사|여행사|검사|조사|궐리사|서원사)$/.test(ko);
 }
 /* Hand-off to map apps. Google Maps opens by plain https link (app if installed, else browser).
    NAVER Map has only an app link: on Android use an intent with a browser fallback, elsewhere try the app and fall back after 1.5 s. */

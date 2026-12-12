@@ -143,3 +143,5 @@
   English fallback only when no translation exists. Workflow odii-tr.yml (monthly, only changed stories; run on dev by editing pipeline/odii-tr-run.txt).
 - 12/12: KAKAO_REST_KEY added to Netlify env (Jay). Dev redeployed to pick it up.
 - 12/12: the chosen place is shown first as "selected" inside a category too (관광지 → 화성행궁), not only in All.
+- 12/12: Temples — Korean list missed most temples: Korean titles carry the city in brackets ("반야사(수원)") and the name test read "수원". Now KTO's class decides (lclsSystm3 HS0301xx = Buddhist temple); 궐리사 (Confucian shrine, HS010900) no longer counts as a temple. Same 10 temples in ko and en from the same point. Up to 500 rows checked.
+- 12/12: "🔊 Listen to the description" moved above the description (it was hidden under "Read more").
