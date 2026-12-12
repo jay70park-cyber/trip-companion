@@ -134,3 +134,10 @@
   "This place" now = stories whose spot name matches the place (anchor) + every story within 165 m of that anchor, in Odii tour order (tid, stid); recordings-first overview stories lead. 6 shown + "show N more".
   Nearby distances are measured from the anchor. Name keys handle "Hwaseong Haenggung Palace (화성행궁)" style titles (generic words dropped).
   Replayed with the real Haenggung data: 20 palace stories in order (신풍교 → 신풍루 → … → 내포사), nearby 제정 173 m, 화령전 188 m, 풍화당 203 m, 여민각 289 m.
+
+## 2026-12-12 (2) — Representative points + Japanese/Chinese audio
+- /api/place (Netlify function, needs KAKAO_REST_KEY in Netlify env): palaces → main gate (화성행궁 신풍루, 경복궁 광화문, 창덕궁 돈화문, 창경궁 홍화문, 덕수궁 대한문, 경희궁 흥화문, 종묘 외대문);
+  other sights → Kakao's point for a sight of the same name within 3 km when it is >80 m from KTO's. The guide re-opens on the corrected point (routes, map pin, food, audio) with a one-line note.
+- Odii in Japanese / Chinese: Odii has no ja/zh stories (jp tried first), so the Korean stories are shown with translations made by
+  pipeline/build-odii-tr.mjs (Claude Haiku, 6,665 stories, data branch odii-tr/<lang>/<tid%200>.json) and read by the phone voice in that language.
+  English fallback only when no translation exists. Workflow odii-tr.yml (monthly, only changed stories; run on dev by editing pipeline/odii-tr-run.txt).
