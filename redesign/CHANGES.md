@@ -130,3 +130,7 @@
 - Festivals/events in the list: status badge from detailIntro2 — Ended M.D (row dimmed) / On now ~M.D / Upcoming M.D–M.D.
 - Several different spots on one KTO point (e.g. Seojangdae on Haenggung's address): map button searches the name in Kakao Map; the guide shows a note with a name-search link.
 - sw cache tc-shell-v39.
+- (12/12 after real-data check) KTO's Haenggung point is ~390 m east of the palace (street address by the plaza); Odii has 20 palace stories (tid 352 "수원화성", 2 with recordings in themes 2724/3748).
+  "This place" now = stories whose spot name matches the place (anchor) + every story within 165 m of that anchor, in Odii tour order (tid, stid); recordings-first overview stories lead. 6 shown + "show N more".
+  Nearby distances are measured from the anchor. Name keys handle "Hwaseong Haenggung Palace (화성행궁)" style titles (generic words dropped).
+  Replayed with the real Haenggung data: 20 palace stories in order (신풍교 → 신풍루 → … → 내포사), nearby 제정 173 m, 화령전 188 m, 풍화당 203 m, 여민각 289 m.
