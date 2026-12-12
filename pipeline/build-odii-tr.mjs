@@ -38,9 +38,12 @@ async function odiiPage(page) {
 let usd = 0, calls = 0, failed = 0;
 async function translate(batch) {
   const items = batch.map((x) => ({ id: x.stid, spot: x.t, title: x.a, script: x.s }));
+  const gl = [...new Map(batch.flatMap((x) => x.g)).entries()];
+  const FORM = { ja: "Japanese shinjitai forms (e.g. 豐→豊, 樓→楼, 會→会, 壽→寿)", zhs: "simplified characters (e.g. 豐→丰, 樓→楼, 會→会, 壽→寿)", zht: "exactly these traditional characters" }[LANG];
+  const glossText = gl.length ? `\nWrite these names with these Chinese characters, in ${FORM}; do not substitute other characters that sound alike:\n${gl.map(([k, v]) => `${k} = ${v}`).join("\n")}\n` : "";
   const schema = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: { id: { type: "string" }, spot: { type: "string" }, title: { type: "string" }, script: { type: "string" } }, required: ["id", "spot", "title", "script"] } } }, required: ["items"] };
   const prompt = `These are Korean audio-guide scripts from the Korea Tourism Organization's Odii app. Translate each into natural ${NAMES[LANG]} for tourists who will hear it read aloud by their phone.
-Keep every fact, name, date and number; don't add or drop anything. Write Korean place and people names the way ${NAMES[LANG]} guidebooks usually do, adding the Korean reading in brackets only where a guidebook would. Keep paragraph breaks. Translate all three fields — "spot" (the place name), "title" and "script" — into ${NAMES[LANG]}; leave no Korean text.
+Keep every fact, name, date and number; don't add or drop anything. Write Korean place and people names the way ${NAMES[LANG]} guidebooks usually do, adding the Korean reading in brackets only where a guidebook would. Keep paragraph breaks.${glossText} Translate all three fields — "spot" (the place name), "title" and "script" — into ${NAMES[LANG]}; leave no Korean text.
 ${JSON.stringify(items)}`;
   for (let i = 0; i < 3; i++) {
     try {
@@ -69,6 +72,21 @@ let first = await odiiPage(1); all.push(...first.items);
 if (!LIMIT) for (let p = 2; (p - 1) * PAGE < first.total; p++) all.push(...(await odiiPage(p)).items);
 console.log(`  listing took ${Math.round((Date.now() - t0) / 1000)} s`);
 console.log(`Odii Korean stories: ${all.length} (total ${first.total})`);
+// 1b) Chinese-character spellings: curated list + "광화문(光化門)" pairs found in the Korean scripts (most common spelling wins)
+const CUR = JSON.parse(fs.readFileSync(new URL("./odii-hanja.json", import.meta.url), "utf8")).names;
+const pairs = {};
+for (const x of all) for (const m of clean(x.script).matchAll(/([가-힣]{2,8})\s*[\(（]([\u4e00-\u9fff]{2,8})[\)）]/g)) {
+  if (m[1].length !== m[2].length) continue;
+  (pairs[m[1]] ||= {})[m[2]] = (pairs[m[1]][m[2]] || 0) + 1;
+}
+const GLOSS = {};
+for (const [k, v] of Object.entries(pairs)) { const e = Object.entries(v).sort((a, b) => b[1] - a[1]); const tot = e.reduce((a, b) => a + b[1], 0);
+  if (e[0][1] >= 2 && e[0][1] / tot >= 0.7) GLOSS[k] = e[0][0]; }
+for (const [k, v] of Object.entries(CUR)) { if (GLOSS[k] && GLOSS[k] !== v) console.log(`  · spelling: ${k} curated ${v}, scripts say ${GLOSS[k]} (${JSON.stringify(pairs[k])})`); GLOSS[k] = v; }
+const GKEYS = Object.keys(GLOSS).sort((a, b) => b.length - a.length);
+const glossFor = (x) => { const txt = x.t + " " + x.a + " " + x.s; const out = []; for (const k of GKEYS) if (txt.includes(k) && !out.some(([o]) => o.includes(k))) out.push([k, GLOSS[k]]); return out.slice(0, 30); };
+console.log(`Spellings: ${Object.keys(GLOSS).length} names (${Object.keys(CUR).length} curated, ${Object.keys(pairs).length} pairs seen in scripts)`);
+const GVER = "g1";
 // 2) what was already translated
 fs.mkdirSync(DIR, { recursive: true });
 const buckets = {};
@@ -77,11 +95,15 @@ const todo = [];
 for (const x of all) {
   const s = { stid: String(x.stid), tid: +x.tid, t: clean(x.title), a: clean(x.audioTitle || x.title), s: clean(x.script) };
   if (!s.s) continue;
-  s.h = fnv(s.t + "|" + s.a + "|" + s.s);
+  s.g = glossFor(s);
+  s.h = fnv(s.t + "|" + s.a + "|" + s.s + (s.g.length ? "|" + GVER + JSON.stringify(s.g) : ""));
   const prev = buckets[s.tid % BUCKETS][s.stid];
   if (!prev || prev.h !== s.h) todo.push(s);
 }
 const work = LIMIT ? todo.slice(0, LIMIT) : todo;
+console.log(`  of these, ${work.filter((x) => x.g.length).length} mention names with a fixed spelling`);
+const DRY = process.env.ODII_DRY || (process.env.ODII_LIMIT_FILE && fs.existsSync(process.env.ODII_LIMIT_FILE) && /^dry\s*=\s*1/m.test(fs.readFileSync(process.env.ODII_LIMIT_FILE, "utf8")));
+if (DRY) { console.log("dry run: nothing translated"); process.exit(0); }
 console.log(`${LANG}: ${work.length} to translate (${all.length - todo.length} unchanged)`);
 // 3) translate in small batches, a few at a time
 const batches = []; for (let i = 0; i < work.length; i += BATCH) batches.push(work.slice(i, i + BATCH));

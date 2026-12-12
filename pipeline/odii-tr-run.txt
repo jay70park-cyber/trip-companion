@@ -1,4 +1,5 @@
 # Push a change to this file on dev to run the Odii ja/zh translation.
-# Set the number on the next line (0 = translate everything that changed).
+# Set the number on the next line (0 = translate everything that changed). dry=1 only counts.
 limit=0
-# retry failed stories 2026-12-12
+dry=1
+# glossary dry run 2026-12-12
