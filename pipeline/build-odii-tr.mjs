@@ -22,13 +22,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clean = (x) => String(x || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
 
 async function odiiPage(page) {
-  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", langCode: "ko", numOfRows: "1000", pageNo: String(page) });
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", langCode: "ko", numOfRows: "500", pageNo: String(page) });
   for (let i = 0; i < 4; i++) {
     try {
-      const j = await (await fetch(`https://apis.data.go.kr/B551011/Odii/storyBasedList?${qs}`)).json();
+      const j = await (await fetch(`https://apis.data.go.kr/B551011/Odii/storyBasedList?${qs}`, { signal: AbortSignal.timeout(60000) })).json();
+      console.log(`  list page ${page}: ${(j?.response?.body?.items?.item || []).length ?? 0}`);
       const b = j?.response?.body; const it = b?.items?.item;
       return { total: +b?.totalCount || 0, items: Array.isArray(it) ? it : it ? [it] : [] };
-    } catch (e) { await sleep(3000 * (i + 1)); }
+    } catch (e) { console.log(`  ! list page ${page}: ${e.message}`); await sleep(3000 * (i + 1)); }
   }
   throw new Error("Odii list failed, page " + page);
 }
@@ -44,6 +45,7 @@ ${JSON.stringify(items)}`;
     try {
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", headers: { "x-api-key": AI, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        signal: AbortSignal.timeout(180000),
         body: JSON.stringify({ model: MODEL, max_tokens: 16000, messages: [{ role: "user", content: prompt }], tools: [{ name: "submit", description: "Submit the translations.", input_schema: schema }], tool_choice: { type: "tool", name: "submit" } }),
       });
       const d = await r.json();
@@ -61,7 +63,7 @@ ${JSON.stringify(items)}`;
 // 1) every Korean story
 const all = [];
 let first = await odiiPage(1); all.push(...first.items);
-for (let p = 2; (p - 1) * 1000 < first.total; p++) all.push(...(await odiiPage(p)).items);
+for (let p = 2; (p - 1) * 500 < first.total; p++) all.push(...(await odiiPage(p)).items);
 console.log(`Odii Korean stories: ${all.length} (total ${first.total})`);
 // 2) what was already translated
 fs.mkdirSync(DIR, { recursive: true });
