@@ -1,17 +1,15 @@
-// One-off: why do Korean and English "Temples" differ (same point, 10 km)? (point: Dongtan station area)
+// One-off: duplicated Odii stories around Gyeongbokgung (same title listed twice)
 const KEY = process.env.TOURAPI_KEY;
-async function go(sv, op, p) {
+async function go(op, p) {
   const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
-  const j = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/${op}?${qs}`)).json().catch(() => null);
-  const b = j?.response?.body; const it = b?.items?.item; return { n: b?.totalCount, items: Array.isArray(it) ? it : it ? [it] : [] };
+  const j = await (await fetch(`https://apis.data.go.kr/B551011/Odii/${op}?${qs}`)).json().catch(() => null);
+  const it = j?.response?.body?.items?.item; return Array.isArray(it) ? it : it ? [it] : [];
 }
-const at = { mapX: "127.0700", mapY: "37.2250" };
-for (const [sv, t] of [["KorService2", "12"], ["EngService2", "76"]]) {
-  const r = await go(sv, "locationBasedList2", { ...at, radius: "10000", contentTypeId: t, numOfRows: "1000", pageNo: "1", arrange: "E" });
-  console.log(`== ${sv} type ${t} within 10 km: total=${r.n} got=${r.items.length}`);
-  r.items.forEach((x, i) => { if (/사|암|temple|hermitage|궐리|shrine/i.test(x.title) && !/회사|공사|여행사/.test(x.title)) console.log(`   #${i + 1} ${x.title} | ${Math.round(+x.dist)} m | cat3=${x.cat3 || ""} l1=${x.lclsSystm1 || ""} l2=${x.lclsSystm2 || ""} l3=${x.lclsSystm3 || ""}`); });
-}
-for (const w of ["반야사", "용주사", "궐리사", "봉녕사", "만의사", "보구정사"]) {
-  const r = await go("KorService2", "searchKeyword2", { keyword: w, numOfRows: "3", pageNo: "1", arrange: "A" });
-  for (const x of r.items) console.log(`KW ${w} → ${x.title} | type ${x.contenttypeid} | cat3=${x.cat3 || ""} l3=${x.lclsSystm3 || ""} | ${x.addr1}`);
+for (const [lc, x, y] of [["ko", "126.9770", "37.5760"], ["en", "126.9770", "37.5760"], ["ko", "127.0144", "37.2819"]]) {
+  const s = await go("storyLocationBasedList", { langCode: lc, mapX: x, mapY: y, radius: "1000", numOfRows: "100", pageNo: "1" });
+  const key = (a) => String(a.audioTitle || a.title).replace(/\s+/g, "");
+  const by = {}; for (const a of s) (by[key(a)] ||= []).push(a);
+  const d = Object.entries(by).filter(([, v]) => v.length > 1);
+  console.log(`== ${lc} @${y},${x}: ${s.length} stories, ${d.length} titles listed more than once`);
+  for (const [k, v] of d) console.log(`   ${k} ×${v.length}: ` + v.map((a) => `tid ${a.tid} stid ${a.stid} ${a.mapY},${a.mapX} audio:${a.audioUrl ? String(a.audioUrl).split("/").pop() : "-"} len${String(a.script || "").length} script:${String(a.script || "").replace(/\s+/g, "").slice(0, 25)}`).join(" | "));
 }
