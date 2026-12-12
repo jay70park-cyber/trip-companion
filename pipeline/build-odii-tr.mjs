@@ -18,11 +18,12 @@ let LIMIT = +(process.env.ODII_LIMIT || 0);
 if (!LIMIT && process.env.ODII_LIMIT_FILE && fs.existsSync(process.env.ODII_LIMIT_FILE)) LIMIT = +(fs.readFileSync(process.env.ODII_LIMIT_FILE, "utf8").match(/limit\s*=\s*(\d+)/) || [])[1] || 0;
 const DIR = path.join(OUT, "odii-tr", LANG);
 const BUCKETS = 200, BATCH = 4, PAR = 6;
+const PAGE = LIMIT ? Math.max(LIMIT, 10) : 500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clean = (x) => String(x || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
 
 async function odiiPage(page) {
-  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", langCode: "ko", numOfRows: "500", pageNo: String(page) });
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", langCode: "ko", numOfRows: String(PAGE), pageNo: String(page) });
   for (let i = 0; i < 4; i++) {
     try {
       const j = await (await fetch(`https://apis.data.go.kr/B551011/Odii/storyBasedList?${qs}`, { signal: AbortSignal.timeout(60000) })).json();
@@ -62,8 +63,10 @@ ${JSON.stringify(items)}`;
 
 // 1) every Korean story
 const all = [];
+const t0 = Date.now();
 let first = await odiiPage(1); all.push(...first.items);
-for (let p = 2; (p - 1) * 500 < first.total; p++) all.push(...(await odiiPage(p)).items);
+if (!LIMIT) for (let p = 2; (p - 1) * PAGE < first.total; p++) all.push(...(await odiiPage(p)).items);
+console.log(`  listing took ${Math.round((Date.now() - t0) / 1000)} s`);
 console.log(`Odii Korean stories: ${all.length} (total ${first.total})`);
 // 2) what was already translated
 fs.mkdirSync(DIR, { recursive: true });
