@@ -1395,7 +1395,8 @@ async function loadOverview(it,box){
     if(ov){const txt=decEnt(ov.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"")).replace(/\u00a0/g," ").trim();
       for(const para of txt.split(/\n+/)){if(para.trim())box.append(el("p",null,para.trim()));}
       if("speechSynthesis" in window){const lb=el("button","small",t("listenIntro"));lb.type="button";
-        const sp={name:{[lang]:it.title||""},text:{[lang]:txt.replace(/\n+/g," ")}};lb.onclick=()=>toggleSpeak(sp,lb);box.append(lb);}}
+        const sp={name:{[lang]:it.title||""},text:{[lang]:txt.replace(/\n+/g," ")}};lb.onclick=()=>toggleSpeak(sp,lb);
+        lb.classList.add("introlisten");box.prepend(lb);}}   // at the top: the description below is folded behind "Read more"
     // practical details (hours, closed days, fees, contact, parking) from KTO detailIntro2 — also shown when there is no description
     // no description in this language: show the Korean original (KTO keeps languages separately) with a one-tap translation
     if(!ov&&lang!=="ko"){const ko=await koreanOverview(it);if(ko)box.append(ko);}

@@ -194,3 +194,5 @@ ul.odii.near>li{opacity:.92}
 #list .badge.ev.soon{background:color-mix(in srgb,var(--jade) 18%,var(--surface));color:var(--ink)}
 #list .badge.ev.ended{background:var(--line);color:var(--muted)}
 ol.places>li.evended{opacity:.6}
+
+.overview>.introlisten{margin:0 0 10px}
