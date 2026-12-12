@@ -24,13 +24,13 @@ const clean = (x) => String(x || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>
 
 async function odiiPage(page) {
   const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", langCode: "ko", numOfRows: String(PAGE), pageNo: String(page) });
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 8; i++) {
     try {
       const j = await (await fetch(`https://apis.data.go.kr/B551011/Odii/storyBasedList?${qs}`, { signal: AbortSignal.timeout(60000) })).json();
       console.log(`  list page ${page}: ${(j?.response?.body?.items?.item || []).length ?? 0}`);
       const b = j?.response?.body; const it = b?.items?.item;
       return { total: +b?.totalCount || 0, items: Array.isArray(it) ? it : it ? [it] : [] };
-    } catch (e) { console.log(`  ! list page ${page}: ${e.message}`); await sleep(3000 * (i + 1)); }
+    } catch (e) { console.log(`  ! list page ${page}: ${e.message}`); await sleep(10000 * (i + 1)); }
   }
   throw new Error("Odii list failed, page " + page);
 }
@@ -40,7 +40,7 @@ async function translate(batch) {
   const items = batch.map((x) => ({ id: x.stid, spot: x.t, title: x.a, script: x.s }));
   const schema = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: { id: { type: "string" }, spot: { type: "string" }, title: { type: "string" }, script: { type: "string" } }, required: ["id", "spot", "title", "script"] } } }, required: ["items"] };
   const prompt = `These are Korean audio-guide scripts from the Korea Tourism Organization's Odii app. Translate each into natural ${NAMES[LANG]} for tourists who will hear it read aloud by their phone.
-Keep every fact, name, date and number; don't add or drop anything. Write Korean place and people names the way ${NAMES[LANG]} guidebooks usually do, adding the Korean reading in brackets only where a guidebook would. Keep paragraph breaks.
+Keep every fact, name, date and number; don't add or drop anything. Write Korean place and people names the way ${NAMES[LANG]} guidebooks usually do, adding the Korean reading in brackets only where a guidebook would. Keep paragraph breaks. Translate all three fields — "spot" (the place name), "title" and "script" — into ${NAMES[LANG]}; leave no Korean text.
 ${JSON.stringify(items)}`;
   for (let i = 0; i < 3; i++) {
     try {

@@ -1313,7 +1313,8 @@ function odiiItem(a,fellBack,dist){
   head.append(el("b",null,ttl));
   const secs=parseInt(a.playTime,10);if(secs>0)head.append(el("span","meta",Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0")));
   li.append(head);
-  if(dist!=null)li.append(el("div","meta","📍 "+(a.title&&a.title!==ttl?a.title+" · ":"")+t("odiiAway")(fmtD(dist))));
+  const spot=a.title&&a.title!==ttl&&(lang==="ko"||!/[가-힣]/.test(a.title))?a.title+" · ":"";
+  if(dist!=null)li.append(el("div","meta","📍 "+spot+t("odiiAway")(fmtD(dist))));
   if(a.audioUrl){
     const au=document.createElement("audio");au.controls=true;au.preload="none";au.src=String(a.audioUrl).replace(/^http:/,"https:");
     au.addEventListener("play",()=>{stopSpeaking();document.querySelectorAll("audio").forEach(x=>{if(x!==au)x.pause();});});
