@@ -1336,10 +1336,18 @@ function odiiItem(a,fellBack,dist){
 }
 async function loadOdii(it,box){
   try{
-    const params={mapX:String(it.mapx),mapY:String(it.mapy),radius:String(ODII_RADIUS),numOfRows:"100",pageNo:"1"};
+    const params={mapX:String(it.mapx),mapY:String(it.mapy),radius:String(ODII_RADIUS),numOfRows:"300",pageNo:"1"};
     // KTO's point is often the street address (Haenggung's is ~390 m east of the palace), so a story whose spot name
     // matches the place becomes the anchor; every story within the site around it is "this place", in Odii's tour order
-    const split=items=>{const here=[],near=[];const pos=a=>({lat:+(a.mapY||a.mapy),lng:+(a.mapX||a.mapx)});
+    const split=items0=>{const here=[],near=[];
+      // Odii lists the same story under several themes (경복궁의 정문 is in two tours with the same recording):
+      // keep one per story — same stid, same recording or same script — preferring the one with a recording
+      const seen=new Map(),items=[];
+      for(const a of items0||[]){const sc=String(a.script||"").replace(/\s+/g,"").slice(0,200);
+        const keys=["s:"+a.stid,a.audioUrl?"u:"+String(a.audioUrl).split("/").pop():"",sc.length>40?"t:"+sc:""].filter(Boolean);
+        const dup=keys.map(k=>seen.get(k)).find(x=>x!==undefined);
+        if(dup!==undefined){if(!items[dup].audioUrl&&a.audioUrl)items[dup]=a;continue;}
+        keys.forEach(k=>seen.set(k,items.length));items.push(a);}const pos=a=>({lat:+(a.mapY||a.mapy),lng:+(a.mapX||a.mapx)});
       const named=(items||[]).filter(a=>odiiIsHere(a,it));
       const anchor=named.length?pos(named[0]):null;const ref=anchor||{lat:+it.mapy,lng:+it.mapx};
       for(const a of items||[]){const p=pos(a);
