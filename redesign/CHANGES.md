@@ -148,3 +148,4 @@
 - 12/12: Odii duplicates removed (same stid, same recording or same script — e.g. 경복궁의 정문 listed under two tours with one recording); keep the one with a recording. Up to 300 stories fetched (central Seoul hit the 100 cap).
 - 12/12: Audio guide — one row per spot: several different Odii recordings about one spot (光化門 / 光化門、朝鮮の歴史 / 光化門、近代の歴史) show as one (recording first, plainest title) + "N more about this spot"; nearby stories about a spot that is already "this place" join it.
 - 12/12: Walking courses — Japanese/Chinese stops no longer show the English Odii recording (the stop has its own narration in that language).
+- 12/12: Nearby-story distance names the place ("화성행궁에서 173 m") instead of "여기서", which read as "from you".
