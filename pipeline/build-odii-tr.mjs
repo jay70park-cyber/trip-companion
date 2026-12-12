@@ -15,7 +15,7 @@ if (!NAMES[LANG]) { console.error("usage: build-odii-tr.mjs <outDir> ja|zhs|zht"
 const KEY = process.env.TOURAPI_KEY, AI = process.env.ANTHROPIC_API_KEY, MODEL = process.env.AI_MODEL || "claude-haiku-5-5";
 // test runs: a number in ODII_LIMIT, or in the file named by ODII_LIMIT_FILE (pushing that file on dev starts a run)
 let LIMIT = +(process.env.ODII_LIMIT || 0);
-if (!LIMIT && process.env.ODII_LIMIT_FILE && fs.existsSync(process.env.ODII_LIMIT_FILE)) LIMIT = +(fs.readFileSync(process.env.ODII_LIMIT_FILE, "utf8").match(/limit\s*=\s*(\d+)/) || [])[1] || 0;
+if (!LIMIT && process.env.ODII_LIMIT_FILE && fs.existsSync(process.env.ODII_LIMIT_FILE)) LIMIT = +(fs.readFileSync(process.env.ODII_LIMIT_FILE, "utf8").match(/^limit\s*=\s*(\d+)/m) || [])[1] || 0;
 const DIR = path.join(OUT, "odii-tr", LANG);
 const BUCKETS = 200, BATCH = 4, PAR = 6;
 const PAGE = LIMIT ? Math.max(LIMIT, 10) : 500;
@@ -53,7 +53,8 @@ ${JSON.stringify(items)}`;
       if (r.status === 429 || r.status >= 500) { await sleep(5000 * (i + 1)); continue; }
       if (!r.ok) throw new Error(JSON.stringify(d).slice(0, 200));
       calls++; const u = d.usage || {}; usd += ((u.input_tokens || 0) * 0.10 + (u.output_tokens || 0) * 0.50) / 1e6;
-      const out = d.content?.find((c) => c.type === "tool_use")?.input?.items || [];
+      let out = d.content?.find((c) => c.type === "tool_use")?.input?.items || [];
+      if (!Array.isArray(out)) out = typeof out === "string" ? (() => { try { return JSON.parse(out); } catch { return []; } })() : Object.values(out);
       const byId = Object.fromEntries(out.map((o) => [String(o.id), o]));
       if (batch.every((x) => byId[x.stid]?.script)) return byId;
     } catch (e) { console.log("  ! " + e.message); await sleep(3000); }
@@ -91,7 +92,7 @@ await Promise.all(Array.from({ length: PAR }, async () => {
     const batch = batches[next++];
     const res = await translate(batch);
     for (const x of batch) { const r = res[x.stid]; if (r) buckets[x.tid % BUCKETS][x.stid] = { t: r.spot, a: r.title, s: r.script, h: x.h }; }
-    if (++done % 100 === 0) { save(); console.log(`  ${done}/${batches.length} batches · ~$${usd.toFixed(2)}`); }
+    if (++done % 50 === 0) { save(); console.log(`  ${done}/${batches.length} batches · ~$${usd.toFixed(2)}`); }
   }
 }));
 save();

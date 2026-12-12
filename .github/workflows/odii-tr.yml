@@ -43,6 +43,7 @@ jobs:
           ODII_LIMIT_FILE: pipeline/odii-tr-run.txt
         run: node pipeline/build-odii-tr.mjs out ${{ matrix.lang }}
       - name: Publish to the data branch
+        if: always()
         run: |
           cd out
           git add -A odii-tr/${{ matrix.lang }}
