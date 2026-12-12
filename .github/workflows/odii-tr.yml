@@ -42,12 +42,29 @@ jobs:
           ODII_LIMIT: ${{ github.event.inputs.limit || '0' }}
           ODII_LIMIT_FILE: pipeline/odii-tr-run.txt
         run: node pipeline/build-odii-tr.mjs out ${{ matrix.lang }}
+      - name: Keep a copy (in case publishing fails)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odii-tr-${{ matrix.lang }}
+          path: out/odii-tr/${{ matrix.lang }}
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Publish to the data branch
         if: always()
         run: |
+          set +e
+          # the three languages publish at about the same time: take the newest data branch each try, then add our folder
+          cp -r out/odii-tr/${{ matrix.lang }} /tmp/tr-${{ matrix.lang }} || exit 0
           cd out
-          git add -A odii-tr/${{ matrix.lang }}
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git -c user.name="K-Trip course bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Odii ${{ matrix.lang }} translations $(date -u +%Y-%m-%d)"
-          for i in 1 2 3 4 5; do git push origin HEAD:data && exit 0; git pull --rebase -q origin data; sleep 5; done; exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin data && git reset -q --hard FETCH_HEAD
+            rm -rf odii-tr/${{ matrix.lang }} && mkdir -p odii-tr && cp -r /tmp/tr-${{ matrix.lang }} odii-tr/${{ matrix.lang }}
+            git add -A odii-tr/${{ matrix.lang }}
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git -c user.name="K-Trip course bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Odii ${{ matrix.lang }} translations $(date -u +%Y-%m-%d)"
+            git push -q origin HEAD:data && { echo "published"; exit 0; }
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1

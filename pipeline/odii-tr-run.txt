@@ -1,4 +1,4 @@
 # Push a change to this file on dev to run the Odii ja/zh translation.
 # Set the number on the next line (0 = translate everything that changed).
-limit=0
-# run 2026-12-12 full
+limit=8
+# publish test 2026-12-12
