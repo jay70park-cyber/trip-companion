@@ -1,0 +1,48 @@
+name: Translate Odii audio guides (ja / zh)
+
+# Korean Odii scripts → Japanese, Simplified and Traditional Chinese (data branch odii-tr/<lang>/).
+# Only changed stories are re-translated, so the monthly run is cheap.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Translate at most this many stories per language (0 = all)"
+        default: "0"
+  schedule:
+    - cron: "17 3 9 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lang: [ja, zhs, zht]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Open the data branch
+        run: |
+          git fetch --depth 1 origin data:data
+          git worktree add out data
+      - name: Translate
+        env:
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ODII_LIMIT: ${{ github.event.inputs.limit || '0' }}
+        run: node pipeline/build-odii-tr.mjs out ${{ matrix.lang }}
+      - name: Publish to the data branch
+        run: |
+          cd out
+          git add -A odii-tr/${{ matrix.lang }}
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="K-Trip course bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Odii ${{ matrix.lang }} translations $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git push origin HEAD:data && exit 0; git pull --rebase -q origin data; sleep 5; done; exit 1
