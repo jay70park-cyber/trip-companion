@@ -141,3 +141,4 @@
 - Odii in Japanese / Chinese: Odii has no ja/zh stories (jp tried first), so the Korean stories are shown with translations made by
   pipeline/build-odii-tr.mjs (Claude Haiku, 6,665 stories, data branch odii-tr/<lang>/<tid%200>.json) and read by the phone voice in that language.
   English fallback only when no translation exists. Workflow odii-tr.yml (monthly, only changed stories; run on dev by editing pipeline/odii-tr-run.txt).
+- 12/12: KAKAO_REST_KEY added to Netlify env (Jay). Dev redeployed to pick it up.
