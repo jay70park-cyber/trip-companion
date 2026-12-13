@@ -491,7 +491,7 @@ let areaId=store.get("area")||"hwaseong";
 function t(k){return T[lang][k]}
 function findArea(id){if(id==="custom")return customArea;return AREAS.find(x=>x.id===id);}
 function areaPos(){if(areaId==="gps")return gpsPos;const a=findArea(areaId);return a?{lat:a.lat,lng:a.lng}:null;}
-function areaName(){if(areaId==="gps")return t("areaGps");const a=findArea(areaId);return a?(a[lang]||a.en||a.ko):"";}
+function areaName(){if(areaId==="gps")return t("areaGps");const a=findArea(areaId);return a?(a[lang]||a.en||a.ko||a.name||""):"";}   // a searched place ("custom") only has .name
 function origin(){return gpsPos||areaPos();}
 function areaShort(){const n=String(areaName()||"");return n.split(/[,，(（]/)[0].trim()||n;}
 /* browsing an area: put the chosen place itself first (the KTO entry whose name matches it, else a simple card for the area point) */
@@ -837,7 +837,7 @@ function renderList(items){
     const dl=el("div","dl");
     if(it.__featured){li.classList.add("featured");dl.append(el("span","badge sel",t("selected")));
       const you=el("span","you");you.dataset.lat=it.mapy;you.dataset.lng=it.mapx;dl.append(you);}
-    else if(!isNaN(m2))dl.append(el("span","d",areaId==="gps"?fmtD(m2):t("fromPlace")(areaShort(),fmtD(m2))));
+    else if(!isNaN(m2))dl.append(el("span","d",areaId==="gps"?fmtD(m2):areaShort()?t("fromPlace")(areaShort(),fmtD(m2)):t("areaDist")(fmtD(m2))));
     if(dl.childNodes.length)info.append(dl);
     const tt=el("div","t");if(it.pick)tt.append(el("span","badge","★ "+t("pick")));tt.append(document.createTextNode(it.title||""));
     info.insertBefore(tt,info.firstChild);info.append(addr);
