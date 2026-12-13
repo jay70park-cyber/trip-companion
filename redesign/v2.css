@@ -169,6 +169,7 @@ ol.places>li .dl{font-size:12.5px;line-height:1.35;color:var(--muted)}
 ol.places>li .dl .d{color:var(--jade);font-weight:700;margin-right:6px}
 ol.places>li .dl .you:empty{display:none}
 ol.places>li .dl .you::before{content:"· ";}
+ol.places>li.featured .dl .you::before{content:none}   /* the "selected" badge wraps onto its own line, so no leading dot */
 .distline{font-weight:600;color:var(--ink,inherit)}
 ol.places>li .dl .d,ol.places>li .dl .you{white-space:nowrap}
 .seg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}

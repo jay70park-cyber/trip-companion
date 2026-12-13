@@ -150,3 +150,4 @@
 - 12/12: Walking courses — Japanese/Chinese stops no longer show the English Odii recording (the stop has its own narration in that language).
 - 12/12: Nearby-story distance names the place ("화성행궁에서 173 m") instead of "여기서", which read as "from you".
 - 12/14: Searched place ("찾기" → custom area) showed "에서 293 m" with no name: areaName() now uses the searched place's name (falls back to "지역 기준 293 m").
+- 12/14: Selected-place card: no stray leading "·" before "내 위치에서 30.1 km".
