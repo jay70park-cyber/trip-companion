@@ -33,6 +33,7 @@ async function translate(batch) {
 - Dish or shop words are translated the way guidebooks do (삼계탕 → Samgyetang / 参鶏湯 / 参鸡汤 / 參雞湯, 칼국수 → Kalguksu / カルグクス, 횟집 → Raw Fish Restaurant / 刺身店).
 - Branch names stay short (본점 → Main Branch / 本店). Brand names already in Latin letters stay as they are.
 - Keep each name short (one line). Don't add anything that isn't in the name.
+- Never leave Korean letters (Hangul) in any of the four names: romanize or translate every part (토종 → Tojong / native, 숯불촌 → Charcoal Grill Village).
 ${JSON.stringify(batch.map((x) => ({ id: x.id, ko: x.ko })))}`;
   for (let i = 0; i < 3; i++) {
     try {
@@ -61,7 +62,10 @@ const src = fs.existsSync(srcPath) ? JSON.parse(fs.readFileSync(srcPath, "utf8")
 const out = {};
 for (const l of Object.keys(LANGS)) { out[l] = {}; for (let b = 0; b < BUCKETS; b++) { const f = path.join(DIR, l, b + ".json"); out[l][b] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; } }
 const todo = [];
-for (const x of all) { const id = String(x.contentid), ko = clean(x.title); const h = fnv(ko); if (src[id] !== h || !out.en[+id % BUCKETS][id]) todo.push({ id, ko, h }); }
+// also again: names that came back with Korean letters left in them ("ボングン순대国", "江华国수")
+const HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
+for (const x of all) { const id = String(x.contentid), ko = clean(x.title); const h = fnv(ko);
+  if (src[id] !== h || !out.en[+id % BUCKETS][id] || Object.keys(LANGS).some((l) => HANGUL.test(out[l][+id % BUCKETS][id] || ""))) todo.push({ id, ko, h }); }
 console.log(`to translate: ${todo.length}`);
 const batches = []; for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
 let next = 0;

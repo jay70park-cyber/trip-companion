@@ -1,1 +1,2 @@
 # Edit and push this file on dev to run the restaurant-name translation. run 2026-12-15
+run hangul-fix 2026-12-15T05:18:22
