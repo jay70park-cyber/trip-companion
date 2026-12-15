@@ -20,7 +20,7 @@ export async function alive(name, at, key) {
   try {
     const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?size=15&sort=distance&x=${at.lng}&y=${at.lat}&radius=300&query=${encodeURIComponent(q)}`,
       { headers: { Authorization: `KakaoAK ${key}` }, signal: AbortSignal.timeout(5000) });
-    if (!r.ok) return { s: "unknown" };
+    if (!r.ok) { if (process.env.ALIVE_DEBUG) console.log("kakao", r.status, (await r.text()).slice(0, 200)); return { s: "unknown" }; }
     const docs = ((await r.json()).documents || []).map((d) => ({ name: d.place_name, cat: d.category_group_code || "", lat: +d.y, lng: +d.x }));
     let best = null;
     for (const d of docs) {
@@ -28,5 +28,5 @@ export async function alive(name, at, key) {
       if (m <= 200 && sc >= 0.6 && (!best || sc > best.sc || (sc === best.sc && m < best.m))) best = { sc, m: Math.round(m), name: d.name };
     }
     return best ? { s: "ok", kakao: best.name, m: best.m } : { s: "gone", seen: docs.slice(0, 3).map((d) => d.name) };
-  } catch (e) { return { s: "unknown" }; }
+  } catch (e) { if (process.env.ALIVE_DEBUG) console.log("alive error", e.message); return { s: "unknown" }; }
 }
