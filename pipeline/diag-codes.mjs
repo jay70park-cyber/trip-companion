@@ -1,15 +1,19 @@
-// One-off: duplicated Odii stories around Gyeongbokgung (same title listed twice)
-const KEY = process.env.TOURAPI_KEY;
-async function go(op, p) {
+// One-off: how many KTO restaurants does Kakao no longer list (closed), and are the "gone" ones really gone?
+import { alive } from "../netlify/lib/alive.mjs";
+const KEY = process.env.TOURAPI_KEY, K = process.env.KAKAO_REST_KEY;
+async function go(p) {
   const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
-  const j = await (await fetch(`https://apis.data.go.kr/B551011/Odii/${op}?${qs}`)).json().catch(() => null);
+  const j = await (await fetch(`https://apis.data.go.kr/B551011/KorService2/locationBasedList2?${qs}`)).json().catch(() => null);
   const it = j?.response?.body?.items?.item; return Array.isArray(it) ? it : it ? [it] : [];
 }
-for (const [lc, x, y] of [["ko", "126.9770", "37.5760"], ["en", "126.9770", "37.5760"], ["ko", "127.0144", "37.2819"]]) {
-  const s = await go("storyLocationBasedList", { langCode: lc, mapX: x, mapY: y, radius: "1000", numOfRows: "100", pageNo: "1" });
-  const key = (a) => String(a.audioTitle || a.title).replace(/\s+/g, "");
-  const by = {}; for (const a of s) (by[key(a)] ||= []).push(a);
-  const d = Object.entries(by).filter(([, v]) => v.length > 1);
-  console.log(`== ${lc} @${y},${x}: ${s.length} stories, ${d.length} titles listed more than once`);
-  for (const [k, v] of d) console.log(`   ${k} ×${v.length}: ` + v.map((a) => `tid ${a.tid} stid ${a.stid} ${a.mapY},${a.mapX} audio:${a.audioUrl ? String(a.audioUrl).split("/").pop() : "-"} len${String(a.script || "").length} script:${String(a.script || "").replace(/\s+/g, "").slice(0, 25)}`).join(" | "));
+const spots = [["Haenggung", 37.2819, 127.0144], ["Gyeongbokgung", 37.5760, 126.9769], ["Anseong market", 37.0080, 127.2690], ["Jeonju hanok", 35.8150, 127.1530], ["Busan Haeundae", 35.1587, 129.1604], ["Gyeongju", 35.8380, 129.2100]];
+let tot = 0, gone = 0, unk = 0;
+for (const [label, lat, lng] of spots) {
+  const items = await go({ mapX: String(lng), mapY: String(lat), radius: "1000", contentTypeId: "39", numOfRows: "12", pageNo: "1", arrange: "E" });
+  console.log(`== ${label}: ${items.length}`);
+  for (const x of items) {
+    const r = await alive(x.title, { lat: +x.mapy, lng: +x.mapx }, K); tot++; if (r.s === "gone") gone++; if (r.s === "unknown") unk++;
+    console.log(`   ${r.s.padEnd(7)} ${x.title} | modified ${String(x.modifiedtime || "").slice(0, 8)} | ${r.s === "ok" ? "kakao: " + r.kakao + " " + r.m + "m" : "near: " + (r.seen || []).join(", ")}`);
+  }
 }
+console.log(`TOTAL ${tot}, gone ${gone} (${Math.round(gone / tot * 100)}%), unknown ${unk}`);

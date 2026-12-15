@@ -1,0 +1,32 @@
+// Is this restaurant still open? KTO keeps closed restaurants for months or years, Kakao Map drops them quickly.
+// A KTO restaurant counts as open when Kakao has a food/cafe place with a similar name within 200 m.
+// "gone" only when Kakao answered and nothing similar is there; any error → "unknown" (the app keeps showing it).
+const norm = (x) => String(x || "").replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, "").replace(/[\s·.,'’\-&]/g, "").toLowerCase();
+// "광화문한옥집 본점" → "광화문한옥집"; "모던샤브하우스 광화문D타워점" → "모던샤브하우스"
+export const core = (x) => { let s = String(x || "").replace(/\([^)]*\)|（[^）]*）/g, " ").trim();
+  s = s.replace(/\s+\S*(본점|지점|점|호점)$/, "").replace(/(본점|직영점)$/, ""); return norm(s); };
+const grams = (s) => { const g = new Set(); for (let i = 0; i < s.length - 1; i++) g.add(s.slice(i, i + 2)); return g; };
+export function similar(a, b) {
+  const x = core(a), y = norm(b);
+  if (!x || !y) return 0;
+  if (y.includes(x) || (y.length >= 3 && x.includes(core(b)))) return 1;
+  const gx = grams(x), gy = grams(y); let n = 0; for (const g of gx) if (gy.has(g)) n++;
+  return gx.size ? n / gx.size : 0;
+}
+const dist = (a, b) => { const R = 6371000, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
+  const s = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(s)); };
+export async function alive(name, at, key) {
+  const q = core(name).length >= 2 ? String(name).replace(/\([^)]*\)|（[^）]*）/g, " ").trim() : name;
+  try {
+    const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?size=15&sort=distance&x=${at.lng}&y=${at.lat}&radius=300&query=${encodeURIComponent(q)}`,
+      { headers: { Authorization: `KakaoAK ${key}` }, signal: AbortSignal.timeout(5000) });
+    if (!r.ok) return { s: "unknown" };
+    const docs = ((await r.json()).documents || []).map((d) => ({ name: d.place_name, cat: d.category_group_code || "", lat: +d.y, lng: +d.x }));
+    let best = null;
+    for (const d of docs) {
+      const m = dist(at, d), sc = similar(name, d.name);
+      if (m <= 200 && sc >= 0.6 && (!best || sc > best.sc || (sc === best.sc && m < best.m))) best = { sc, m: Math.round(m), name: d.name };
+    }
+    return best ? { s: "ok", kakao: best.name, m: best.m } : { s: "gone", seen: docs.slice(0, 3).map((d) => d.name) };
+  } catch (e) { return { s: "unknown" }; }
+}
