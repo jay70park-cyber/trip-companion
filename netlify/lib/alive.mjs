@@ -1,5 +1,8 @@
 // Is this restaurant still open? KTO keeps closed restaurants for months or years, Kakao Map drops them quickly.
-// A KTO restaurant counts as open when Kakao has a food/cafe place with a similar name within 200 m.
+// A KTO restaurant counts as open when Kakao's search for its name finds a place
+//   · within 30 m (Kakao matched the query: "No Words" → 노워즈, "전주콩나물해장국" → 전주콩나물국밥), or
+//   · within 200 m with a similar name, or
+//   · within 500 m with (nearly) the same name — KTO pins some places off (라브리 at Kyobo Building: 355 m).
 // "gone" only when Kakao answered and nothing similar is there; any error → "unknown" (the app keeps showing it).
 const norm = (x) => String(x || "").replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, "").replace(/[\s·.,'’\-&]/g, "").toLowerCase();
 // "광화문한옥집 본점" → "광화문한옥집"; "모던샤브하우스 광화문D타워점" → "모던샤브하우스"
@@ -18,14 +21,15 @@ const dist = (a, b) => { const R = 6371000, r = Math.PI / 180, dLa = (b.lat - a.
 export async function alive(name, at, key) {
   const q = core(name).length >= 2 ? String(name).replace(/\([^)]*\)|（[^）]*）/g, " ").trim() : name;
   try {
-    const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?size=15&sort=distance&x=${at.lng}&y=${at.lat}&radius=300&query=${encodeURIComponent(q)}`,
+    const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?size=15&sort=distance&x=${at.lng}&y=${at.lat}&radius=500&query=${encodeURIComponent(q)}`,
       { headers: { Authorization: `KakaoAK ${key}` }, signal: AbortSignal.timeout(5000) });
     if (!r.ok) { if (process.env.ALIVE_DEBUG) console.log("kakao", r.status, (await r.text()).slice(0, 200)); return { s: "unknown" }; }
     const docs = ((await r.json()).documents || []).map((d) => ({ name: d.place_name, cat: d.category_group_code || "", lat: +d.y, lng: +d.x }));
     let best = null;
     for (const d of docs) {
       const m = dist(at, d), sc = similar(name, d.name);
-      if (m <= 200 && sc >= 0.6 && (!best || sc > best.sc || (sc === best.sc && m < best.m))) best = { sc, m: Math.round(m), name: d.name };
+      const okHere = m <= 30 || (m <= 200 && sc >= 0.6) || (m <= 500 && sc >= 0.9);
+      if (okHere && (!best || sc > best.sc || (sc === best.sc && m < best.m))) best = { sc, m: Math.round(m), name: d.name };
     }
     return best ? { s: "ok", kakao: best.name, m: best.m } : { s: "gone", seen: docs.slice(0, 3).map((d) => d.name) };
   } catch (e) { if (process.env.ALIVE_DEBUG) console.log("alive error", e.message); return { s: "unknown" }; }
