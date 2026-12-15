@@ -1,19 +1,26 @@
-// One-off: how many KTO restaurants does Kakao no longer list (closed), and are the "gone" ones really gone?
-import { alive } from "../netlify/lib/alive.mjs";
-const KEY = process.env.TOURAPI_KEY, K = process.env.KAKAO_REST_KEY;
-async function go(p) {
-  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
-  const j = await (await fetch(`https://apis.data.go.kr/B551011/KorService2/locationBasedList2?${qs}`)).json().catch(() => null);
-  const it = j?.response?.body?.items?.item; return Array.isArray(it) ? it : it ? [it] : [];
+// One-off: how many places can be searched, by type and language (KTO totals) — plus what we add ourselves
+const KEY = process.env.TOURAPI_KEY;
+async function n(sv, p) {
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "1", pageNo: "1", ...p });
+  for (let i = 0; i < 3; i++) { try { const j = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/areaBasedList2?${qs}`)).json(); return +j?.response?.body?.totalCount || 0; } catch (e) { await new Promise((r) => setTimeout(r, 2000)); } }
+  return -1;
 }
-const spots = [["Haenggung", 37.2819, 127.0144], ["Gyeongbokgung", 37.5760, 126.9769], ["Anseong market", 37.0080, 127.2690], ["Jeonju hanok", 35.8150, 127.1530], ["Busan Haeundae", 35.1587, 129.1604], ["Gyeongju", 35.8380, 129.2100], ["Myeongdong", 37.5636, 126.9850], ["Insadong", 37.5740, 126.9850], ["Hongdae", 37.5563, 126.9236], ["Gangneung", 37.7710, 128.9470], ["Yeosu", 34.7440, 127.7370], ["Jeju city", 33.5120, 126.5290]];
-let tot = 0, gone = 0, unk = 0;
-for (const [label, lat, lng] of spots) {
-  const items = await go({ mapX: String(lng), mapY: String(lat), radius: "1000", contentTypeId: "39", numOfRows: "12", pageNo: "1", arrange: "E" });
-  console.log(`== ${label}: ${items.length}`);
-  for (const x of items) {
-    const r = await alive(x.title, { lat: +x.mapy, lng: +x.mapx }, K); tot++; if (r.s === "gone") gone++; if (r.s === "unknown") unk++;
-    console.log(`   ${r.s.padEnd(7)} ${x.title} | modified ${String(x.modifiedtime || "").slice(0, 8)} | ${r.s === "ok" ? "kakao: " + r.kakao + " " + r.m + "m" : "near: " + (r.seen || []).join(", ")}`);
-  }
+const SV = { ko: "KorService2", en: "EngService2", ja: "JpnService2", zhs: "ChsService2", zht: "ChtService2" };
+const rows = [
+  ["관광지", { ko: "12", f: "76" }], ["문화시설", { ko: "14", f: "78" }], ["축제·행사", { ko: "15", f: "85" }], ["레포츠", { ko: "28", f: "75" }],
+  ["숙박", { ko: "32", f: "80" }], ["쇼핑", { ko: "38", f: "79" }], ["음식점", { ko: "39", f: "82" }], ["교통(외국어만)", { ko: null, f: "77" }],
+];
+const out = {};
+for (const [label, t] of rows) {
+  const r = {};
+  for (const [l, sv] of Object.entries(SV)) { const ct = l === "ko" ? t.ko : t.f; r[l] = ct ? await n(sv, { contentTypeId: ct }) : null; }
+  out[label] = r; console.log(`ROW ${label} ${JSON.stringify(r)}`);
 }
-console.log(`TOTAL ${tot}, gone ${gone} (${Math.round(gone / tot * 100)}%), unknown ${unk}`);
+for (const [label, p] of [["사찰(HS0301)", { lclsSystm1: "HS", lclsSystm2: "HS03", lclsSystm3: "HS030100" }], ["산(NA010100)", { lclsSystm1: "NA", lclsSystm2: "NA01", lclsSystm3: "NA010100" }], ["섬(NA020500)", { lclsSystm1: "NA", lclsSystm2: "NA02", lclsSystm3: "NA020500" }]]) {
+  const r = {}; for (const [l, sv] of Object.entries(SV)) r[l] = await n(sv, p); console.log(`ROW ${label} ${JSON.stringify(r)}`);
+}
+// our own data on the data branch
+const raw = async (p) => { try { return await (await fetch("https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/" + p)).json(); } catch { return null; } };
+const isl = await raw("islands/index.json"), hk = await raw("hikes/index.json"), ci = await raw("courses/index.json"), pk = await raw("picks/index.json");
+console.log("OWN islands", isl?.islands?.length, "hikes", (hk?.hikes || hk?.mountains || []).length, "courses", JSON.stringify(ci ? Object.keys(ci).slice(0, 5) : null), "picks", (pk?.picks || pk || []).length);
+if (ci) console.log("OWN courses detail", JSON.stringify(ci).slice(0, 400));
