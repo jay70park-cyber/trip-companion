@@ -125,16 +125,18 @@ async function place(s) {
   return { s: FOOD.has(d.category_group_code) ? "food" : "other", kid: d.id, kname: d.place_name, lat: +d.y, lng: +d.x,
     cat: (d.category_name || "").split(" > ").slice(1).pop() || "", code: d.category_group_code, tel: d.phone || s.tel, m: best.m == null ? null : Math.round(best.m) };
 }
-const found = []; const tally = { food: 0, other: 0, gone: 0, error: 0 };
+const found = [], gone = []; const tally = { food: 0, other: 0, gone: 0, error: 0 };
 let next = 0;
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (next < list.length) {
     const s = list[next++]; const r = await place(s); tally[r.s]++;
     if (r.s === "food") found.push({ ...s, ...r });
+    else if (r.s === "gone" && gone.length < 400) gone.push(s.name + (r.at ? "" : " (no address hit)"));
     if (next % 200 === 0) console.log(`  kakao ${next}/${list.length}`, JSON.stringify(tally));
   }
 }));
 console.log("Kakao:", JSON.stringify(tally));
+console.log("not found on Kakao:", gone.join(" · "));
 
 /* ---------- 3. match to KTO's Korean restaurant list ---------- */
 async function ktoPage(p) {
@@ -154,7 +156,9 @@ let matched = 0;
 for (const s of found) {
   let best = null; const by = Math.floor(s.lat * 100), bx = Math.floor(s.lng * 100);
   for (let y = by - 1; y <= by + 1; y++) for (let x = bx - 1; x <= bx + 1; x++) for (const k of grid.get(y + ":" + x) || []) {
-    const m = dist(s, k), sc = Math.max(similar(s.name, k.t), similar(s.kname, k.t));
+    // both ways: "명동닭한마리" is not "진원조닭한마리" (shared dish word), but "옛골" is "봉평메밀초가집옛골" (one name inside the other)
+    const two = (a, b) => { const x = core(a), y = core(b); if (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x))) return 1; return Math.min(similar(a, b), similar(b, a)); };
+    const m = dist(s, k), sc = Math.max(two(s.name, k.t), two(s.kname, k.t));
     if ((m <= 80 && sc >= 0.6) || (m <= 400 && sc >= 0.9)) if (!best || sc > best.sc || (sc === best.sc && m < best.m)) best = { id: k.id, sc, m };
   }
   if (best) { s.kto = best.id; matched++; }
@@ -165,7 +169,7 @@ console.log(`KTO restaurants: ${kto.length} · 백년가게 restaurants/cafés: 
 const LANGS = { en: "English", ja: "Japanese", zhs: "Simplified Chinese", zht: "Traditional Chinese (Taiwan)" };
 const idxPath = path.join(DIR, "index.json");
 const prev = fs.existsSync(idxPath) ? Object.fromEntries((JSON.parse(fs.readFileSync(idxPath, "utf8")).items || []).map((x) => [x.id, x])) : {};
-const todo = found.filter((s) => { const p = prev[s.kid]; return !p || p.h !== fnv(s.name + "|" + s.cat); });
+const todo = found.filter((s) => { const p = prev[s.kid]; return !p || p.h !== fnv(s.name + "|" + s.cat) || Object.keys(LANGS).some((l) => !p.n[l]); });
 let usd = 0;
 async function translate(batch) {
   const schema = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: Object.fromEntries([["id", { type: "string" }], ...Object.keys(LANGS).flatMap((l) => [[l, { type: "string" }], ["c_" + l, { type: "string" }]])]) } } }, required: ["items"] };
