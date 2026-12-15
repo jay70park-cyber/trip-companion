@@ -1,20 +1,18 @@
-// One-off: how many KTO restaurants does Kakao no longer list (closed), and are the "gone" ones really gone?
-import { alive } from "../netlify/lib/alive.mjs";
-const KEY = process.env.TOURAPI_KEY, K = process.env.KAKAO_REST_KEY;
-process.env.ALIVE_DEBUG = "1"; console.log("kakao key present:", !!K);
-async function go(p) {
-  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
-  const j = await (await fetch(`https://apis.data.go.kr/B551011/KorService2/locationBasedList2?${qs}`)).json().catch(() => null);
-  const it = j?.response?.body?.items?.item; return Array.isArray(it) ? it : it ? [it] : [];
-}
-const spots = [["Haenggung", 37.2819, 127.0144], ["Gyeongbokgung", 37.5760, 126.9769], ["Anseong market", 37.0080, 127.2690], ["Jeonju hanok", 35.8150, 127.1530], ["Busan Haeundae", 35.1587, 129.1604], ["Gyeongju", 35.8380, 129.2100]];
-let tot = 0, gone = 0, unk = 0;
-for (const [label, lat, lng] of spots) {
-  const items = await go({ mapX: String(lng), mapY: String(lat), radius: "1000", contentTypeId: "39", numOfRows: "12", pageNo: "1", arrange: "E" });
-  console.log(`== ${label}: ${items.length}`);
-  for (const x of items) {
-    const r = await alive(x.title, { lat: +x.mapy, lng: +x.mapx }, K); tot++; if (r.s === "gone") gone++; if (r.s === "unknown") unk++;
-    console.log(`   ${r.s.padEnd(7)} ${x.title} | modified ${String(x.modifiedtime || "").slice(0, 8)} | ${r.s === "ok" ? "kakao: " + r.kakao + " " + r.m + "m" : "near: " + (r.seen || []).join(", ")}`);
+// One-off: look closer at the restaurants the open-check flagged
+const K = process.env.KAKAO_REST_KEY;
+const R = 6371000, rad = Math.PI / 180;
+const dist = (a, b) => { const dLa = (b.lat - a.lat) * rad, dLo = (b.lng - a.lng) * rad; const s = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLo / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(s))); };
+const KEY = process.env.TOURAPI_KEY;
+for (const w of ["라브리", "전주콩나물해장국", "길복정", "해운대일품대구탕", "No Words"]) {
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", keyword: w, contentTypeId: "39", numOfRows: "2", pageNo: "1", arrange: "A" });
+  const it = (await (await fetch(`https://apis.data.go.kr/B551011/KorService2/searchKeyword2?${qs}`)).json())?.response?.body?.items?.item;
+  const x = (Array.isArray(it) ? it : it ? [it] : [])[0]; if (!x) { console.log("KTO none", w); continue; }
+  const at = { lat: +x.mapy, lng: +x.mapx };
+  console.log(`== ${w} | KTO ${x.addr1} ${x.addr2 || ""} tel ${x.tel || ""} modified ${x.modifiedtime}`);
+  for (const q of [w, x.addr1]) {
+    const j = await (await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?size=5&sort=distance&x=${at.lng}&y=${at.lat}&radius=2000&query=${encodeURIComponent(q)}`, { headers: { Authorization: `KakaoAK ${K}` } })).json();
+    for (const d of j.documents || []) console.log(`   [${q.slice(0, 12)}] ${d.place_name} | ${d.category_name} | ${dist(at, { lat: +d.y, lng: +d.x })} m | ${d.road_address_name}`);
   }
+  const c = await (await fetch(`https://dapi.kakao.com/v2/local/search/category.json?category_group_code=FD6&size=5&sort=distance&x=${at.lng}&y=${at.lat}&radius=40`, { headers: { Authorization: `KakaoAK ${K}` } })).json();
+  for (const d of c.documents || []) console.log(`   [food≤40m] ${d.place_name} | ${dist(at, { lat: +d.y, lng: +d.x })} m`);
 }
-console.log(`TOTAL ${tot}, gone ${gone} (${Math.round(gone / tot * 100)}%), unknown ${unk}`);
