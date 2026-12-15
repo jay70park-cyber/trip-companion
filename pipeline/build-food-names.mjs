@@ -14,8 +14,8 @@ const DIR = path.join(OUT, "food-names"), BUCKETS = 100, BATCH = 80, PAR = 5;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clean = (x) => String(x || "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
 
-async function page(p) {
-  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", contentTypeId: "39", numOfRows: "1000", pageNo: String(p), arrange: "A" });
+async function page(p, type = "39") {
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", contentTypeId: type, numOfRows: "1000", pageNo: String(p), arrange: "A" });
   for (let i = 0; i < 8; i++) {
     try {
       const j = await (await fetch(`https://apis.data.go.kr/B551011/KorService2/areaBasedList2?${qs}`, { signal: AbortSignal.timeout(60000) })).json();
@@ -28,9 +28,9 @@ async function page(p) {
 let usd = 0, failed = 0;
 async function translate(batch) {
   const schema = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: Object.fromEntries([["id", { type: "string" }], ...Object.keys(LANGS).map((l) => [l, { type: "string" }])]), required: ["id", ...Object.keys(LANGS)] } } }, required: ["items"] };
-  const prompt = `Korean restaurant names from the Korea Tourism Organization, for a travel app for foreign visitors. For each, write the name a visitor can read in English (en), Japanese (ja), Simplified Chinese (zhs) and Traditional Chinese (zht):
+  const prompt = `Korean restaurant and lodging names from the Korea Tourism Organization, for a travel app for foreign visitors. For each, write the name a visitor can read in English (en), Japanese (ja), Simplified Chinese (zhs) and Traditional Chinese (zht):
 - Proper names: English uses Revised Romanization (Tosokchon, Jinokhwa Halmae); Japanese uses katakana for the reading, or kanji where the name is clearly Sino-Korean and a Japanese guidebook would; Chinese uses the usual Chinese characters, or a transliteration.
-- Dish or shop words are translated the way guidebooks do (삼계탕 → Samgyetang / 参鶏湯 / 参鸡汤 / 參雞湯, 칼국수 → Kalguksu / カルグクス, 횟집 → Raw Fish Restaurant / 刺身店).
+- Dish or shop words are translated the way guidebooks do (삼계탕 → Samgyetang / 参鶏湯 / 参鸡汤 / 參雞湯, 칼국수 → Kalguksu / カルグクス, 횟집 → Raw Fish Restaurant / 刺身店; 펜션 → Pension, 게스트하우스 → Guesthouse, 한옥스테이 → Hanok Stay / 韓屋ステイ / 韩屋住宿).
 - Branch names stay short (본점 → Main Branch / 本店). Brand names already in Latin letters stay as they are.
 - Keep each name short (one line). Don't add anything that isn't in the name.
 - Never leave Korean letters (Hangul) in any of the four names: romanize or translate every part (토종 → Tojong / native, 숯불촌 → Charcoal Grill Village).
@@ -53,9 +53,14 @@ ${JSON.stringify(batch.map((x) => ({ id: x.id, ko: x.ko })))}`;
   failed += batch.length; return {};
 }
 
-const first = await page(1); const all = [...first.items];
-for (let p = 2; (p - 1) * 1000 < first.total; p++) all.push(...(await page(p)).items);
-console.log(`KTO Korean restaurants: ${all.length} (total ${first.total})`);
+// restaurants (39) and, since 12/15, lodging (32: ~3,170 in Korean vs ~150–430 per foreign language) — ids don't overlap
+const all = [];
+for (const type of ["39", "32"]) {
+  const first = await page(1, type); all.push(...first.items);
+  for (let p = 2; (p - 1) * 1000 < first.total; p++) all.push(...(await page(p, type)).items);
+  console.log(`KTO Korean ${type === "39" ? "restaurants" : "lodging"}: total ${first.total}`);
+}
+console.log(`names in all: ${all.length}`);
 fs.mkdirSync(DIR, { recursive: true });
 const srcPath = path.join(DIR, "_src.json");
 const src = fs.existsSync(srcPath) ? JSON.parse(fs.readFileSync(srcPath, "utf8")) : {};

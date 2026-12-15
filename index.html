@@ -675,8 +675,8 @@ function tour(op,extra){return dataGo(extra&&extra.contentId&&KO_IDS.has(String(
    Korean list and show a readable name (data branch food-names/<lang>/<id % 100>.json, built by build-food-names.mjs;
    until a name is there, a romanization) with the Korean name in brackets. */
 const foodNameCache={};
-async function koFood(params){
-  const items=await dataGo("KorService2","locationBasedList2",{...params,contentTypeId:"39"});
+async function koFood(params,type){
+  const items=await dataGo("KorService2","locationBasedList2",{...params,contentTypeId:type||"39"});
   return localizeFood(items);
 }
 async function localizeFood(items){
@@ -744,15 +744,16 @@ async function search(){
   else if(cat)extra.contentTypeId=cat;
   try{
     const pickKind=!cat?"":String(cat)===String(t("food"))?"food":(cat==="12"||cat==="76")?"sight":null;
-    const koList=lang!=="ko"&&String(cat)===String(t("food"));   // foreign screens: the (much larger) Korean restaurant list
-    const [res,picks]=await Promise.all([(koList?koFood(extra):tour("locationBasedList2",extra)).then(v=>({v}),e=>({e})),pickKind!==null?loadPicks().then(ps=>ps.filter(p=>!pickKind||pickKinds(p).includes(pickKind))):Promise.resolve([])]);
+    // foreign screens: the (much larger) Korean restaurant / lodging list (KTO: 14,207 vs ~400–560 restaurants, 3,166 vs ~150–430 stays)
+    const koType=lang==="ko"?null:String(cat)===String(t("food"))?"39":String(cat)==="80"?"32":null,koList=!!koType;
+    const [res,picks]=await Promise.all([(koList?koFood(extra,koType):tour("locationBasedList2",extra)).then(v=>({v}),e=>({e})),pickKind!==null?loadPicks().then(ps=>ps.filter(p=>!pickKind||pickKinds(p).includes(pickKind))):Promise.resolve([])]);
     const near=pickItems(picks,pos,+$("radius").value);
     if(res.e&&!near.length)throw res.e;
     let items=res.v||[];
     // KTO's location search misses many places outside central Seoul (e.g. Sokcho: 2 hits within 3 km, while the
     // city's area list has 257). When it returns few, add the area list of the same city and measure distances here.
     if(!res.e&&items.length<15&&!koList){try{items=await withAreaList(items,pos,+$("radius").value,extra.contentTypeId);}catch(e){}}
-    if(koList&&items.length)items=await openOnly(items);   // drop closed restaurants here too
+    if(koType==="39"&&items.length)items=await openOnly(items);   // drop closed restaurants here too
     if(String(cat)===String(t("food"))){const bn=await loadBn();items=withBn(bn,items,pos,+$("radius").value,(res.v||[]).length>=+extra.numOfRows);}
     if(temple)items=items.filter(isTemple);
     for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
