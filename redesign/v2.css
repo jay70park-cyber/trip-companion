@@ -211,3 +211,9 @@ ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
 .votebox button.on{outline:3px solid var(--gold);outline-offset:1px}
 .votebox .meta{margin-top:8px}
 #list .pm.votes{font-variant-numeric:tabular-nums}
+.vheart{position:fixed;pointer-events:none;z-index:9999}
+@keyframes vfly{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}12%{opacity:1}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(var(--rot));opacity:0}}
+@keyframes vbig{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.25);opacity:1}55%{transform:scale(.95)}75%{transform:scale(1.05);opacity:1}100%{transform:scale(1.1) translateY(-14px);opacity:0}}
+@keyframes vpop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.votebox button.vpop{animation:vpop .38s ease-out}
+@media (prefers-reduced-motion:reduce){.vheart{display:none}.votebox button.vpop{animation:none}}
