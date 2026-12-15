@@ -104,17 +104,27 @@ async function kakao(p, qs) {
 const cleanAddr = (a) => a.replace(/\([^)]*\)/g, " ").split(/,|\s(?=\d+층|지하|B\d)/)[0].replace(/\s+/g, " ").trim();
 const region = (a) => a.split(/\s+/).slice(0, 2).join(" ");
 const FOOD = new Set(["FD6", "CE7"]);
+// "로쏘 주식회사(성심당)" → "로쏘" + alias "성심당"; "㈜한일관" → "한일관"
+const CORP = /주식회사|㈜|\(주\)|（주）|유한회사|농업회사법인|영농조합법인|일반음식점/g;
+const names = (n) => { const alias = (n.match(/[\(（]([^()（）]{2,})[\)）]/) || [])[1];
+  const main = n.replace(/[\(（][^()（）]*[\)）]/g, " ").replace(CORP, " ").replace(/\s+/g, " ").trim();
+  return [...new Set([main, alias && alias.replace(CORP, "").trim()].filter((x) => x && core(x).length >= 2))]; };
 async function place(s) {
+  let last = null;
+  for (const nm of names(s.name)) { const r = await place1(s, nm); if (r.s === "food" || r.s === "other") return r; if (!last || r.s === "error") last = r; }
+  return last || { s: "gone" };
+}
+async function place1(s, name) {
   const ad = await kakao("address", { query: cleanAddr(s.addr), size: "1" });
   const at = ad && ad[0] ? { lat: +ad[0].y, lng: +ad[0].x } : null;
-  const q = core(s.name).length >= 2 ? s.name.replace(/\([^)]*\)/g, " ").trim() : s.name;
+  const q = name;
   let docs;
   if (at) docs = await kakao("keyword", { query: q, x: String(at.lng), y: String(at.lat), radius: "700", sort: "distance", size: "15" });
   else docs = await kakao("keyword", { query: region(s.addr).split(" ").pop() + " " + q, size: "15" });
   if (docs === null) return { s: "error" };
   let best = null;
   for (const d of docs) {
-    const p = { lat: +d.y, lng: +d.x }, sc = similar(s.name, d.place_name);
+    const p = { lat: +d.y, lng: +d.x }, sc = similar(name, d.place_name);
     const m = at ? dist(at, p) : null;
     const ok = at ? (m <= 60 && sc >= 0.5) || (m <= 300 && sc >= 0.75) || (m <= 700 && sc >= 0.95)
       : sc >= 0.9 && (d.address_name || "").startsWith(region(s.addr).split(" ")[0].slice(0, 2));
@@ -138,6 +148,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 console.log("Kakao:", JSON.stringify(tally));
 console.log("not found on Kakao:", gone.join(" · "));
 
+const idxPath = path.join(DIR, "index.json");
+const prev = fs.existsSync(idxPath) ? Object.fromEntries((JSON.parse(fs.readFileSync(idxPath, "utf8")).items || []).map((x) => [x.id, x])) : {};
 /* ---------- 3. match to KTO's Korean restaurant list ---------- */
 async function ktoPage(p) {
   const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", contentTypeId: "39", numOfRows: "1000", pageNo: String(p), arrange: "A" });
@@ -148,8 +160,10 @@ async function ktoPage(p) {
   }
   throw new Error("KTO list failed");
 }
-const f1 = await ktoPage(1); const kto = [...f1.items];
-for (let p = 2; (p - 1) * 1000 < f1.total; p++) kto.push(...(await ktoPage(p)).items);
+// KTO's API sometimes refuses GitHub for a while: then keep last month's matches
+const kto = [];
+try { const f1 = await ktoPage(1); kto.push(...f1.items); for (let p = 2; (p - 1) * 1000 < f1.total; p++) kto.push(...(await ktoPage(p)).items); }
+catch (e) { console.log("KTO list unavailable — keeping last month's KTO matches"); }
 const grid = new Map(), cell = (lat, lng) => Math.floor(lat * 100) + ":" + Math.floor(lng * 100);
 for (const k of kto) { const lat = +k.mapy, lng = +k.mapx; if (!lat) continue; const c = cell(lat, lng); if (!grid.has(c)) grid.set(c, []); grid.get(c).push({ id: String(k.contentid), t: k.title, lat, lng }); }
 let matched = 0;
@@ -158,25 +172,24 @@ for (const s of found) {
   for (let y = by - 1; y <= by + 1; y++) for (let x = bx - 1; x <= bx + 1; x++) for (const k of grid.get(y + ":" + x) || []) {
     // both ways: "명동닭한마리" is not "진원조닭한마리" (shared dish word), but "옛골" is "봉평메밀초가집옛골" (one name inside the other)
     const two = (a, b) => { const x = core(a), y = core(b); if (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x))) return 1; return Math.min(similar(a, b), similar(b, a)); };
-    const m = dist(s, k), sc = Math.max(two(s.name, k.t), two(s.kname, k.t));
+    const m = dist(s, k), sc = Math.max(...names(s.name).map((n) => two(n, k.t)), two(s.kname, k.t));
     if ((m <= 80 && sc >= 0.6) || (m <= 400 && sc >= 0.9)) if (!best || sc > best.sc || (sc === best.sc && m < best.m)) best = { id: k.id, sc, m };
   }
   if (best) { s.kto = best.id; matched++; }
+  else if (!kto.length && prev[s.kid] && prev[s.kid].kto) { s.kto = prev[s.kid].kto; matched++; }
 }
 console.log(`KTO restaurants: ${kto.length} · 백년가게 restaurants/cafés: ${found.length} · in KTO list: ${matched}`);
 
 /* ---------- 4. names and food type for foreign screens (only new or changed) ---------- */
 const LANGS = { en: "English", ja: "Japanese", zhs: "Simplified Chinese", zht: "Traditional Chinese (Taiwan)" };
-const idxPath = path.join(DIR, "index.json");
-const prev = fs.existsSync(idxPath) ? Object.fromEntries((JSON.parse(fs.readFileSync(idxPath, "utf8")).items || []).map((x) => [x.id, x])) : {};
-const todo = found.filter((s) => { const p = prev[s.kid]; return !p || p.h !== fnv(s.name + "|" + s.cat) || Object.keys(LANGS).some((l) => !p.n[l]); });
+const todo = found.filter((s) => { const p = prev[s.kid]; return !p || p.h !== fnv(s.kname + "|" + s.cat) || Object.keys(LANGS).some((l) => !p.n[l]); });
 let usd = 0;
 async function translate(batch) {
   const schema = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: Object.fromEntries([["id", { type: "string" }], ...Object.keys(LANGS).flatMap((l) => [[l, { type: "string" }], ["c_" + l, { type: "string" }]])]) } } }, required: ["items"] };
   const prompt = `Long-running Korean restaurants and cafés (government "Baeknyeon Gage" list), for a travel app for foreign visitors. For each: the name a visitor can read (en, ja, zhs, zht) and the food type "c" translated (c_en, c_ja, c_zhs, c_zht).
 - Names: English uses Revised Romanization for proper names and guidebook words for dishes (삼계탕 → Samgyetang, 칼국수 → Kalguksu); Japanese katakana or kanji as a guidebook would; Chinese the usual characters or a transliteration. Keep short; add nothing.
 - Food type: short guidebook term (국밥 → Gukbap (rice soup), 한식 → Korean, 제과,베이커리 → Bakery).
-${JSON.stringify(batch.map((s) => ({ id: s.kid, ko: s.name, c: s.cat })))}`;
+${JSON.stringify(batch.map((s) => ({ id: s.kid, ko: s.kname, c: s.cat })))}`;
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": AI, "anthropic-version": "2023-06-01", "content-type": "application/json" }, signal: AbortSignal.timeout(180000),
@@ -193,10 +206,10 @@ ${JSON.stringify(batch.map((s) => ({ id: s.kid, ko: s.name, c: s.cat })))}`;
 const tr = {};
 for (let i = 0; i < todo.length; i += 60) Object.assign(tr, await translate(todo.slice(i, i + 60)));
 const items = found.map((s) => {
-  const p = prev[s.kid], t = tr[s.kid], h = fnv(s.name + "|" + s.cat);
-  const n = { ko: s.name }, c = { ko: s.cat };
+  const p = prev[s.kid], t = tr[s.kid], h = fnv(s.kname + "|" + s.cat);
+  const n = { ko: s.kname }, c = { ko: s.cat };   // the name on the sign / Kakao ("성심당 본점"), not the company name ("로쏘 주식회사(성심당)")
   for (const l of Object.keys(LANGS)) { n[l] = (t && t[l]) || (p && p.h === h && p.n[l]) || ""; c[l] = (t && t["c_" + l]) || (p && p.h === h && p.c[l]) || ""; }
-  const o = { id: s.kid, n, c, lat: +s.lat.toFixed(6), lng: +s.lng.toFixed(6), a: s.addr, tel: s.tel || "", h };
+  const o = { id: s.kid, n, c, reg: s.name, lat: +s.lat.toFixed(6), lng: +s.lng.toFixed(6), a: s.addr, tel: s.tel || "", h };
   if (s.kto) o.kto = s.kto;
   return o;
 }).sort((a, b) => a.lat - b.lat);
