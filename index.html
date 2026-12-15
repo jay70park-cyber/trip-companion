@@ -1028,7 +1028,7 @@ async function loadFood(it,box){
   ]);
   // closed restaurants: KTO keeps them for a long time — drop the ones on our hide list and the ones Kakao Map no longer has there
   if(tourRes.v)tourRes.v=await openOnly(tourRes.v);
-  if(tourRes.v){const bn=await loadBn();tourRes.v=withBn(bn,tourRes.v,{lat,lng},1000,tourRes.v.length>=12);}
+  if(tourRes.v){const bn=await loadBn();tourRes.v=withBn(bn,tourRes.v,{lat,lng},1000,tourRes.v.length>=12).filter(f=>String(f.contentid)!==String(it.contentid));}
   const self=it.pick&&it.pick.id;
   const near=picks.filter(p=>p.id!==self&&isFinite(p.lat)&&isFinite(p.lng)).map(p=>({p,d:meters(lat,lng,p.lat,p.lng)}))
     .filter(x=>x.d<=PICK_M).sort((a,b)=>a.d-b.d).slice(0,5);
