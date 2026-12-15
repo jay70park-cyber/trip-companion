@@ -1,0 +1,58 @@
+name: Restaurant names for foreign languages
+
+# KTO Korean restaurant list → readable names in en / ja / zhs / zht (data branch food-names/).
+# Only new or renamed restaurants are translated. Runs monthly; on dev, editing pipeline/food-names-run.txt starts a run.
+on:
+  push:
+    branches: [dev]
+    paths: [pipeline/food-names-run.txt]
+  workflow_dispatch:
+  schedule:
+    - cron: "37 4 10 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Open the data branch
+        run: |
+          git fetch --depth 1 origin data:data
+          git worktree add out data
+      - name: Translate names
+        env:
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node pipeline/build-food-names.mjs out
+      - name: Keep a copy (in case publishing fails)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: food-names
+          path: out/food-names
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Publish to the data branch
+        if: always()
+        run: |
+          set +e
+          cp -r out/food-names /tmp/food-names || exit 0
+          cd out
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin data && git reset -q --hard FETCH_HEAD
+            rm -rf food-names && cp -r /tmp/food-names food-names
+            git add -A food-names
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git -c user.name="K-Trip course bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Restaurant names $(date -u +%Y-%m-%d)"
+            git push -q origin HEAD:data && { echo "published"; exit 0; }
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
