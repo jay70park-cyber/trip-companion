@@ -1,9 +1,11 @@
+import { alive } from "../lib/alive.mjs";
 // Trip Companion server relay.
 // Keeps API keys on Netlify (environment variables) so visitors never need one.
 //   GET  /api/config                    → which keys are configured (+ the public NAVER client id)
 //   GET  /api/tour/<service>/<op>?...   → apis.data.go.kr/B551011/<service>/<op> with serviceKey added
 //   POST /api/tmap/<path>               → apis.openapi.sk.com/<path> with appKey header added
 //   GET  /api/place?name=&lat=&lng=     → where Kakao Map puts this sight (KTO often pins the street address), or {}
+//   GET  /api/alive?q=[[name,lat,lng],…] → per restaurant "ok" | "gone" (Kakao no longer lists it there) | "unknown"
 const TOUR_SERVICES = new Set(["EngService2", "KorService2", "JpnService2", "ChsService2", "ChtService2", "Odii"]);
 const TMAP_PATHS = [/^\/transit\/routes\/?$/, /^\/tmap\/routes\/pedestrian\/?$/];
 
@@ -54,9 +56,21 @@ export default async (req) => {
   }
 
   if (path === "place") return place(url);
+  if (path === "alive") return aliveMany(url);
 
   return json({ error: "not found" }, 404);
 };
+
+// Restaurants KTO still lists but Kakao Map no longer does (closed): see netlify/lib/alive.mjs
+async function aliveMany(url) {
+  const head = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=86400" };
+  let q = [];
+  try { q = JSON.parse(url.searchParams.get("q") || "[]"); } catch (e) {}
+  if (!env("KAKAO_REST_KEY") || !Array.isArray(q)) return new Response(JSON.stringify({ r: [] }), { headers: head });
+  q = q.slice(0, 15).filter((x) => Array.isArray(x) && x[0] && +x[1] > 32 && +x[1] < 39 && +x[2] > 124 && +x[2] < 132);
+  const r = await Promise.all(q.map(([n, lat, lng]) => alive(String(n).slice(0, 60), { lat: +lat, lng: +lng }, env("KAKAO_REST_KEY")).then((x) => x.s)));
+  return new Response(JSON.stringify({ r }), { headers: head });
+}
 
 // Representative point of a sight. Palaces get their main gate (where visitors enter and routes should end);
 // other sights get Kakao's point when Kakao has a sight with the same name within 3 km of KTO's point.

@@ -151,3 +151,6 @@
 - 12/12: Nearby-story distance names the place ("화성행궁에서 173 m") instead of "여기서", which read as "from you".
 - 12/14: Searched place ("찾기" → custom area) showed "에서 293 m" with no name: areaName() now uses the searched place's name (falls back to "지역 기준 293 m").
 - 12/14: Selected-place card: no stray leading "·" before "내 위치에서 30.1 km".
+- 12/15: Closed restaurants. Food near a place: up to 12 KTO restaurants are checked —
+  (B) hide list on the data branch (hide/food.json, KTO contentids) and (A) /api/alive (netlify/lib/alive.mjs): Kakao must list a food place with a similar name within 200 m, else "gone" and dropped (errors keep the place). Results cached a day.
+  (C) "Closed or wrong? Tell us" mail link under the list (names + KTO ids) → ids go on the hide list (no deploy needed).
