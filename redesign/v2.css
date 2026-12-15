@@ -201,3 +201,13 @@ ol.places>li.evended{opacity:.6}
 .overview>.introlisten{margin:0 0 10px}
 
 ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
+/* 👍/👎 vote box (guide, near a restaurant or stay) */
+.votebox{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fffaf0)}
+.votebox .vq{font-weight:700;margin-bottom:8px}
+.votebox .vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.votebox .vrow+.vrow{margin-top:10px}
+.votebox .vrow button{min-width:56px;min-height:44px;font-size:20px}
+.votebox .vrow.why button{font-size:14px;min-width:0}
+.votebox button.on{outline:3px solid var(--gold);outline-offset:1px}
+.votebox .meta{margin-top:8px}
+#list .pm.votes{font-variant-numeric:tabular-nums}

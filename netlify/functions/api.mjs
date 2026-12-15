@@ -1,4 +1,6 @@
 import { alive } from "../lib/alive.mjs";
+import { vote, votes } from "../lib/votes.mjs";
+import { getStore } from "@netlify/blobs";
 // Trip Companion server relay.
 // Keeps API keys on Netlify (environment variables) so visitors never need one.
 //   GET  /api/config                    → which keys are configured (+ the public NAVER client id)
@@ -6,6 +8,8 @@ import { alive } from "../lib/alive.mjs";
 //   POST /api/tmap/<path>               → apis.openapi.sk.com/<path> with appKey header added
 //   GET  /api/place?name=&lat=&lng=     → where Kakao Map puts this sight (KTO often pins the street address), or {}
 //   GET  /api/alive?q=[[name,lat,lng],…] → per restaurant "ok" | "gone" (Kakao no longer lists it there) | "unknown"
+//   POST /api/vote {id,v,r,vid,at,p}     → 👍/👎 for a restaurant or stay, only near it (netlify/lib/votes.mjs)
+//   GET  /api/votes?ids=a,b,…            → counts for places with ≥ 5 votes, and places visitors marked closed
 const TOUR_SERVICES = new Set(["EngService2", "KorService2", "JpnService2", "ChsService2", "ChtService2", "Odii"]);
 const TMAP_PATHS = [/^\/transit\/routes\/?$/, /^\/tmap\/routes\/pedestrian\/?$/];
 
@@ -57,6 +61,21 @@ export default async (req) => {
 
   if (path === "place") return place(url);
   if (path === "alive") return aliveMany(url);
+  if (path === "vote" || path === "votes") {
+    let store;
+    try { const st = getStore({ name: "votes", consistency: "strong" }); store = { get: (k) => st.get(k, { type: "json" }), set: (k, v) => st.setJSON(k, v) }; }
+    catch (e) { return json({ error: "store unavailable" }, 503); }
+    try {
+      if (path === "vote") {
+        if (req.method !== "POST") return json({ error: "method" }, 405);
+        const raw = await req.text(); if (raw.length > 600) return json({ error: "too large" }, 413);
+        let b = null; try { b = JSON.parse(raw); } catch (e) {}
+        const r = await vote(store, b); return json(r, r.status || 200);
+      }
+      return new Response(JSON.stringify({ v: await votes(store, url.searchParams.get("ids")) }),
+        { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=120" } });
+    } catch (e) { return json({ error: "store error" }, 503); }
+  }
 
   return json({ error: "not found" }, 404);
 };

@@ -1,0 +1,8 @@
+{
+  "name": "trip-companion",
+  "private": true,
+  "description": "Netlify function dependencies (the site itself is static, no build step)",
+  "dependencies": {
+    "@netlify/blobs": "8.2.0"
+  }
+}
