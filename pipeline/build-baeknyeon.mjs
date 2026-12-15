@@ -111,8 +111,9 @@ const names = (n) => { const alias = (n.match(/[\(（]([^()（）]{2,})[\)）]/)
   return [...new Set([main, alias && alias.replace(CORP, "").trim()].filter((x) => x && core(x).length >= 2))]; };
 async function place(s) {
   let last = null;
-  for (const nm of names(s.name)) { const r = await place1(s, nm); if (r.s === "food" || r.s === "other") return r; if (!last || r.s === "error") last = r; }
-  return last || { s: "gone" };
+  let other = null;   // "로쏘" (the company) may be some other business: a restaurant/café under any of the names wins
+  for (const nm of names(s.name)) { const r = await place1(s, nm); if (r.s === "food") return r; if (r.s === "other" && !other) other = r; if (!last || r.s === "error") last = r; }
+  return other || last || { s: "gone" };
 }
 async function place1(s, name) {
   const ad = await kakao("address", { query: cleanAddr(s.addr), size: "1" });
