@@ -154,3 +154,4 @@
 - 12/15: Closed restaurants. Food near a place: up to 12 KTO restaurants are checked —
   (B) hide list on the data branch (hide/food.json, KTO contentids) and (A) /api/alive (netlify/lib/alive.mjs): Kakao must list a food place with a similar name within 200 m, else "gone" and dropped (errors keep the place). Results cached a day.
   (C) "Closed or wrong? Tell us" mail link under the list (names + KTO ids) → ids go on the hide list (no deploy needed).
+- 12/15: open-check tuned on real data (12 areas, 138 KTO restaurants): Kakao hit within 30 m = open; similar name ≤200 m; near-identical name ≤500 m (KTO pin errors). 4 flagged closed (3%): 길복정, 해운대일품대구탕, 윤슬 숯불구이 명동본점, 장수하늘소 인사점.
