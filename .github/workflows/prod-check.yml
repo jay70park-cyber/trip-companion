@@ -1,0 +1,16 @@
+name: Production check (one-off)
+on:
+  push:
+    branches: [dev]
+    paths: [.github/workflows/prod-check.yml]
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://classy-puffpuff-3becd9.netlify.app
+          echo "sw: $(curl -s $B/sw.js | grep -o 'tc-shell-v[0-9]*' | head -1)"
+          echo "bnBadge in page: $(curl -s $B/ | grep -c 'bnBadge')"
+          echo "voteQ in page: $(curl -s $B/ | grep -c 'voteQ')"
+          echo "votes api: $(curl -s "$B/api/votes?ids=pick:apitest")"
+          echo "vote far: $(curl -s -X POST -H 'content-type: application/json' -d '{"id":"pick:apitest","v":"up","vid":"0123456789abcdef0123456789abcdef","at":[37.30,127.02],"p":[37.2818,127.0136]}' $B/api/vote)"
