@@ -753,6 +753,22 @@ async function search(){
     // KTO's location search misses many places outside central Seoul (e.g. Sokcho: 2 hits within 3 km, while the
     // city's area list has 257). When it returns few, add the area list of the same city and measure distances here.
     if(!res.e&&items.length<15&&!koList){try{items=await withAreaList(items,pos,+$("radius").value,extra.contentTypeId);}catch(e){}}
+    // "All" on foreign screens: KTO's foreign lists have few restaurants and stays (en 560 vs ko 14,207), so the same
+    // search in English and Korean gave different places. Use the Korean restaurant and lodging lists here too,
+    // merged by distance, nearest 30 — like the Korean screen.
+    if(!cat&&lang!=="ko"&&!res.e){
+      const [f,st]=await Promise.all([koFood(extra,"39").catch(()=>[]),koFood(extra,"32").catch(()=>[])]);
+      if(f.length||st.length){
+        items=items.filter(x=>!["82","80"].includes(String(x.contenttypeid)))
+          .concat(f.length?await openOnly(f):[],st)
+          .sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0)).slice(0,+extra.numOfRows);
+      }
+    }
+    // Korean "All": the same closed-restaurant check as the food list, so both languages leave out the same places
+    if(!cat&&lang==="ko"&&items.some(x=>String(x.contenttypeid)==="39")){
+      const food=items.filter(x=>String(x.contenttypeid)==="39"),ok=new Set((await openOnly(food)).map(x=>String(x.contentid)));
+      items=items.filter(x=>String(x.contenttypeid)!=="39"||ok.has(String(x.contentid)));
+    }
     if(koType==="39"&&items.length)items=await openOnly(items);   // drop closed restaurants here too
     if(String(cat)===String(t("food"))){const bn=await loadBn();items=withBn(bn,items,pos,+$("radius").value,(res.v||[]).length>=+extra.numOfRows);}
     if(VOTE_TYPES.has(String(cat)))items=await withVotes(items);
