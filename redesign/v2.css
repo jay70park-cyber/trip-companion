@@ -149,6 +149,12 @@ ol.places>li>.acts .savebtn{width:2.3em;height:2.3em;padding:0}
 #guide .row{flex-wrap:wrap;row-gap:6px}
 #guide .row>.meta:first-child{flex-basis:100%}
 ol.places>li>.acts .savebtn{width:max(36px,2.3em);height:max(36px,2.3em)}
+/* 12/17: guide / map / save always on one line — with large phone text (Android Chrome now follows the system font size)
+   save dropped to a line of its own. The text buttons shrink and, at the extreme, end in "…"; save never shrinks. */
+ol.places>li>.acts{flex-wrap:nowrap}
+ol.places>li>.acts>*:not(.savebtn){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-left:.85em;padding-right:.85em}
+ol.places>li>.acts .savebtn{flex:none}
+ol.places>li>.acts.tight a.btn.ghost{flex:none;padding-left:.6em;padding-right:.6em}
 .noimg svg{max-width:40%;max-height:40%;fill:none;stroke:var(--jade)}
 .coursecard:after{width:70px;height:70px;right:-22px;top:-22px;border-width:9px}
 .coursecard h2{padding-right:44px}

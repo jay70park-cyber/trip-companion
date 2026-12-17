@@ -1004,6 +1004,21 @@ function renderList(items){
     if(isEvent(it))eventBadge(it,li,tt);
   }
 }
+/* 12/17: card buttons on one line. With large phone text (Android Chrome follows the system font size) guide + map + save
+   no longer fit: then "Map" becomes a 📍 button (same link, its name kept for screen readers) and the save button stays
+   on the row. Checked whenever a list changes and when the screen size changes. */
+function fitActs(){
+  for(const a of document.querySelectorAll("ol.places>li>.acts")){
+    const m=a.querySelector("a.btn.ghost");if(!m)continue;
+    if(!m.dataset.full)m.dataset.full=m.textContent;
+    if(a.classList.contains("tight")){a.classList.remove("tight");m.textContent=m.dataset.full;m.removeAttribute("aria-label");}
+    const cut=a.scrollWidth>a.clientWidth+1||[...a.children].some(c=>!c.classList.contains("savebtn")&&c.scrollWidth>c.clientWidth+1);   // buttons shrink, so look for cut text too
+    if(cut){a.classList.add("tight");m.setAttribute("aria-label",m.dataset.full);m.textContent="📍";}
+  }
+}
+let fitReq=0;const fitSoon=()=>{if(!fitReq)fitReq=requestAnimationFrame(()=>{fitReq=0;fitActs();});};
+new MutationObserver(ms=>{if(ms.some(m=>!(m.target.closest&&m.target.closest(".acts"))))fitSoon();}).observe(document.documentElement,{childList:true,subtree:true});   // own text swaps don't re-trigger
+addEventListener("resize",fitSoon);
 /* Festivals / events: a tourist can't go to one that has ended — show its dates and status, dim ended ones */
 const isEvent=x=>String(x.contenttypeid)==="15"||String(x.contenttypeid)==="85";
 const evCache={};
