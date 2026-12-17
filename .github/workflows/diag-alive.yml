@@ -1,0 +1,17 @@
+name: Diag open-check (one-off)
+on:
+  push:
+    branches: [dev]
+    paths: [pipeline/diag-alive.mjs]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: node pipeline/diag-alive.mjs 신가객잔
+        env:
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          NODE_OPTIONS: --dns-result-order=ipv4first
