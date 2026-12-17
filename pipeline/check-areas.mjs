@@ -41,9 +41,9 @@ for (const a of [...areas, ...popular]) {
       out.push(`${a.g}\t${a.id}\t${lang}\tNONE (place pin)\t${name}${near.length ? "\t(similar beyond 1.5 km: " + near.join(" / ") + ")" : ""}`);
       continue;
     }
-    const x = items[i], t = norm(x.title), tier = keys.some((k) => t === k) ? 0 : keys.some((k) => t.startsWith(k)) ? 1 : 2;
+    const x = items[i], t = norm(String(x.title).replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, " ")), tier = keys.some((k) => t === k) ? 0 : keys.some((k) => t.startsWith(k)) ? 1 : 2;
     const d = Math.round(Math.hypot((+x.mapy - a.lat) * 111000, (+x.mapx - a.lng) * 88000));
-    const flag = tier === 2 || d > 500 ? "CHECK" : "ok";
+    const flag = tier === 2 || (tier === 1 && d > 300) || ["39", "82", "32", "80", "38", "79"].includes(String(x.contenttypeid)) ? "CHECK" : "ok";
     out.push(`${a.g}\t${a.id}\t${lang}\t${flag}\t${name} → ${x.title} [${tiers[tier]}, ${d} m]`);
   }
 }
