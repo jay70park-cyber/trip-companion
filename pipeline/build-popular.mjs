@@ -19,31 +19,41 @@ fs.mkdirSync(DIR, { recursive: true });
 
 async function stats(q) {
   const u = `${B}?serviceKey=${encodeURIComponent(KEY)}&_type=json&${new URLSearchParams(q)}`;
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 5; i++) {
+    const t0 = Date.now();
     try {
-      const r = await fetch(u, { signal: AbortSignal.timeout(30000) });
+      const r = await fetch(u, { signal: AbortSignal.timeout(20000) });
       const b = (await r.json())?.response?.body;
       if (!b) throw new Error("no body");
       const it = b.items?.item || []; return { total: +b.totalCount || 0, items: Array.isArray(it) ? it : [it] };
-    } catch (e) { await sleep(3000 * (i + 1)); }
+    } catch (e) { console.log(`  retry ${i + 1} ${JSON.stringify(q)}: ${e.message} (${Date.now() - t0} ms)`); await sleep(2000 * (i + 1)); }
   }
   throw new Error("stats API failed: " + JSON.stringify(q));
 }
-async function month(ym) {
-  const first = await stats({ YM: ym, numOfRows: "100", pageNo: "1" }); const all = [...first.items];
-  for (let p = 2; (p - 1) * 100 < first.total; p++) all.push(...(await stats({ YM: ym, numOfRows: "100", pageNo: String(p) })).items);
+// region by region (the national list in one go is slow and drops connections)
+const SIDO = ["서울특별시", "부산광역시", "대구광역시", "인천광역시", "광주광역시", "대전광역시", "울산광역시", "세종특별자치시", "경기도",
+  "강원특별자치도", "강원도", "충청북도", "충청남도", "전북특별자치도", "전라북도", "전라남도", "전남광주통합특별시", "경상북도", "경상남도", "제주특별자치도"];
+async function month(ym, sidos = SIDO) {
+  const all = [];
+  for (const sido of sidos) {
+    const first = await stats({ YM: ym, SIDO: sido, numOfRows: "100", pageNo: "1" }); all.push(...first.items);
+    for (let p = 2; (p - 1) * 100 < first.total; p++) all.push(...(await stats({ YM: ym, SIDO: sido, numOfRows: "100", pageNo: String(p) })).items);
+  }
   return all;
 }
-// latest months that have foreign counts (the newest month is often filled in later)
+// latest months that have foreign counts (the newest month is often filled in later): test with Seoul first
 const months = [];
 const d = new Date(); d.setUTCDate(1);
 for (let back = 1; back <= 18 && months.length < MONTHS; back++) {
   const m = new Date(d); m.setUTCMonth(d.getUTCMonth() - back);
   const ym = m.toISOString().slice(0, 7).replace("-", "");
+  const seoul = await month(ym, ["서울특별시"]);
+  const sf = seoul.reduce((s, x) => s + (+x.csForCnt || 0), 0);
+  console.log(`${ym}: Seoul ${seoul.length} spots, foreign ${sf}`);
+  if (seoul.length < 20 || sf < 50000) continue;
   const rows = await month(ym);
-  const foreign = rows.reduce((s, x) => s + (+x.csForCnt || 0), 0);
-  console.log(`${ym}: ${rows.length} spots, foreign visitors ${foreign}`);
-  if (rows.length > 500 && foreign > 100000) months.push({ ym, rows });
+  console.log(`${ym}: nationwide ${rows.length} spots, foreign ${rows.reduce((s, x) => s + (+x.csForCnt || 0), 0)}`);
+  months.push({ ym, rows });
 }
 if (!months.length) { console.log("no month with data"); process.exit(1); }
 

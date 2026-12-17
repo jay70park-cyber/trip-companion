@@ -473,12 +473,19 @@ const AREAS=[
   {g:"jeju",id:"seongsan",en:"Seongsan Ilchulbong",ko:"성산일출봉",ja:"城山日出峰",zhs:"城山日出峰",zht:"城山日出峰",lat:33.4580,lng:126.9420},
   {g:"jeju",id:"seogwipo",en:"Seogwipo",ko:"서귀포",ja:"西帰浦",zhs:"西归浦",zht:"西歸浦",lat:33.2470,lng:126.5640}
 ];
-const REGIONS={en:{seoul:"Seoul",gyeonggi:"Gyeonggi & Incheon",gangwon:"Gangwon",chungcheong:"Chungcheong",jeolla:"Jeolla",gyeongsang:"Gyeongsang & Busan",jeju:"Jeju",custom:"Searched"},
-  ko:{seoul:"서울",gyeonggi:"경기·인천",gangwon:"강원",chungcheong:"충청",jeolla:"전라",gyeongsang:"경상·부산",jeju:"제주",custom:"검색한 곳"},
-  ja:{seoul:"ソウル",gyeonggi:"京畿・仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚・釜山",jeju:"済州",custom:"検索したスポット"},
-  zhs:{seoul:"首尔",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全罗",gyeongsang:"庆尚·釜山",jeju:"济州",custom:"搜索的地点"},
-  zht:{seoul:"首爾",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚·釜山",jeju:"濟州",custom:"搜尋的地點"}};
+const REGIONS={en:{seoul:"Seoul",gyeonggi:"Gyeonggi & Incheon",gangwon:"Gangwon",chungcheong:"Chungcheong",jeolla:"Jeolla",gyeongsang:"Gyeongsang & Busan",jeju:"Jeju",custom:"Searched",popular:"Popular with foreign visitors"},
+  ko:{seoul:"서울",gyeonggi:"경기·인천",gangwon:"강원",chungcheong:"충청",jeolla:"전라",gyeongsang:"경상·부산",jeju:"제주",custom:"검색한 곳",popular:"외국인 방문 많은 곳"},
+  ja:{seoul:"ソウル",gyeonggi:"京畿・仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚・釜山",jeju:"済州",custom:"検索したスポット",popular:"外国人旅行者に人気"},
+  zhs:{seoul:"首尔",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全罗",gyeongsang:"庆尚·釜山",jeju:"济州",custom:"搜索的地点",popular:"外国游客热门"},
+  zht:{seoul:"首爾",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚·釜山",jeju:"濟州",custom:"搜尋的地點",popular:"外國遊客熱門"}};
 let customArea=null;try{customArea=JSON.parse(store.get("custom_area")||"null");}catch(e){}
+/* "Popular with foreign visitors": spots with the most foreign visitors in the government visitor statistics, not
+   already in AREAS (data branch popular/index.json, built monthly by build-popular.mjs). Kept on the phone so a saved
+   choice still works at start-up; refreshed in the background. */
+let POPULAR=[];try{POPULAR=JSON.parse(store.get("popular")||"[]");}catch(e){}
+fetch("https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/popular/index.json?d="+new Date().toISOString().slice(0,10),{cache:"no-cache"})
+  .then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.items))return;const items=d.items.filter(x=>x&&x.id&&isFinite(x.lat)&&isFinite(x.lng));
+    const js=JSON.stringify(items);if(js===JSON.stringify(POPULAR))return;POPULAR=items;store.set("popular",js);if(typeof applyLang==="function"&&$("area"))applyLang();}).catch(()=>{});
 const SERVICE={en:"EngService2",ko:"KorService2",ja:"JpnService2",zhs:"ChsService2",zht:"ChtService2"};
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -490,7 +497,7 @@ let lang=(["en","ko","ja","zhs","zht"].includes(store.get("lang"))?store.get("la
 let areaId=store.get("area")||"hwaseong";
 
 function t(k){return T[lang][k]}
-function findArea(id){if(id==="custom")return customArea;return AREAS.find(x=>x.id===id);}
+function findArea(id){if(id==="custom")return customArea;return AREAS.find(x=>x.id===id)||POPULAR.find(x=>x.id===id);}
 function areaPos(){if(areaId==="gps")return gpsPos;const a=findArea(areaId);return a?{lat:a.lat,lng:a.lng}:null;}
 function areaName(){if(areaId==="gps")return t("areaGps");const a=findArea(areaId);return a?(a[lang]||a.en||a.ko||a.name||""):"";}   // a searched place ("custom") only has .name
 function origin(){return gpsPos||areaPos();}
@@ -531,6 +538,8 @@ function applyLang(){
     groups[a.g].append(o);
   }
   if(customArea){const og=document.createElement("optgroup");og.label=(REGIONS[lang]||REGIONS.en).custom;const o=el("option",null,customArea.name);o.value="custom";og.append(o);$("area").append(og);}
+  if(POPULAR.length){const og=document.createElement("optgroup");og.label=(REGIONS[lang]||REGIONS.en).popular;
+    for(const p of POPULAR){const o=el("option",null,p[lang]||p.en||p.ko);o.value=p.id;og.append(o);}$("area").append(og);}
   for(const g of Object.keys(REGIONS.en))if(groups[g])$("area").append(groups[g]);
   if(!findArea(areaId)&&areaId!=="gps")areaId="hwaseong";
   $("area").value=areaId==="gps"?lastArea():areaId;
