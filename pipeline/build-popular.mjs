@@ -19,7 +19,7 @@ fs.mkdirSync(DIR, { recursive: true });
 
 async function stats(q) {
   const u = `${B}?serviceKey=${encodeURIComponent(KEY)}&_type=json&${new URLSearchParams(q)}`;
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 8; i++) {
     const t0 = Date.now();
     try {
       const r = await fetch(u, { signal: AbortSignal.timeout(20000) });
@@ -47,11 +47,11 @@ const d = new Date(); d.setUTCDate(1);
 for (let back = 1; back <= 18 && months.length < MONTHS; back++) {
   const m = new Date(d); m.setUTCMonth(d.getUTCMonth() - back);
   const ym = m.toISOString().slice(0, 7).replace("-", "");
-  const seoul = await month(ym, ["서울특별시"]);
+  let seoul; try { seoul = await month(ym, ["서울특별시"]); } catch (e) { console.log(`${ym}: ${e.message}`); continue; }
   const sf = seoul.reduce((s, x) => s + (+x.csForCnt || 0), 0);
   console.log(`${ym}: Seoul ${seoul.length} spots, foreign ${sf}`);
   if (sf < 50000) continue;   // the statistics run about a year behind; newer months are empty or partial
-  const rows = await month(ym);
+  let rows; try { rows = await month(ym); } catch (e) { console.log(`${ym}: ${e.message}`); continue; }
   console.log(`${ym}: nationwide ${rows.length} spots, foreign ${rows.reduce((s, x) => s + (+x.csForCnt || 0), 0)}`);
   months.push({ ym, rows });
 }

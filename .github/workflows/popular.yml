@@ -31,6 +31,7 @@ jobs:
           TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NODE_OPTIONS: --dns-result-order=ipv4first   # data.go.kr drops some connections (fetch failed after ~10 s)
         run: node pipeline/build-popular.mjs out
       - name: Keep a copy (in case publishing fails)
         if: always()
