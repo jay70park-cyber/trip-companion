@@ -3,7 +3,8 @@
 import { alive, similar, core } from "../netlify/lib/alive.mjs";
 const KEY = process.env.TOURAPI_KEY, KAKAO = process.env.KAKAO_REST_KEY, NAME = process.argv[2] || "신가객잔";
 const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", keyword: NAME, contentTypeId: "39", numOfRows: "5", pageNo: "1" });
-const it = (await (await fetch(`https://apis.data.go.kr/B551011/KorService2/searchKeyword2?${qs}`)).json())?.response?.body?.items?.item || [];
+let it = [];
+for (let i = 0; i < 8; i++) { try { it = (await (await fetch(`https://apis.data.go.kr/B551011/KorService2/searchKeyword2?${qs}`, { signal: AbortSignal.timeout(20000) })).json())?.response?.body?.items?.item || []; break; } catch (e) { console.log("retry", i + 1); await new Promise((r) => setTimeout(r, 3000 * (i + 1))); } }
 for (const x of [].concat(it)) {
   const at = { lat: +x.mapy, lng: +x.mapx };
   console.log(`KTO: ${x.title} #${x.contentid} (modified ${x.modifiedtime})`);
