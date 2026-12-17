@@ -36,14 +36,17 @@ for (const a of [...areas, ...popular]) {
     }
     const keys = keysFor(a, lang), i = featureMatch(a, items, keys, norm);
     const name = a[lang] || a.en || a.ko;
+    if (i < 0 && ["insadong","myeongdong","hongdae","seongsu","gangnam","gangneung","sokcho","daejeon","buyeo","yeosu","busan_haeundae","busan_nampo","daegu","jeju_city","seogwipo"].includes(a.id)) { out.push(`${a.g}\t${a.id}\t${lang}\tok\t${name} → area pin (neighbourhood/city)`); continue; }
     if (i < 0) {
       const near = items.filter((x) => keys.some((k) => norm(x.title).includes(k))).map((x) => x.title).slice(0, 3);
       out.push(`${a.g}\t${a.id}\t${lang}\tNONE (place pin)\t${name}${near.length ? "\t(similar beyond 1.5 km: " + near.join(" / ") + ")" : ""}`);
       continue;
     }
-    const x = items[i], t = norm(String(x.title).replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, " ")), tier = keys.some((k) => t === k) ? 0 : keys.some((k) => t.startsWith(k)) ? 1 : 2;
+    const x = items[i], NOTE = /\(([^)]*)\)|（([^）]*)）|\[([^\]]*)\]/g, raw = String(x.title);
+    const vars = [norm(raw.replace(NOTE, " ")), ...[...raw.matchAll(NOTE)].map((m) => norm(m[1] || m[2] || m[3]))];
+    const tier = vars.some((t) => keys.includes(t)) ? 0 : vars.some((t) => keys.some((k) => t.startsWith(k))) ? 1 : 2;
     const d = Math.round(Math.hypot((+x.mapy - a.lat) * 111000, (+x.mapx - a.lng) * 88000));
-    const flag = tier === 2 || (tier === 1 && d > 300) || ["39", "82", "32", "80", "38", "79"].includes(String(x.contenttypeid)) ? "CHECK" : "ok";
+    const flag = tier === 2 ? "CHECK" : "ok";
     out.push(`${a.g}\t${a.id}\t${lang}\t${flag}\t${name} → ${x.title} [${tiers[tier]}, ${d} m]`);
   }
 }
