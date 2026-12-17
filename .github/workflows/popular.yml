@@ -1,0 +1,58 @@
+name: Popular places (foreign visitor statistics)
+
+# Most-visited spots by foreign visitors (data.go.kr 15158788) → Kakao point → data branch popular/index.json.
+# Runs monthly (12th); on dev, editing pipeline/popular-run.txt starts a run.
+on:
+  push:
+    branches: [dev]
+    paths: [pipeline/popular-run.txt]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 12 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  pop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Open the data branch
+        run: |
+          git fetch --depth 1 origin data:data
+          git worktree add out data
+      - name: Build the list
+        env:
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node pipeline/build-popular.mjs out
+      - name: Keep a copy (in case publishing fails)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: popular
+          path: out/popular
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Publish to the data branch
+        run: |
+          set +e
+          cp -r out/popular /tmp/popular || exit 0
+          cd out
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin data && git reset -q --hard FETCH_HEAD
+            rm -rf popular && cp -r /tmp/popular popular
+            git add -A popular
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git -c user.name="K-Trip course bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Popular places $(date -u +%Y-%m-%d)"
+            git push -q origin HEAD:data && { echo "published"; exit 0; }
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
