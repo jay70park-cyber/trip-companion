@@ -30,8 +30,8 @@ export async function alive(name, at, key) {
     let best = null;
     for (const d of docs) {
       const m = dist(at, d), sc = similar(name, d.name);
-      // 12/17: "within 30 m" alone let another shop in the same building keep a closed restaurant — some name in common now
-      const okHere = (m <= 30 && sc >= 0.3) || (m <= 200 && sc >= 0.6) || (m <= 500 && sc >= 0.9);
+      // within 30 m: no name test — Kakao's keyword search already matched the query ("No Words" → 노워즈 scores 0 by name)
+      const okHere = m <= 30 || (m <= 200 && sc >= 0.6) || (m <= 500 && sc >= 0.9);
       if (okHere && (!best || sc > best.sc || (sc === best.sc && m < best.m))) best = { sc, m: Math.round(m), name: d.name };
     }
     return best ? { s: "ok", kakao: best.name, m: best.m } : { s: "gone", seen: docs.slice(0, 3).map((d) => d.name) };
