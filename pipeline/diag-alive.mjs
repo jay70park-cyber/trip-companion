@@ -14,9 +14,9 @@ async function get(u, opt = {}, tries = 6) {
 const kto = async (op, q) => { const g = await get(`https://apis.data.go.kr/B551011/KorService2/${op}?${new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...q })}`);
   const it = g ? (await g.r.json())?.response?.body?.items?.item || [] : []; return [].concat(it); };
 const rows = [];
-for (const x of await kto("searchKeyword2", { keyword: "신가객잔", contentTypeId: "39", numOfRows: "3", pageNo: "1" })) rows.push({ ...x, tag: "JAY" });
+for (const k of ["신가객잔", "노워즈", "라브리", "전주콩나물"]) for (const x of await kto("searchKeyword2", { keyword: k, contentTypeId: "39", numOfRows: "3", pageNo: "1" })) rows.push({ ...x, tag: k === "신가객잔" ? "JAY" : "OLD" });
 for (const [la, lo] of [[37.5796, 126.9770], [37.5636, 126.9827], [37.2818, 127.0136], [35.8147, 127.1526]])   // 경복궁, 명동, 화성행궁, 전주한옥마을
-  rows.push(...(await kto("locationBasedList2", { contentTypeId: "39", mapX: String(lo), mapY: String(la), radius: "1000", arrange: "E", numOfRows: "10", pageNo: "1" })));
+  rows.push(...(await kto("locationBasedList2", { contentTypeId: "39", mapX: String(lo), mapY: String(la), radius: "1000", arrange: "E", numOfRows: "15", pageNo: "1" })));
 console.log(`restaurants: ${rows.length}`);
 // (A) the app's server
 const q = rows.map((x) => [x.title, +x.mapy, +x.mapx]);
@@ -35,7 +35,7 @@ for (let i = 0; i < rows.length; i++) {
 }
 console.log("TALLY", JSON.stringify(tally));
 // (C) what Kakao lists around Jay's restaurant
-for (const x of rows.filter((r) => r.tag)) {
+for (const x of rows.filter((r) => r.tag === "JAY")) {
   const g = await get(`https://dapi.kakao.com/v2/local/search/keyword.json?size=15&sort=distance&x=${x.mapx}&y=${x.mapy}&radius=500&query=${encodeURIComponent(core(x.title))}`, { headers: { Authorization: `KakaoAK ${KAKAO}` } });
   const docs = g ? (await g.r.json()).documents || [] : [];
   console.log(`KAKAO for ${x.title}: ${docs.length} results`);

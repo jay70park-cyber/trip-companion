@@ -88,6 +88,8 @@ async function aliveMany(url) {
   if (!env("KAKAO_REST_KEY") || !Array.isArray(q)) return new Response(JSON.stringify({ r: [] }), { headers: head });
   q = q.slice(0, 15).filter((x) => Array.isArray(x) && x[0] && +x[1] > 32 && +x[1] < 39 && +x[2] > 124 && +x[2] < 132);
   const r = await Promise.all(q.map(([n, lat, lng]) => alive(String(n).slice(0, 60), { lat: +lat, lng: +lng }, env("KAKAO_REST_KEY")).then((x) => x.s)));
+  // an answer with "unknown" (Kakao not reached) is kept only 5 minutes, so it is asked again soon
+  if (r.includes("unknown")) head["cache-control"] = "public, max-age=300";
   return new Response(JSON.stringify({ r }), { headers: head });
 }
 

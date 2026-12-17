@@ -801,7 +801,8 @@ async function search(){
       const food=items.filter(x=>String(x.contenttypeid)==="39"),ok=new Set((await openOnly(food)).map(x=>String(x.contentid)));
       items=items.filter(x=>String(x.contenttypeid)!=="39"||ok.has(String(x.contentid)));
     }
-    if(koType==="39"&&items.length)items=await openOnly(items);   // drop closed restaurants here too
+    // drop closed restaurants — Korean screen too (12/15–12/17 only foreign screens were checked: 신가객잔, Jay)
+    if(String(cat)===String(t("food"))&&items.length)items=await openOnly(items);
     if(String(cat)===String(t("food"))){const bn=await loadBn();items=withBn(bn,items,pos,+$("radius").value,(res.v||[]).length>=+extra.numOfRows);}
     if(VOTE_TYPES.has(String(cat)))items=await withVotes(items);
     if(temple)items=items.filter(isTemple);
@@ -1204,11 +1205,13 @@ async function openOnly(items){
   if(!SERVER.kakao||!xs.length)return xs;
   const nameKo=f=>{const m=String(f.title||"").match(/[\(（]([^()（）]*[가-힣][^()（）]*)[\)）]\s*$/);return m?m[1]:f.title;};
   const ask=xs.filter(f=>!(f.contentid in aliveCache));
-  if(ask.length){try{
-    const q=JSON.stringify(ask.map(f=>[nameKo(f),+f.mapy,+f.mapx]));
-    const j=await fetch("/api/alive?q="+encodeURIComponent(q),{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():{r:[]});
-    ask.forEach((f,i)=>{aliveCache[f.contentid]=(j.r||[])[i]||"unknown";});
-  }catch(e){}}
+  // the server checks at most 15 a request: ask in groups of 15 (rows 16–30 used to come back "unknown" and stayed)
+  const groups=[];for(let i=0;i<ask.length;i+=15)groups.push(ask.slice(i,i+15));
+  await Promise.all(groups.map(async g=>{try{
+    const q=JSON.stringify(g.map(f=>[nameKo(f),+f.mapy,+f.mapx]));
+    const j=await fetch("/api/alive?q="+encodeURIComponent(q),{signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():{r:[]});
+    g.forEach((f,i)=>{const v=(j.r||[])[i];if(v&&v!=="unknown")aliveCache[f.contentid]=v;});   // "unknown" is asked again next time
+  }catch(e){}}));
   return xs.filter(f=>aliveCache[f.contentid]!=="gone");
 }
 /* ---------- Hiking (data branch hikes/index.json, built by pipeline/build-hikes.mjs) ---------- */

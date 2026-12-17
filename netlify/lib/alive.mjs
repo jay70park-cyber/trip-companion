@@ -21,14 +21,17 @@ const dist = (a, b) => { const R = 6371000, r = Math.PI / 180, dLa = (b.lat - a.
 export async function alive(name, at, key) {
   const q = core(name).length >= 2 ? String(name).replace(/\([^)]*\)|（[^）]*）/g, " ").trim() : name;
   try {
-    const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?size=15&sort=distance&x=${at.lng}&y=${at.lat}&radius=500&query=${encodeURIComponent(q)}`,
-      { headers: { Authorization: `KakaoAK ${key}` }, signal: AbortSignal.timeout(5000) });
+    // one more try when Kakao isn't reached (an error means "unknown", and the app then keeps the row)
+    const url = `https://dapi.kakao.com/v2/local/search/keyword.json?size=15&sort=distance&x=${at.lng}&y=${at.lat}&radius=500&query=${encodeURIComponent(q)}`;
+    let r = null;
+    for (let i = 0; i < 2 && !r; i++) { try { r = await fetch(url, { headers: { Authorization: `KakaoAK ${key}` }, signal: AbortSignal.timeout(4000) }); } catch (e) { if (i) throw e; } }
     if (!r.ok) { if (process.env.ALIVE_DEBUG) console.log("kakao", r.status, (await r.text()).slice(0, 200)); return { s: "unknown" }; }
     const docs = ((await r.json()).documents || []).map((d) => ({ name: d.place_name, cat: d.category_group_code || "", lat: +d.y, lng: +d.x }));
     let best = null;
     for (const d of docs) {
       const m = dist(at, d), sc = similar(name, d.name);
-      const okHere = m <= 30 || (m <= 200 && sc >= 0.6) || (m <= 500 && sc >= 0.9);
+      // 12/17: "within 30 m" alone let another shop in the same building keep a closed restaurant — some name in common now
+      const okHere = (m <= 30 && sc >= 0.3) || (m <= 200 && sc >= 0.6) || (m <= 500 && sc >= 0.9);
       if (okHere && (!best || sc > best.sc || (sc === best.sc && m < best.m))) best = { sc, m: Math.round(m), name: d.name };
     }
     return best ? { s: "ok", kakao: best.name, m: best.m } : { s: "gone", seen: docs.slice(0, 3).map((d) => d.name) };
