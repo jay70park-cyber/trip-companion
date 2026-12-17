@@ -509,22 +509,21 @@ function areaShort(){const n=String(areaName()||"");return n.split(/[,，(（]/)
    12/17 checks on all 64 places × ko/en found "국립중앙박물관 어린이박물관" beating "국립중앙박물관", a hanok stay for 불국사, a shop for
    대구 동성로, a memorial park for "Gangneung". Rules: areas that are a neighbourhood or a city (ZONE_AREAS) never pick a list item —
    the place pin is shown; never a restaurant, stay or shop; a title is compared as it is without its (…)/[…] notes and as each
-   note ("The 3rd Tunnel (제3땅굴)"); the exact name wins within 1.5 km, otherwise a title that starts with / contains the name
-   only within 300 m and not when it names a part of the place (a gate, pavilion, museum, observatory, tour…); nearer wins inside a tier. */
+   note ("The 3rd Tunnel (제3땅굴)"); the exact name wins within 1.5 km, otherwise a title that contains the name with at most 2 more letters,
+   only within 300 m; nearer wins inside a tier; no match → the place pin. */
 const ZONE_AREAS=new Set(["insadong","myeongdong","hongdae","seongsu","gangnam","gangneung","sokcho","daejeon","buyeo","yeosu","busan_haeundae","busan_nampo","daegu","jeju_city","seogwipo"]);
 function featureMatch(a,items,keys,norm){
   if(ZONE_AREAS.has(a.id))return -1;
   const dist=(la,lo,lb,lob)=>{const r=Math.PI/180,x=Math.sin((lb-la)*r/2)**2+Math.cos(la*r)*Math.cos(lb*r)*Math.sin((lob-lo)*r/2)**2;return 12742000*Math.asin(Math.sqrt(x));};
-  const PART=/(문|정|각|루|당|역사관|박물관|기념관|전시관|체험관|전망대|센터|투어|gate|pavilion|hall|museum|observatory|tour|center|centre)$/;
   const NOT=new Set(["39","82","32","80","38","79"]),NOTE=/\(([^)]*)\)|（([^）]*)）|\[([^\]]*)\]/g;
   let best=-1,bk=null;
   items.forEach((x,i)=>{if(NOT.has(String(x.contenttypeid)))return;
     const raw=String(x.title||""),vars=[norm(raw.replace(NOTE," "))];for(const m of raw.matchAll(NOTE))vars.push(norm(m[1]||m[2]||m[3]));
+    // not the exact name: only when at most 2 letters differ ("제주해녀박물관" for 해녀박물관, "순천만습지" for 순천만) —
+    // longer differences name a part of the place ("창덕궁 향나무", "전주한옥마을역사관", "순천만 용산전망대")
     let tier=9;
-    for(const t of vars)if(t.length>=2)for(const k of keys){const r=t===k?0:t.startsWith(k)?1:(t.includes(k)||k.includes(t)&&t.length>=3)?2:9;if(r<tier)tier=r;}
+    for(const t of vars)if(t.length>=2)for(const k of keys){const r=t===k?0:(t.includes(k)&&t.length-k.length<=2)?1:9;if(r<tier)tier=r;}
     if(tier===9)return;
-    // a part of the place, not the place: "창덕궁 인정문", "전주한옥마을역사관", "순천만 용산전망대", "DDP Architecture Tour"
-    if(tier>0&&vars.every(t=>PART.test(t)))return;
     const d=dist(a.lat,a.lng,+x.mapy,+x.mapx);if(d>=(tier===0?1500:300))return;
     if(!bk||tier<bk[0]||tier===bk[0]&&d<bk[1]){best=i;bk=[tier,d];}});
   return best;

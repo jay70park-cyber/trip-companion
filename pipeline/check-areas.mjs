@@ -44,9 +44,9 @@ for (const a of [...areas, ...popular]) {
     }
     const x = items[i], NOTE = /\(([^)]*)\)|（([^）]*)）|\[([^\]]*)\]/g, raw = String(x.title);
     const vars = [norm(raw.replace(NOTE, " ")), ...[...raw.matchAll(NOTE)].map((m) => norm(m[1] || m[2] || m[3]))];
-    const tier = vars.some((t) => keys.includes(t)) ? 0 : vars.some((t) => keys.some((k) => t.startsWith(k))) ? 1 : 2;
+    const tier = vars.some((t) => keys.includes(t)) ? 0 : 1;
     const d = Math.round(Math.hypot((+x.mapy - a.lat) * 111000, (+x.mapx - a.lng) * 88000));
-    const flag = tier === 2 ? "CHECK" : "ok";
+    const flag = "ok";
     out.push(`${a.g}\t${a.id}\t${lang}\t${flag}\t${name} → ${x.title} [${tiers[tier]}, ${d} m]`);
   }
 }
