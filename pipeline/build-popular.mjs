@@ -47,6 +47,8 @@ const d = new Date(); d.setUTCDate(1);
 for (let back = 1; back <= 18 && months.length < MONTHS; back++) {
   const m = new Date(d); m.setUTCMonth(d.getUTCMonth() - back);
   const ym = m.toISOString().slice(0, 7).replace("-", "");
+  const cache = path.join(DIR, "_raw", ym + ".json");
+  if (fs.existsSync(cache)) { const rows = JSON.parse(fs.readFileSync(cache, "utf8")); console.log(`${ym}: cached ${rows.length} spots`); months.push({ ym, rows }); continue; }
   let seoul; try { seoul = await month(ym, ["서울특별시"]); } catch (e) { console.log(`${ym}: ${e.message}`); continue; }
   const sf = seoul.reduce((s, x) => s + (+x.csForCnt || 0), 0);
   console.log(`${ym}: Seoul ${seoul.length} spots, foreign ${sf}`);
@@ -54,6 +56,7 @@ for (let back = 1; back <= 18 && months.length < MONTHS; back++) {
   let rows; try { rows = await month(ym); } catch (e) { console.log(`${ym}: ${e.message}`); continue; }
   console.log(`${ym}: nationwide ${rows.length} spots, foreign ${rows.reduce((s, x) => s + (+x.csForCnt || 0), 0)}`);
   months.push({ ym, rows });
+  if (back >= 6) { fs.mkdirSync(path.dirname(cache), { recursive: true }); fs.writeFileSync(cache, JSON.stringify(rows)); }
 }
 if (!months.length) { console.log("no month with data"); process.exit(1); }
 
@@ -63,7 +66,8 @@ for (const { rows } of months) for (const x of rows) {
   const k = `${x.sido}|${x.gungu}|${x.resNm}`; const s = spots.get(k) || { sido: x.sido, gungu: x.gungu, name: x.resNm, foreign: 0 };
   s.foreign += +x.csForCnt || 0; spots.set(k, s);
 }
-const ranked = [...spots.values()].filter((s) => s.foreign / months.length >= MIN_MONTHLY).sort((a, b) => b.foreign - a.foreign);
+const SKIP = /카지노|컨트리클럽|CC$|골프|스키장/i;   // not sightseeing places for a guide app
+const ranked = [...spots.values()].filter((s) => s.foreign / months.length >= MIN_MONTHLY && !SKIP.test(s.name)).sort((a, b) => b.foreign - a.foreign);
 console.log(`spots with ≥ ${MIN_MONTHLY} foreign visitors a month: ${ranked.length}`);
 
 // the app's own list (index.html AREAS)
@@ -83,14 +87,19 @@ const shortGu = (g) => String(g || "").replace(/특례시|특별자치시|특별
 const picked = [];
 for (const s of ranked) {
   if (picked.length >= TOP) break;
-  const docs = await kakao({ query: `${shortGu(s.gungu)} ${s.name}`, size: "5" });
-  const doc = docs.find((x) => similar(s.name, x.place_name) >= 0.5 && (x.address_name || "").includes(shortGu(s.gungu).replace(/(시|군|구)$/, "")));
+  const inner = (s.name.match(/[\(（]([^()（）]{2,})[\)）]/) || [])[1], outer = s.name.replace(/[\(（][^()（）]*[\)）]/g, " ").replace(/\s+/g, " ").trim();
+  let doc = null, shown = s.name;
+  for (const nm of [...new Set([inner, outer, s.name].filter(Boolean))]) {
+    const docs = await kakao({ query: `${shortGu(s.gungu)} ${nm}`, size: "5" });
+    doc = docs.find((x) => similar(nm, x.place_name) >= 0.5 && (x.address_name || "").includes(shortGu(s.gungu).replace(/(시|군|구)$/, "")));
+    if (doc) { shown = nm; break; }
+  }
   if (!doc) { console.log(`  ? not on Kakao: ${s.sido} ${s.gungu} ${s.name}`); continue; }
   const at = { lat: +doc.y, lng: +doc.x };
   const near = areas.find((a) => dist(a, at) <= NEAR_AREA_M);
   if (near) { console.log(`  = already in the list near ${near.ko}: ${s.name}`); continue; }
   if (picked.some((p) => dist(p, at) <= 500)) continue;
-  picked.push({ id: "pop_" + doc.id, ko: s.name, sido: s.sido, gungu: s.gungu, foreign: Math.round(s.foreign / months.length), lat: +at.lat.toFixed(5), lng: +at.lng.toFixed(5) });
+  picked.push({ id: "pop_" + doc.id, ko: shown, sido: s.sido, gungu: s.gungu, foreign: Math.round(s.foreign / months.length), lat: +at.lat.toFixed(5), lng: +at.lng.toFixed(5) });
 }
 
 // names for foreign screens
