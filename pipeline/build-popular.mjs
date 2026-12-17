@@ -107,6 +107,7 @@ let names = {};
 if (AI && picked.length) {
   const prompt = `Korean tourist spot names for a travel app for foreign visitors. Give the name each visitor would recognise, as a guidebook writes it, with the city when it helps (e.g. "Gyeonggijeon Shrine, Jeonju"). Keep it short.
 Return en (English), ja (Japanese), zhs (Simplified Chinese), zht (Traditional Chinese, Taiwan) for each id.
+Never leave Korean letters (Hangul) in any name: write the city in that language too (ja "第3トンネル（坡州）", zhs "第三地道（坡州）").
 ${JSON.stringify(picked.map((p) => ({ id: p.id, ko: p.ko, where: p.sido + " " + p.gungu })))}`;
   const schema = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: { id: { type: "string" }, en: { type: "string" }, ja: { type: "string" }, zhs: { type: "string" }, zht: { type: "string" } } } } }, required: ["items"] };
   try {
