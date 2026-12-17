@@ -1,0 +1,52 @@
+// Check "Choose a place": for every place in the app's list (AREAS) and the popular list, run the app's own featureMatch
+// on live KTO data (same search the app makes: 30 nearest within 3 km, Korean and English; English "All" also merged with
+// the Korean restaurant/lodging lists like the app) and report what the visitor would see as "the chosen place".
+import fs from "node:fs";
+const KEY = process.env.TOURAPI_KEY;
+const html = fs.readFileSync("index.html", "utf8");
+const src = html.slice(html.indexOf("/* FEATURE-MATCH-START"), html.indexOf("/* FEATURE-MATCH-END"));
+const featureMatch = new Function(src + "\nreturn featureMatch;")();
+const areas = [...html.matchAll(/\{g:"([a-z]+)",id:"([^"]+)",([^}]*?)lat:([\d.]+),lng:([\d.]+)\}/g)].map((m) => {
+  const o = { g: m[1], id: m[2], lat: +m[4], lng: +m[5] };
+  for (const f of m[3].matchAll(/(\w+):"([^"]*)"/g)) o[f[1]] = f[2];
+  return o;
+});
+let popular = [];
+try { popular = (await (await fetch("https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/popular/index.json")).json()).items.map((p) => ({ ...p, g: "popular" })); } catch (e) {}
+const norm = (x) => String(x || "").toLowerCase().replace(/[\s·・.,'’()（）\-]/g, "");
+const keysFor = (a, lang) => { const k = [a[lang], a.en, a.ko, a.name].filter(Boolean).map((n) => norm(String(n).split(/[,，(（]/)[0])).filter((x) => x.length >= 2);
+  if (a.ko) { const w = String(a.ko).split(/[,，(（]/)[0].trim().split(/\s+/).pop(); if (w && w.length >= 3) k.push(norm(w)); } return k; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function list(svc, a, extra = {}) {
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "30", pageNo: "1", arrange: "E", mapX: String(a.lng), mapY: String(a.lat), radius: "3000", ...extra });
+  for (let i = 0; i < 6; i++) {
+    try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/locationBasedList2?${qs}`, { signal: AbortSignal.timeout(20000) })).json())?.response?.body;
+      const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); }
+  }
+  return null;
+}
+const out = [], tiers = ["exact", "name+", "contains"];
+for (const a of [...areas, ...popular]) {
+  for (const lang of ["ko", "en"]) {
+    let items = await list(lang === "ko" ? "KorService2" : "EngService2", a);
+    if (!items) { out.push(`${a.g}\t${a.id}\t${lang}\tERROR`); continue; }
+    if (lang === "en") {   // the app's foreign "All": Korean restaurants + stays merged, nearest 30
+      const f = (await list("KorService2", a, { contentTypeId: "39" })) || [], s = (await list("KorService2", a, { contentTypeId: "32" })) || [];
+      items = items.filter((x) => !["82", "80"].includes(String(x.contenttypeid))).concat(f, s).sort((x, y) => (+x.dist || 0) - (+y.dist || 0)).slice(0, 30);
+    }
+    const keys = keysFor(a, lang), i = featureMatch(a, items, keys, norm);
+    const name = a[lang] || a.en || a.ko;
+    if (i < 0) {
+      const near = items.filter((x) => keys.some((k) => norm(x.title).includes(k))).map((x) => x.title).slice(0, 3);
+      out.push(`${a.g}\t${a.id}\t${lang}\tNONE (place pin)\t${name}${near.length ? "\t(similar beyond 1.5 km: " + near.join(" / ") + ")" : ""}`);
+      continue;
+    }
+    const x = items[i], t = norm(x.title), tier = keys.some((k) => t === k) ? 0 : keys.some((k) => t.startsWith(k)) ? 1 : 2;
+    const d = Math.round(Math.hypot((+x.mapy - a.lat) * 111000, (+x.mapx - a.lng) * 88000));
+    const flag = tier === 2 || d > 500 ? "CHECK" : "ok";
+    out.push(`${a.g}\t${a.id}\t${lang}\t${flag}\t${name} → ${x.title} [${tiers[tier]}, ${d} m]`);
+  }
+}
+console.log(out.join("\n"));
+const bad = out.filter((l) => !/\tok\t/.test(l));
+console.log(`\nSUMMARY ${out.length} checks, ${bad.length} to look at:\n` + bad.join("\n"));

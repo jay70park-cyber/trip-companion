@@ -505,15 +505,28 @@ function areaShort(){const n=String(areaName()||"");return n.split(/[,，(（]/)
 /* browsing an area: put the chosen place itself first (the KTO entry whose name matches it, else a simple card for the area point) */
 // The chosen place itself goes first as "selected" — also inside a category (관광지 → 화성행궁) when the results contain it;
 // a stand-in card is only made for "All", where the place must always appear.
+/* FEATURE-MATCH-START — the list item that IS the chosen place (pipeline/check-areas.mjs runs this same code on live data).
+   12/17: "국립중앙박물관 어린이박물관" (contains the name, nearer) beat "국립중앙박물관". Now: the exact name first, then the name
+   followed by extra words ("경복궁 (사적)"), then any title containing it; within a tier the shorter extra, then the nearer;
+   only within 1.5 km. */
+function featureMatch(a,items,keys,norm){
+  const dist=(la,lo,lb,lob)=>{const r=Math.PI/180,x=Math.sin((lb-la)*r/2)**2+Math.cos(la*r)*Math.cos(lb*r)*Math.sin((lob-lo)*r/2)**2;return 12742000*Math.asin(Math.sqrt(x));};
+  let best=-1,bk=null;
+  items.forEach((x,i)=>{const t=norm(x.title);let m=null;
+    for(const k of keys){const tier=t===k?0:t.startsWith(k)?1:(t.includes(k)||k.includes(t)&&t.length>=3)?2:9;
+      if(tier<9){const c=[tier,Math.abs(t.length-k.length)];if(!m||c[0]<m[0]||c[0]===m[0]&&c[1]<m[1])m=c;}}
+    if(!m)return;const d=dist(a.lat,a.lng,+x.mapy,+x.mapx);if(d>=1500)return;const c=[m[0],m[1],d];
+    if(!bk||c[0]<bk[0]||c[0]===bk[0]&&(c[1]<bk[1]||c[1]===bk[1]&&c[2]<bk[2])){best=i;bk=c;}});
+  return best;
+}
+/* FEATURE-MATCH-END */
 function featureArea(items,pseudo=true){
   const a=findArea(areaId);if(!a||areaId==="gps")return items;
   const norm=x=>String(x||"").toLowerCase().replace(/[\s·・.,'’()（）\-]/g,"");
   const keys=[a[lang],a.en,a.ko,a.name].filter(Boolean).map(n=>norm(String(n).split(/[,，(（]/)[0])).filter(k=>k.length>=2);
   // also the last word of "수원 화성행궁" → "화성행궁"
   if(a.ko){const w=String(a.ko).split(/[,，(（]/)[0].trim().split(/\s+/).pop();if(w&&w.length>=3)keys.push(norm(w));}   // "수원 화성행궁" → "화성행궁" (Korean only)
-  let best=-1,bestD=1e9;
-  items.forEach((x,i)=>{const t=norm(x.title);if(!keys.some(k=>t.includes(k)||k.includes(t)&&t.length>=3))return;
-    const d=meters(a.lat,a.lng,+x.mapy,+x.mapx);if(d<1500&&d<bestD){best=i;bestD=d;}});
+  const best=featureMatch(a,items,keys,norm);
   let f;
   if(best>=0){f=items.splice(best,1)[0];}
   else if(!pseudo)return items;
