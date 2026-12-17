@@ -117,7 +117,8 @@ ${JSON.stringify(picked.map((p) => ({ id: p.id, ko: p.ko, where: p.sido + " " + 
     names = Object.fromEntries(out.map((o) => [o.id, o]));
   } catch (e) { console.log("names: " + e.message); }
 }
-const items = picked.map((p) => ({ ...p, en: names[p.id]?.en || "", ja: names[p.id]?.ja || "", zhs: names[p.id]?.zhs || "", zht: names[p.id]?.zht || "" }));
+const fix = JSON.parse(fs.readFileSync(path.resolve("pipeline/popular-names.json"), "utf8"));
+const items = picked.map((p) => ({ ...p, en: names[p.id]?.en || "", ja: names[p.id]?.ja || "", zhs: names[p.id]?.zhs || "", zht: names[p.id]?.zht || "", ...(fix[p.ko] || {}) }));
 fs.writeFileSync(path.join(DIR, "index.json"), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), months: months.map((m) => m.ym),
   source: "한국문화관광연구원 관광자원통계서비스 (data.go.kr 15158788): foreign visitors at spots that count admissions · Kakao Map", items }, null, 1));
 console.log(`Published ${items.length} popular places (months ${months.map((m) => m.ym).join(", ")}):`);

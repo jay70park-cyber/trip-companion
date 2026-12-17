@@ -1,0 +1,5 @@
+{
+  "_note": "Hand corrections for popular place names (Korean name → languages); applied after the automatic translation.",
+  "천제연폭포": { "en": "Cheonjeyeon Falls (Seogwipo)", "ja": "天帝淵の滝（西帰浦）", "zhs": "天帝渊瀑布（西归浦）", "zht": "天帝淵瀑布（西歸浦）" },
+  "아침고요원예수목원": { "en": "The Garden of Morning Calm (Gapyeong)", "ja": "朝の静けさ樹木園（加平）", "zhs": "晨静树木园（加平）", "zht": "晨靜樹木園（加平）" }
+}
