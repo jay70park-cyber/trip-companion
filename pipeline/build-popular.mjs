@@ -50,7 +50,7 @@ for (let back = 1; back <= 18 && months.length < MONTHS; back++) {
   const seoul = await month(ym, ["서울특별시"]);
   const sf = seoul.reduce((s, x) => s + (+x.csForCnt || 0), 0);
   console.log(`${ym}: Seoul ${seoul.length} spots, foreign ${sf}`);
-  if (seoul.length < 20 || sf < 50000) continue;
+  if (sf < 50000) continue;   // the statistics run about a year behind; newer months are empty or partial
   const rows = await month(ym);
   console.log(`${ym}: nationwide ${rows.length} spots, foreign ${rows.reduce((s, x) => s + (+x.csForCnt || 0), 0)}`);
   months.push({ ym, rows });
