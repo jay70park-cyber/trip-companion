@@ -197,3 +197,8 @@
 - Festival status badge ("종료 10.11") sits on its own line above the name instead of splitting the name.
 - v2.js: a list drawn before v2.js finished loading (slow network right after an update) now still gets its full-width button row and Save button; Save is never added twice.
 - sw.js: tc-shell-v49. Checked at 270 / 293 / 411 px: every card has guide · map · save on one row, no script errors.
+
+## 2026-12-19 — Category chips: short Korean names, icons and text on one start line (dev)
+- Korean chip names: 관광지→관광, 문화시설→문화, 음식점→음식 (others already 2 characters; 섬 stays).
+- v2.js wraps fitChips: after 3- or 2-column choice, every chip gets the same left padding so icons start at one x and text at one x (the widest chip's icon+text block is centred; a chip spanning the last row keeps the column edge). All languages.
+- sw.js tc-shell-v50. Checked ko 293/411, en 293/390, ja 360, zhs 270: one icon x and one text x per screen, nothing cut, no errors.

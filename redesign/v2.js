@@ -93,6 +93,20 @@ function saveBtn(type,x){const b=el("button","ghost small savebtn");b.type="butt
   const set=()=>{const on=isSaved(type,x);const tx=on?u2("saved1"):u2("save");b.setAttribute("aria-label",tx);b.title=tx;b.setAttribute("aria-pressed",String(on));};set();
   b.onclick=()=>{toggleSaved(type,x);set();if(document.body.dataset.tab==="saved")renderSaved();};return b;}
 // add a Save button to each row the app draws (same order as the items it was given)
+// 12/19 (Jay): every category chip starts its icon at the same spot and its text at the same spot. The icon+text block of the
+// widest chip is centred; every other chip uses that same left edge. Runs after fitChips picks 3 or 2 columns.
+const _fitChips=fitChips;
+fitChips=function(){const c=$("chips");if(!c)return _fitChips.apply(this,arguments);
+  const bs=[...c.querySelectorAll("button:not(.allchip)")];bs.forEach(b=>{b.style.paddingLeft="";b.style.paddingRight="";b.style.justifyContent="";});
+  _fitChips.apply(this,arguments);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const inner=b=>{const sv=b.querySelector("svg"),tn=[...b.childNodes].find(n=>n.nodeType===3);if(!tn)return 0;const r=document.createRange();r.selectNodeContents(tn);
+      return (sv?sv.getBoundingClientRect().width+(parseFloat(getComputedStyle(b).columnGap)||0):0)+r.getBoundingClientRect().width;};
+    const maxIn=Math.max(0,...bs.map(inner));
+    const colW=Math.min(...bs.map(b=>b.getBoundingClientRect().width)),pad=Math.max(6,Math.floor((colW-maxIn)/2)-2);   // a chip spanning the last row keeps the column's left edge
+    for(const b of bs){
+      b.style.justifyContent="flex-start";b.style.paddingLeft=pad+"px";b.style.paddingRight="4px";}
+  }));};
 const _renderList=renderList;
 renderList=function(items){_renderList.apply(this,arguments);
   [...$("list").children].forEach((li,i)=>{const it=items[i],acts=li.querySelector(".acts");if(it&&acts&&!acts.querySelector(".savebtn"))acts.append(saveBtn("place",it));});};
