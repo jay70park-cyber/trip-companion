@@ -25,7 +25,8 @@ RULES = r"""(scope)=>{
    for(let x=e;x;x=x.parentElement){const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||x.hidden)return false;}return true;};
  const name=e=>(e.getAttribute('aria-label')||e.textContent||e.id||e.className||'').trim().replace(/\s+/g,' ').slice(0,28);
  // R1 nothing wider than the screen (sideways scrolling)
- if(document.documentElement.scrollWidth>W+1)out.push('R1 page wider than screen: '+document.documentElement.scrollWidth+'px');
+ if(document.documentElement.scrollWidth>W+1){let w=null;for(const e of document.body.querySelectorAll('*')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.right>W+1&&(!w||w.contains(e)))w=e;}
+   out.push('R1 page wider than screen: '+document.documentElement.scrollWidth+'px'+(w?' — widest: <'+w.tagName.toLowerCase()+(w.className&&typeof w.className==='string'?'.'+w.className.split(' ').join('.'):'')+'> '+name(w):''));}
  for(const e of document.querySelectorAll('button,a.btn,select,input,.chips button')){if(!vis(e))continue;const r=e.getBoundingClientRect();
    // R2 every control fully on screen
    if(r.right>W+1||r.left<-1)out.push('R2 off-screen: '+name(e));
