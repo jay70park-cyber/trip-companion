@@ -150,7 +150,7 @@ ul.food li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;bor
 ul.food li:first-child{border-top:0}
 ul.food li.pick{flex-wrap:wrap}
 #list .badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--rust,#b8532c);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:2px}
-#list .pm{font-size:12.5px;color:var(--muted,#5b625d);line-height:1.4;margin-top:2px}
+#list .pm,.islguides .pm{font-size:12.5px;color:var(--muted,#5b625d);line-height:1.4;margin-top:2px}
 ul.food li.pick .pk{flex:1 1 60%;min-width:0}
 ul.food li.pick .badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--rust,#b8532c);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
 ul.food li.pick .pm{display:block;font-size:12.5px;color:var(--muted,#5b625d);margin-top:2px;line-height:1.4}
@@ -318,11 +318,11 @@ const T={
   needT:"Enter your TMAP appKey (bottom of the page) to see routes.",cors:"Routes are not available right now. Please try again later, or use NAVER Map / Kakao Map below.",
   min:"min",transfers:n=>n+" transfer"+(n===1?"":"s"),walk:"walk",fare:"fare",stops:n=>n+" stops",
   handoff:"Navigate step by step in",naver:"Naver Map",kakao:"Kakao Map",google:"Google Maps",
-  s2:"Food near the destination",s2none:"No listed restaurants within 1 km.",pick:"Local pick",
+  s2:"Food near the destination",foodReport:"Closed or wrong? Tell us",foodReportBody:"Which place is closed or wrong (and what is wrong)?",s2none:"No listed restaurants within 1 km.",pick:"Local pick",voteQ:"You are here — how was it?",voteWhy:"What was wrong?",voteBad:"Not good",voteClosed:"Closed",voteWrong:"Wrong info",voteThanks:"Thank you! This helps other travelers.",voteThanksDown:"Thanks for letting us know. It helps other travelers.",voteErr:"Could not send. Please try again.",voteFar:"Votes count only at the place itself.",voteChange:"You can change your vote.",bnBadge:"Heritage shop · 30+ yrs",bnWhat:"Baeknyeon Gage (백년가게): run for 30+ years and designated by the Korean government (Ministry of SMEs and Startups).",
   s3:"Walking route",s3btn:"Show walking directions",s3far:"You are more than 3 km away. Walking directions appear when you get closer.",
   s4:"About this place",s4none:"No description available yet.",
-  audioTitle:"Audio guide",officialTitle:"Official description",audioNone:"No audio guide within 120 m of this place.",textOnly:"Text only (no audio yet)",phoneVoice:"No recording yet — your phone will read the script aloud.",script:"Read the script",odiiCredit:"Audio guide: Korea Tourism Organization (Odii)",install:"Install app",find:"Find",findPh:"Search a place, e.g. Bulguksa, Haeundae",findNone:"No places found. Try another spelling.",agree:"Agree",notNow:"Not now",privacy:"Privacy",terms:"Terms",locTerms:"Location terms",withdraw:"Stop using my location",credits:"Data: Korea Tourism Organization · TMAP · NAVER · Contact: ktrip.help@gmail.com",consentA:"To find places and routes from where you are, K-Trip Companion uses your location for that moment only and does not store it. Please read the ",consentB:" and tap Agree.",noConsent:"Location is off. You can still pick an area to browse.",withdrawn:"Location consent withdrawn. Pick an area to browse.",playGuide:"▶ Play the audio guide",followOn:"Follow me",followOff:"Stop following",whole:"Whole route",tapRoute:"Tap a route to show it on the map.",arrived:n=>"You have arrived at "+n+". See \"About this place\" below.",courseEyebrow:"Walking course",courseStats:(n,km,min)=>n+" stops · "+km+" · about "+min+" min",startWalk:"Start the walk",autoNote:"Built automatically from official tourism data and recent visitor posts.",updatedOn:d=>"Updated "+d+".",startHere:x=>"Starts at "+x,kindHot:"Popular with visitors",kindOfficial:"Official tourist site",kindSight:"Main sight",storyEyebrow:"History walk",storyNote:"Written from historical records; sources are listed at each stop.",shopEyebrow:"Shopping walk",shopNote:"Store details are checked by hand, but opening hours and floors can change — check at the store.",listen:"🔊 Listen",stopListen:"■ Stop",audioBtn:"Audio guide",report:"Report a problem",reportBody:"What is wrong? (closed, wrong place, wrong information…)\n\n",sources:"Sources",atStop:(n,x)=>"Stop "+n+": you are at "+x+".",readHere:"Read about this stop",courseDone:"You have visited every stop. Thanks for walking with us!",routeLangNote:"",audioEnNote:"",dest:"Destination",start:"Start",board:"Board at",alight:"get off at",sameStop:"Transfer at the same stop",modes:{WALK:"WALK",BUS:"BUS",SUBWAY:"SUBWAY",EXPRESSBUS:"COACH",TRAIN:"TRAIN",AIRPLANE:"FLIGHT",FERRY:"FERRY"},
-  cats:{"":"All",76:"Attractions",temple:"Temples",hike:"Hiking",78:"Culture",85:"Festivals",82:"Food",79:"Shopping",80:"Stay"},food:82},
+  audioTitle:"Audio guide",officialTitle:"Official description",audioNone:"No audio guide within 120 m of this place.",fixGate:n=>"📍 Directions go to the main gate, "+n+".",fixKakao:m=>"📍 Location corrected with Kakao Map (the official point was "+m+" m away).",odiiSpotMore:n=>n+" more about this spot",odiiSpotLess:"Hide",odiiHereWord:"this place",areaFromYou:(n,d)=>n+" is "+d+" from you",odiiHere:"About this place",odiiNear:"Nearby stories",odiiNoHere:"No audio guide for this place itself.",odiiAway:(n,d)=>d+" from "+n,odiiMore:n=>"Show "+n+" more nearby",odiiHereMore:n=>"Show "+n+" more for this place",listenIntro:"🔊 Listen to the description",approx:"This entry is pinned at its main address, so the map point may not be the real spot. Check the name on the map.",evEnded:"Ended",evNow:"On now",evSoon:"Upcoming",textOnly:"Text only (no audio yet)",phoneVoice:"No recording yet — your phone will read the script aloud.",script:"Read the script",odiiCredit:"Audio guide: Korea Tourism Organization (Odii)",install:"Install app",find:"Find",findPh:"Search a place, e.g. Bulguksa, Haeundae",findNone:"No places found. Try another spelling.",agree:"Agree",notNow:"Not now",privacy:"Privacy",terms:"Terms",locTerms:"Location terms",withdraw:"Stop using my location",credits:"Data: Korea Tourism Organization · TMAP · NAVER\nContact: ktrip.help@gmail.com",consentA:"To find places and routes from where you are, K-Trip Companion uses your location for that moment only and does not store it. Please read the ",consentB:" and tap Agree.",noConsent:"Location is off. You can still pick an area to browse.",withdrawn:"Location consent withdrawn. Pick an area to browse.",playGuide:"▶ Play the audio guide",followOn:"Follow me",followOff:"Stop following",whole:"Whole route",tapRoute:"Tap a route to show it on the map.",arrived:n=>"📍 Arrived · "+n,courseEyebrow:"Walking course",courseStats:(n,km,min)=>n+" stops · "+km+" · about "+min+" min",startWalk:"Start the walk",autoNote:"Built automatically from official tourism data and recent visitor posts.",updatedOn:d=>"Updated "+d+".",startHere:x=>"Starts at "+x,kindHot:"Popular with visitors",kindOfficial:"Official tourist site",kindSight:"Main sight",storyEyebrow:"History walk",storyNote:"Written from historical records; sources are listed at each stop.",shopEyebrow:"Shopping walk",shopNote:"Store details are checked by hand, but opening hours and floors can change — check at the store.",listen:"🔊 Listen",stopListen:"■ Stop",audioBtn:"Audio guide",report:"Report a problem",reportBody:"What is wrong? (closed, wrong place, wrong information…)\n\n",sources:"Sources",atStop:(n,x)=>"Stop "+n+": you are at "+x+".",readHere:"Read about this stop",courseDone:"You have visited every stop. Thanks for walking with us!",routeLangNote:"",audioEnNote:"",dest:"Destination",start:"Start",board:"Board at",alight:"get off at",sameStop:"Transfer at the same stop",modes:{WALK:"WALK",BUS:"BUS",SUBWAY:"SUBWAY",EXPRESSBUS:"COACH",TRAIN:"TRAIN",AIRPLANE:"FLIGHT",FERRY:"FERRY"},
+  cats:{"":"All",76:"Attractions",temple:"Temples",hike:"Hiking",island:"Islands",78:"Culture",85:"Festivals",82:"Food",79:"Shopping",80:"Stay"},food:82},
  ko:{eyebrow:"베타",modeNear:"📍 내 위치 주변",modeArea:"🗺 지역·장소 선택",gps:"내 위치 사용",browse:"둘러볼 지역",
   areaGps:"내 위치",
   idle:"위치 읽기 전",live:"내 위치 (실시간)",stopped:"위치를 읽지 못함",
@@ -340,11 +340,11 @@ const T={
   needT:"경로를 보려면 TMAP appKey를 입력하세요 (페이지 맨 아래).",cors:"지금은 경로를 불러올 수 없습니다. 잠시 후 다시 시도하거나 아래 네이버 지도·카카오맵을 이용해 주세요.",
   min:"분",transfers:n=>"환승 "+n+"회",walk:"도보",fare:"요금",stops:n=>n+"개 정류장",
   handoff:"단계별 길안내 열기",naver:"네이버지도",kakao:"카카오맵",google:"구글 지도",
-  s2:"도착지 주변 식당",s2none:"1km 안에 등록된 식당이 없습니다.",pick:"추천",
+  s2:"도착지 주변 식당",foodReport:"폐업·정보 오류 알리기",foodReportBody:"폐업했거나 정보가 틀린 곳과 내용을 적어 주세요.",s2none:"1km 안에 등록된 식당이 없습니다.",pick:"추천",voteQ:"이곳에 계시네요 — 어땠나요?",voteWhy:"어떤 점이 아쉬웠나요?",voteBad:"별로였어요",voteClosed:"폐업했어요",voteWrong:"정보가 틀려요",voteThanks:"고맙습니다! 다른 여행자에게 큰 도움이 돼요.",voteThanksDown:"알려 주셔서 고맙습니다. 다른 여행자에게 도움이 됩니다.",voteErr:"전송하지 못했습니다. 다시 눌러 주세요.",voteFar:"평가는 그 장소에서만 할 수 있습니다.",voteChange:"평가는 바꿀 수 있습니다.",bnBadge:"백년가게",bnWhat:"백년가게: 30년 이상 이어 온 가게로, 중소벤처기업부가 지정한 곳입니다.",
   s3:"도보 동선",s3btn:"도보 경로 보기",s3far:"3km 이상 떨어져 있습니다. 가까워지면 도보 경로가 표시됩니다.",
   s4:"장소 소개",s4none:"아직 소개 글이 없습니다.",
-  audioTitle:"오디오 해설",officialTitle:"공식 소개",audioNone:"이 장소 120m 안에 오디오 해설이 없습니다.",textOnly:"대본만 있음 (음성 없음)",phoneVoice:"녹음 음성이 없어 휴대폰 음성으로 읽어 드립니다.",script:"대본 보기",odiiCredit:"오디오 해설: 한국관광공사 오디(Odii)",install:"앱 설치",find:"찾기",findPh:"장소 검색 (예: 불국사, 해운대)",findNone:"찾는 장소가 없습니다. 다른 이름으로 검색해 보세요.",agree:"동의",notNow:"나중에",privacy:"개인정보처리방침",terms:"이용약관",locTerms:"위치기반서비스 이용약관",withdraw:"위치 이용 동의 철회",credits:"데이터: 한국관광공사 · TMAP · 네이버 · 문의: ktrip.help@gmail.com",consentA:"현재 위치 주변 장소와 경로를 안내하기 위해 그 순간의 위치만 사용하며 저장하지 않습니다. ",consentB:"을 확인하시고 동의를 눌러주세요.",noConsent:"위치를 쓰지 않습니다. 둘러볼 지역을 골라 계속 이용할 수 있습니다.",withdrawn:"위치 이용 동의를 철회했습니다. 둘러볼 지역을 골라주세요.",playGuide:"▶ 오디오 해설 듣기",followOn:"내 위치 따라가기",followOff:"따라가기 끄기",whole:"전체 경로",tapRoute:"경로를 누르면 지도에 표시됩니다.",arrived:n=>n+"에 도착했습니다. 아래 \"장소 소개\"를 보세요.",courseEyebrow:"도보 코스",courseStats:(n,km,min)=>n+"곳 · "+km+" · 약 "+min+"분",startWalk:"코스 시작",autoNote:"관광공사 공식 정보와 최근 방문 후기를 바탕으로 자동 생성된 코스입니다.",updatedOn:d=>d+" 갱신.",startHere:x=>"출발: "+x,kindHot:"방문객이 많이 찾는 곳",kindOfficial:"공식 관광지",kindSight:"주요 명소",storyEyebrow:"역사 스토리 코스",storyNote:"역사 기록을 바탕으로 작성했으며, 각 지점에 출처를 표시했습니다.",shopEyebrow:"쇼핑 코스",shopNote:"매장 정보는 직접 확인했지만, 영업시간과 층 구성은 바뀔 수 있으니 매장에서 확인하세요.",listen:"🔊 듣기",stopListen:"■ 멈춤",audioBtn:"오디오 해설",report:"정보 오류 신고",reportBody:"어떤 점이 틀렸나요? (폐업, 위치 오류, 잘못된 설명 등)\n\n",sources:"출처",atStop:(n,x)=>n+"번 지점 "+x+"에 도착했습니다.",readHere:"이 지점 설명 보기",courseDone:"모든 지점을 둘러보셨습니다. 함께해 주셔서 감사합니다!",routeLangNote:"",audioEnNote:"",dest:"도착지",start:"출발지",board:"승차",alight:"하차",sameStop:"같은 정류장에서 환승",modes:{WALK:"도보",BUS:"버스",SUBWAY:"지하철",EXPRESSBUS:"고속버스",TRAIN:"기차",AIRPLANE:"항공",FERRY:"배"},
-  cats:{"":"전체",12:"관광지",temple:"사찰",hike:"산행",14:"문화시설",15:"축제",39:"음식점",38:"쇼핑",32:"숙박"},food:39}
+  audioTitle:"오디오 해설",officialTitle:"공식 소개",audioNone:"이 장소 120m 안에 오디오 해설이 없습니다.",fixGate:n=>"📍 정문("+n+") 기준으로 안내합니다.",fixKakao:m=>"📍 카카오맵 위치로 바로잡아 안내합니다 (관광공사 위치와 "+m+" m 차이).",odiiSpotMore:n=>"이 장소의 다른 해설 "+n+"개",odiiSpotLess:"접기",odiiHereWord:"이 장소",areaFromYou:(n,d)=>"내 위치에서 "+n+"까지 "+d,odiiHere:"이 장소 해설",odiiNear:"주변 해설",odiiNoHere:"이 장소 자체의 오디오 해설은 없습니다.",odiiAway:(n,d)=>n+"에서 "+d,odiiMore:n=>"주변 해설 "+n+"개 더 보기",odiiHereMore:n=>"이 장소 해설 "+n+"개 더 보기",listenIntro:"🔊 소개 듣기",approx:"대표 주소 위치로 등록된 곳이라 지도 위치가 실제와 다를 수 있습니다. 지도에서 이름으로 확인하세요.",evEnded:"종료",evNow:"진행 중",evSoon:"예정",textOnly:"대본만 있음 (음성 없음)",phoneVoice:"녹음 음성이 없어 휴대폰 음성으로 읽어 드립니다.",script:"대본 보기",odiiCredit:"오디오 해설: 한국관광공사 오디(Odii)",install:"앱 설치",find:"찾기",findPh:"장소 검색 (예: 불국사, 해운대)",findNone:"찾는 장소가 없습니다. 다른 이름으로 검색해 보세요.",agree:"동의",notNow:"나중에",privacy:"개인정보처리방침",terms:"이용약관",locTerms:"위치기반서비스 이용약관",withdraw:"위치 이용 동의 철회",credits:"데이터: 한국관광공사 · TMAP · 네이버\n문의: ktrip.help@gmail.com",consentA:"현재 위치 주변 장소와 경로를 안내하기 위해 그 순간의 위치만 사용하며 저장하지 않습니다. ",consentB:"을 확인하시고 동의를 눌러주세요.",noConsent:"위치를 쓰지 않습니다. 둘러볼 지역을 골라 계속 이용할 수 있습니다.",withdrawn:"위치 이용 동의를 철회했습니다. 둘러볼 지역을 골라주세요.",playGuide:"▶ 오디오 해설 듣기",followOn:"내 위치 따라가기",followOff:"따라가기 끄기",whole:"전체 경로",tapRoute:"경로를 누르면 지도에 표시됩니다.",arrived:n=>"📍 도착 · "+n,courseEyebrow:"도보 코스",courseStats:(n,km,min)=>n+"곳 · "+km+" · 약 "+min+"분",startWalk:"코스 시작",autoNote:"관광공사 공식 정보와 최근 방문 후기를 바탕으로 자동 생성된 코스입니다.",updatedOn:d=>d+" 갱신.",startHere:x=>"출발: "+x,kindHot:"방문객이 많이 찾는 곳",kindOfficial:"공식 관광지",kindSight:"주요 명소",storyEyebrow:"역사 스토리 코스",storyNote:"역사 기록을 바탕으로 작성했으며, 각 지점에 출처를 표시했습니다.",shopEyebrow:"쇼핑 코스",shopNote:"매장 정보는 직접 확인했지만, 영업시간과 층 구성은 바뀔 수 있으니 매장에서 확인하세요.",listen:"🔊 듣기",stopListen:"■ 멈춤",audioBtn:"오디오 해설",report:"정보 오류 신고",reportBody:"어떤 점이 틀렸나요? (폐업, 위치 오류, 잘못된 설명 등)\n\n",sources:"출처",atStop:(n,x)=>n+"번 지점 "+x+"에 도착했습니다.",readHere:"이 지점 설명 보기",courseDone:"모든 지점을 둘러보셨습니다. 함께해 주셔서 감사합니다!",routeLangNote:"",audioEnNote:"",dest:"도착지",start:"출발지",board:"승차",alight:"하차",sameStop:"같은 정류장에서 환승",modes:{WALK:"도보",BUS:"버스",SUBWAY:"지하철",EXPRESSBUS:"고속버스",TRAIN:"기차",AIRPLANE:"항공",FERRY:"배"},
+  cats:{"":"전체",12:"관광지",temple:"사찰",hike:"산행",island:"섬",14:"문화시설",15:"축제",39:"음식점",38:"쇼핑",32:"숙박"},food:39}
 };
 T.ja={...T.en,courseEyebrow:"散策コース",courseStats:(n,km,min)=>n+"か所 · "+km+" · 約"+min+"分",startWalk:"コースを開始",autoNote:"韓国観光公社の公式情報と最近の訪問者の投稿をもとに自動作成したコースです。",updatedOn:d=>d+" 更新。",startHere:x=>"出発: "+x,kindHot:"訪問者に人気",kindOfficial:"公式観光地",kindSight:"主な名所",storyEyebrow:"歴史ストーリーコース",storyNote:"歴史の記録をもとに作成し、各地点に出典を示しています。",shopEyebrow:"ショッピングコース",shopNote:"店舗情報は手作業で確認していますが、営業時間や売り場は変わることがあるので店頭で確認してください。",listen:"🔊 聞く",stopListen:"■ 停止",audioBtn:"音声ガイド",report:"誤りを報告",reportBody:"どこが違っていましたか？（閉店、場所の誤り、説明の誤りなど）\n\n",sources:"出典",atStop:(n,x)=>n+"番目の地点「"+x+"」に到着しました。",readHere:"この地点の説明を見る",courseDone:"すべての地点を回りました。ご利用ありがとうございました！",eyebrow:"ベータ",modeNear:"📍 現在地の周辺",modeArea:"🗺 エリア・場所選択",gps:"現在地を使う",browse:"周辺を見るエリア",areaGps:"現在地",
   idle:"現在地はまだ取得していません",live:"現在地（リアルタイム）",stopped:"現在地を取得できません",
@@ -360,19 +360,19 @@ T.ja={...T.en,courseEyebrow:"散策コース",courseStats:(n,km,min)=>n+"か所 
   cors:"現在ルートを表示できません。しばらくしてからもう一度お試しいただくか、下の NAVER Map / カカオマップをご利用ください。",
   min:"分",transfers:n=>"乗換"+n+"回",walk:"徒歩",fare:"運賃",stops:n=>n+"駅/停留所",
   handoff:"ナビを開く",naver:"NAVER Map",kakao:"Kakao Map",google:"Google マップ",
-  s2:"目的地周辺の飲食店",s2none:"1km以内に登録された飲食店はありません。",pick:"おすすめ",
+  s2:"目的地周辺の飲食店",foodReport:"閉店・誤りを知らせる",foodReportBody:"閉店している、または情報が違う店と内容を書いてください。",s2none:"1km以内に登録された飲食店はありません。",pick:"おすすめ",voteQ:"今ここにいますね — いかがでしたか？",voteWhy:"何が問題でしたか？",voteBad:"いまいち",voteClosed:"閉店していた",voteWrong:"情報が違う",voteThanks:"ありがとうございます！ほかの旅行者の役に立ちます。",voteThanksDown:"お知らせいただきありがとうございます。ほかの旅行者の役に立ちます。",voteErr:"送信できませんでした。もう一度お試しください。",voteFar:"評価はその場所でのみできます。",voteChange:"評価は変更できます。",bnBadge:"老舗 · 30年以上",bnWhat:"百年店（백년가게）：30年以上続き、韓国政府（中小ベンチャー企業部）が指定した店です。",
   s3:"徒歩ルート",s3btn:"徒歩ルートを表示",s3far:"3km以上離れています。近づくと徒歩ルートが表示されます。",
   s4:"スポット紹介",s4none:"紹介文はまだありません。",
-  audioTitle:"音声ガイド",officialTitle:"公式紹介",audioNone:"このスポットの120m以内に音声ガイドはありません。",textOnly:"テキストのみ（音声なし）",phoneVoice:"録音がないため、スマートフォンの音声で読み上げます。",script:"台本を読む",odiiCredit:"音声ガイド: 韓国観光公社（Odii）",
+  audioTitle:"音声ガイド",officialTitle:"公式紹介",audioNone:"このスポットの120m以内に音声ガイドはありません。",fixGate:n=>"📍 正門（"+n+"）を目的地として案内します。",fixKakao:m=>"📍 カカオマップの位置に補正して案内します（観光公社の位置と"+m+"mの差）。",odiiSpotMore:n=>"この場所の別の解説 "+n+"件",odiiSpotLess:"閉じる",odiiHereWord:"このスポット",areaFromYou:(n,d)=>"現在地から"+n+"まで"+d,odiiHere:"このスポットの解説",odiiNear:"周辺の解説",odiiNoHere:"このスポット自体の音声ガイドはありません。",odiiAway:(n,d)=>n+"から"+d,odiiMore:n=>"周辺の解説をあと"+n+"件表示",odiiHereMore:n=>"このスポットの解説をあと"+n+"件表示",listenIntro:"🔊 紹介を聞く",approx:"代表住所の位置で登録されているため、地図の位置が実際と異なる場合があります。地図で名前を確認してください。",evEnded:"終了",evNow:"開催中",evSoon:"開催予定",textOnly:"テキストのみ（音声なし）",phoneVoice:"録音がないため、スマートフォンの音声で読み上げます。",script:"台本を読む",odiiCredit:"音声ガイド: 韓国観光公社（Odii）",
   install:"アプリを追加",find:"検索",findPh:"スポットを検索（例: 仏国寺、海雲台）",findNone:"見つかりません。別の表記で検索してください。",
   agree:"同意する",notNow:"後で",privacy:"プライバシー",terms:"利用規約",locTerms:"位置情報サービス規約",withdraw:"位置情報の利用をやめる",
-  credits:"データ: 韓国観光公社 · TMAP · NAVER · お問い合わせ: ktrip.help@gmail.com",
+  credits:"データ: 韓国観光公社 · TMAP · NAVER\nお問い合わせ: ktrip.help@gmail.com",
   consentA:"現在地周辺のスポットや経路を案内するため、その時点の位置情報だけを使い、保存はしません。",consentB:"をご確認のうえ「同意する」を押してください。",
   noConsent:"位置情報は使いません。エリアを選んで引き続きご利用いただけます。",withdrawn:"位置情報の利用同意を取り消しました。エリアを選んでください。",
   playGuide:"▶ 音声ガイドを再生",followOn:"現在地を追従",followOff:"追従をやめる",whole:"ルート全体",tapRoute:"経路をタップすると地図に表示されます。",
-  arrived:n=>n+"に到着しました。下の「スポット紹介」をご覧ください。",dest:"目的地",start:"出発地",board:"乗車",alight:"下車",sameStop:"同じ停留所で乗換",
+  arrived:n=>"📍 到着 · "+n,dest:"目的地",start:"出発地",board:"乗車",alight:"下車",sameStop:"同じ停留所で乗換",
   modes:{WALK:"徒歩",BUS:"バス",SUBWAY:"地下鉄",EXPRESSBUS:"高速バス",TRAIN:"鉄道",AIRPLANE:"飛行機",FERRY:"フェリー"},
-  cats:{"":"すべて",76:"観光地",temple:"寺院",hike:"山歩き",78:"文化施設",85:"祭り",82:"グルメ",79:"ショッピング",80:"宿泊"},food:82,
+  cats:{"":"すべて",76:"観光地",temple:"寺院",hike:"山歩き",island:"島",78:"文化施設",85:"祭り",82:"グルメ",79:"ショッピング",80:"宿泊"},food:82,
   routeLangNote:"経路の駅名・路線名は英語で表示されます。",audioEnNote:"日本語の音声ガイドがないため、英語版を表示しています。"};
 T.zhs={...T.en,courseEyebrow:"步行路线",courseStats:(n,km,min)=>n+" 个地点 · "+km+" · 约 "+min+" 分钟",startWalk:"开始路线",autoNote:"本路线根据韩国观光公社官方信息和近期游客分享自动生成。",updatedOn:d=>d+" 更新。",startHere:x=>"起点: "+x,kindHot:"游客热门",kindOfficial:"官方景点",kindSight:"主要景点",storyEyebrow:"历史故事路线",storyNote:"依据历史记录编写，各站均注明出处。",shopEyebrow:"购物路线",shopNote:"门店信息经人工核实，但营业时间和楼层布局可能变动，请以门店现场为准。",listen:"🔊 收听",stopListen:"■ 停止",audioBtn:"语音导览",report:"报告错误",reportBody:"哪里不对？（已关闭、位置错误、介绍有误等）\n\n",sources:"来源",atStop:(n,x)=>"第 "+n+" 站: 您已到达"+x+"。",readHere:"查看本站介绍",courseDone:"您已走完所有地点，感谢使用！",eyebrow:"测试版",modeNear:"📍 我的附近",modeArea:"🗺 选择地区·地点",gps:"使用我的位置",browse:"浏览周边区域",areaGps:"我的位置",
   idle:"尚未获取位置",live:"我的位置（实时）",stopped:"无法获取位置",
@@ -388,19 +388,19 @@ T.zhs={...T.en,courseEyebrow:"步行路线",courseStats:(n,km,min)=>n+" 个地�
   cors:"暂时无法显示路线。请稍后再试，或使用下方的 NAVER 地图 / Kakao 地图。",
   min:"分钟",transfers:n=>"换乘 "+n+" 次",walk:"步行",fare:"票价",stops:n=>n+" 站",
   handoff:"打开导航",naver:"NAVER Map",kakao:"Kakao Map",google:"Google 地图",
-  s2:"目的地附近餐厅",s2none:"1公里内没有登记的餐厅。",pick:"推荐",
+  s2:"目的地附近餐厅",foodReport:"报告已歇业或信息有误",foodReportBody:"请写下已歇业或信息有误的店名及情况。",s2none:"1公里内没有登记的餐厅。",pick:"推荐",voteQ:"您就在这里——感觉怎么样？",voteWhy:"哪里不好？",voteBad:"不太好",voteClosed:"已歇业",voteWrong:"信息有误",voteThanks:"谢谢！这对其他旅行者很有帮助。",voteThanksDown:"感谢告知，这对其他旅行者很有帮助。",voteErr:"发送失败，请重试。",voteFar:"只有在现场才能评价。",voteChange:"评价可以修改。",bnBadge:"老字号 · 30年以上",bnWhat:"百年老店（백년가게）：经营30年以上、由韩国政府（中小风险企业部）认定的店铺。",
   s3:"步行路线",s3btn:"显示步行路线",s3far:"距离超过3公里，靠近后会显示步行路线。",
   s4:"景点介绍",s4none:"暂无介绍。",
-  audioTitle:"语音导览",officialTitle:"官方介绍",audioNone:"此地点120米内没有语音导览。",textOnly:"仅有文字（暂无语音）",phoneVoice:"暂无录音，将用手机语音朗读。",script:"查看讲解稿",odiiCredit:"语音导览: 韩国观光公社（Odii）",
+  audioTitle:"语音导览",officialTitle:"官方介绍",audioNone:"此地点120米内没有语音导览。",fixGate:n=>"📍 以正门（"+n+"）为目的地导航。",fixKakao:m=>"📍 已按 Kakao 地图校正位置（与官方位置相差 "+m+" 米）。",odiiSpotMore:n=>"此处其他讲解 "+n+" 条",odiiSpotLess:"收起",odiiHereWord:"本景点",areaFromYou:(n,d)=>"你距"+n+" "+d,odiiHere:"本景点讲解",odiiNear:"周边讲解",odiiNoHere:"本景点本身没有语音导览。",odiiAway:(n,d)=>"距"+n+" "+d,odiiMore:n=>"再显示 "+n+" 条周边讲解",odiiHereMore:n=>"再显示 "+n+" 条本景点讲解",listenIntro:"🔊 收听介绍",approx:"此处按代表地址登记，地图位置可能与实际不同，请在地图上按名称确认。",evEnded:"已结束",evNow:"进行中",evSoon:"即将举行",textOnly:"仅有文字（暂无语音）",phoneVoice:"暂无录音，将用手机语音朗读。",script:"查看讲解稿",odiiCredit:"语音导览: 韩国观光公社（Odii）",
   install:"安装应用",find:"查找",findPh:"搜索地点（如: 佛国寺、海云台）",findNone:"未找到，请换个名称搜索。",
   agree:"同意",notNow:"以后再说",privacy:"隐私政策",terms:"使用条款",locTerms:"位置服务条款",withdraw:"停止使用我的位置",
-  credits:"数据: 韩国观光公社 · TMAP · NAVER · 联系: ktrip.help@gmail.com",
+  credits:"数据: 韩国观光公社 · TMAP · NAVER\n联系: ktrip.help@gmail.com",
   consentA:"为了介绍您周边的景点和路线，本应用只使用当下的位置，不会保存。请阅读",consentB:"后点击“同意”。",
   noConsent:"不使用位置。您仍可选择区域继续浏览。",withdrawn:"已撤回位置使用同意，请选择区域。",
   playGuide:"▶ 播放语音导览",followOn:"跟随我的位置",followOff:"停止跟随",whole:"整条路线",tapRoute:"点击路线即可在地图上显示。",
-  arrived:n=>"您已到达"+n+"。请查看下方“景点介绍”。",dest:"目的地",start:"出发地",board:"上车",alight:"下车",sameStop:"同一站点换乘",
+  arrived:n=>"📍 已到达 · "+n,dest:"目的地",start:"出发地",board:"上车",alight:"下车",sameStop:"同一站点换乘",
   modes:{WALK:"步行",BUS:"公交",SUBWAY:"地铁",EXPRESSBUS:"长途巴士",TRAIN:"火车",AIRPLANE:"飞机",FERRY:"渡轮"},
-  cats:{"":"全部",76:"景点",temple:"寺庙",hike:"登山",78:"文化设施",85:"节庆",82:"美食",79:"购物",80:"住宿"},food:82,
+  cats:{"":"全部",76:"景点",temple:"寺庙",hike:"登山",island:"海岛",78:"文化设施",85:"节庆",82:"美食",79:"购物",80:"住宿"},food:82,
   routeLangNote:"路线中的站名和线路名以英文显示。",audioEnNote:"暂无中文语音导览，以下为英文版。"};
 T.zht={...T.zhs,courseEyebrow:"步行路線",courseStats:(n,km,min)=>n+" 個地點 · "+km+" · 約 "+min+" 分鐘",startWalk:"開始路線",autoNote:"本路線依據韓國觀光公社官方資訊和近期旅客分享自動產生。",updatedOn:d=>d+" 更新。",startHere:x=>"起點: "+x,kindHot:"旅客熱門",kindOfficial:"官方景點",kindSight:"主要景點",storyEyebrow:"歷史故事路線",storyNote:"依據歷史記錄編寫，各站均註明出處。",shopEyebrow:"購物路線",shopNote:"門市資訊經人工核實，但營業時間和樓層配置可能變動，請以門市現場為準。",listen:"🔊 收聽",stopListen:"■ 停止",audioBtn:"語音導覽",report:"回報錯誤",reportBody:"哪裡不對？（已歇業、位置錯誤、介紹有誤等）\n\n",sources:"來源",atStop:(n,x)=>"第 "+n+" 站: 您已抵達"+x+"。",readHere:"查看本站介紹",courseDone:"您已走完所有地點，感謝使用！",eyebrow:"測試版",modeNear:"📍 我的附近",modeArea:"🗺 選擇地區·地點",gps:"使用我的位置",browse:"瀏覽周邊區域",areaGps:"我的位置",
   idle:"尚未取得位置",live:"我的位置（即時）",stopped:"無法取得位置",
@@ -416,19 +416,19 @@ T.zht={...T.zhs,courseEyebrow:"步行路線",courseStats:(n,km,min)=>n+" 個地�
   cors:"暫時無法顯示路線。請稍後再試，或使用下方的 NAVER 地圖 / Kakao 地圖。",
   min:"分鐘",transfers:n=>"轉乘 "+n+" 次",walk:"步行",fare:"票價",stops:n=>n+" 站",
   handoff:"開啟導航",google:"Google 地圖",
-  s2:"目的地附近餐廳",s2none:"1公里內沒有登錄的餐廳。",pick:"推薦",
+  s2:"目的地附近餐廳",foodReport:"回報已歇業或資訊有誤",foodReportBody:"請寫下已歇業或資訊有誤的店名及情況。",s2none:"1公里內沒有登錄的餐廳。",pick:"推薦",voteQ:"您就在這裡——感覺怎麼樣？",voteWhy:"哪裡不好？",voteBad:"不太好",voteClosed:"已歇業",voteWrong:"資訊有誤",voteThanks:"謝謝！這對其他旅客很有幫助。",voteThanksDown:"感謝告知，這對其他旅客很有幫助。",voteErr:"傳送失敗，請再試一次。",voteFar:"只有在現場才能評價。",voteChange:"評價可以修改。",bnBadge:"老字號 · 30年以上",bnWhat:"百年老店（백년가게）：經營30年以上、由韓國政府（中小創投企業部）認定的店家。",
   s3:"步行路線",s3btn:"顯示步行路線",s3far:"距離超過3公里，靠近後會顯示步行路線。",
   s4:"景點介紹",s4none:"暫無介紹。",
-  audioTitle:"語音導覽",officialTitle:"官方介紹",audioNone:"此地點120公尺內沒有語音導覽。",textOnly:"僅有文字（暫無語音）",phoneVoice:"暫無錄音，將用手機語音朗讀。",script:"查看解說稿",odiiCredit:"語音導覽: 韓國觀光公社（Odii）",
+  audioTitle:"語音導覽",officialTitle:"官方介紹",audioNone:"此地點120公尺內沒有語音導覽。",fixGate:n=>"📍 以正門（"+n+"）為目的地導航。",fixKakao:m=>"📍 已依 Kakao 地圖校正位置（與官方位置相差 "+m+" 公尺）。",odiiSpotMore:n=>"此處其他解說 "+n+" 則",odiiSpotLess:"收起",odiiHereWord:"本景點",areaFromYou:(n,d)=>"你距"+n+" "+d,odiiHere:"本景點解說",odiiNear:"周邊解說",odiiNoHere:"本景點本身沒有語音導覽。",odiiAway:(n,d)=>"距"+n+" "+d,odiiMore:n=>"再顯示 "+n+" 則周邊解說",odiiHereMore:n=>"再顯示 "+n+" 則本景點解說",listenIntro:"🔊 收聽介紹",approx:"此處依代表地址登記，地圖位置可能與實際不同，請在地圖上以名稱確認。",evEnded:"已結束",evNow:"進行中",evSoon:"即將舉行",textOnly:"僅有文字（暫無語音）",phoneVoice:"暫無錄音，將用手機語音朗讀。",script:"查看解說稿",odiiCredit:"語音導覽: 韓國觀光公社（Odii）",
   install:"安裝應用程式",find:"查詢",findPh:"搜尋地點（如: 佛國寺、海雲臺）",findNone:"找不到，請換個名稱搜尋。",
   agree:"同意",notNow:"稍後再說",privacy:"隱私權政策",terms:"使用條款",locTerms:"位置服務條款",withdraw:"停止使用我的位置",
-  credits:"資料: 韓國觀光公社 · TMAP · NAVER · 聯絡: ktrip.help@gmail.com",
+  credits:"資料: 韓國觀光公社 · TMAP · NAVER\n聯絡: ktrip.help@gmail.com",
   consentA:"為了介紹您周邊的景點和路線，本應用程式只使用當下的位置，不會儲存。請閱讀",consentB:"後點選「同意」。",
   noConsent:"不使用位置。您仍可選擇區域繼續瀏覽。",withdrawn:"已撤回位置使用同意，請選擇區域。",
   playGuide:"▶ 播放語音導覽",followOn:"跟隨我的位置",followOff:"停止跟隨",whole:"整條路線",tapRoute:"點選路線即可在地圖上顯示。",
-  arrived:n=>"您已抵達"+n+"。請查看下方「景點介紹」。",dest:"目的地",start:"出發地",board:"上車",alight:"下車",sameStop:"同一站轉乘",
+  arrived:n=>"📍 已抵達 · "+n,dest:"目的地",start:"出發地",board:"上車",alight:"下車",sameStop:"同一站轉乘",
   modes:{WALK:"步行",BUS:"公車",SUBWAY:"地鐵",EXPRESSBUS:"客運",TRAIN:"火車",AIRPLANE:"飛機",FERRY:"渡輪"},
-  cats:{"":"全部",76:"景點",temple:"寺廟",hike:"登山",78:"文化設施",85:"節慶",82:"美食",79:"購物",80:"住宿"},food:82,
+  cats:{"":"全部",76:"景點",temple:"寺廟",hike:"登山",island:"島嶼",78:"文化設施",85:"節慶",82:"美食",79:"購物",80:"住宿"},food:82,
   routeLangNote:"路線中的站名和路線名以英文顯示。",audioEnNote:"暫無中文語音導覽，以下為英文版。"};
 const LANGS=[["en","EN","en"],["ko","한국어","ko"],["ja","日本語","ja"],["zhs","简体","zh-Hans"],["zht","繁體","zh-Hant"]];
 const API_LANG={en:"en",ko:"ko",ja:"ja",zhs:"zh",zht:"zh"};
@@ -441,6 +441,7 @@ const AREAS=[
   {g:"seoul",id:"myeongdong",en:"Myeong-dong",ko:"명동",ja:"明洞",zhs:"明洞",zht:"明洞",lat:37.5636,lng:126.9850},
   {g:"seoul",id:"deoksu",en:"Deoksugung & Jeong-dong",ko:"덕수궁·정동",ja:"徳寿宮・貞洞",zhs:"德寿宫·贞洞",zht:"德壽宮・貞洞",lat:37.5658,lng:126.9751},
   {g:"seoul",id:"namsan",en:"N Seoul Tower, Namsan",ko:"남산서울타워",ja:"Nソウルタワー（南山）",zhs:"N首尔塔（南山）",zht:"N首爾塔（南山）",lat:37.5512,lng:126.9882},
+  {g:"seoul",id:"nmk",en:"National Museum of Korea, Yongsan",ko:"국립중앙박물관",ja:"国立中央博物館（龍山）",zhs:"国立中央博物馆（龙山）",zht:"國立中央博物館（龍山）",lat:37.5239,lng:126.9803},
   {g:"seoul",id:"ddp",en:"Dongdaemun (DDP)",ko:"동대문 DDP",ja:"東大門（DDP）",zhs:"东大门（DDP）",zht:"東大門（DDP）",lat:37.5665,lng:127.0092},
   {g:"seoul",id:"hongdae",en:"Hongdae",ko:"홍대",ja:"弘大",zhs:"弘大",zht:"弘大",lat:37.5563,lng:126.9236},
   {g:"seoul",id:"seongsu",en:"Seongsu-dong",ko:"성수동",ja:"聖水洞",zhs:"圣水洞",zht:"聖水洞",lat:37.5446,lng:127.0560},
@@ -473,12 +474,19 @@ const AREAS=[
   {g:"jeju",id:"seongsan",en:"Seongsan Ilchulbong",ko:"성산일출봉",ja:"城山日出峰",zhs:"城山日出峰",zht:"城山日出峰",lat:33.4580,lng:126.9420},
   {g:"jeju",id:"seogwipo",en:"Seogwipo",ko:"서귀포",ja:"西帰浦",zhs:"西归浦",zht:"西歸浦",lat:33.2470,lng:126.5640}
 ];
-const REGIONS={en:{seoul:"Seoul",gyeonggi:"Gyeonggi & Incheon",gangwon:"Gangwon",chungcheong:"Chungcheong",jeolla:"Jeolla",gyeongsang:"Gyeongsang & Busan",jeju:"Jeju",custom:"Searched"},
-  ko:{seoul:"서울",gyeonggi:"경기·인천",gangwon:"강원",chungcheong:"충청",jeolla:"전라",gyeongsang:"경상·부산",jeju:"제주",custom:"검색한 곳"},
-  ja:{seoul:"ソウル",gyeonggi:"京畿・仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚・釜山",jeju:"済州",custom:"検索したスポット"},
-  zhs:{seoul:"首尔",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全罗",gyeongsang:"庆尚·釜山",jeju:"济州",custom:"搜索的地点"},
-  zht:{seoul:"首爾",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚·釜山",jeju:"濟州",custom:"搜尋的地點"}};
+const REGIONS={en:{seoul:"Seoul",gyeonggi:"Gyeonggi & Incheon",gangwon:"Gangwon",chungcheong:"Chungcheong",jeolla:"Jeolla",gyeongsang:"Gyeongsang & Busan",jeju:"Jeju",custom:"Searched",popular:"Popular with foreign visitors"},
+  ko:{seoul:"서울",gyeonggi:"경기·인천",gangwon:"강원",chungcheong:"충청",jeolla:"전라",gyeongsang:"경상·부산",jeju:"제주",custom:"검색한 곳",popular:"외국인 방문 많은 곳"},
+  ja:{seoul:"ソウル",gyeonggi:"京畿・仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚・釜山",jeju:"済州",custom:"検索したスポット",popular:"外国人旅行者に人気"},
+  zhs:{seoul:"首尔",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全罗",gyeongsang:"庆尚·釜山",jeju:"济州",custom:"搜索的地点",popular:"外国游客热门"},
+  zht:{seoul:"首爾",gyeonggi:"京畿·仁川",gangwon:"江原",chungcheong:"忠清",jeolla:"全羅",gyeongsang:"慶尚·釜山",jeju:"濟州",custom:"搜尋的地點",popular:"外國遊客熱門"}};
 let customArea=null;try{customArea=JSON.parse(store.get("custom_area")||"null");}catch(e){}
+/* "Popular with foreign visitors": spots with the most foreign visitors in the government visitor statistics, not
+   already in AREAS (data branch popular/index.json, built monthly by build-popular.mjs). Kept on the phone so a saved
+   choice still works at start-up; refreshed in the background. */
+let POPULAR=[];try{POPULAR=JSON.parse(store.get("popular")||"[]");}catch(e){}
+fetch("https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/popular/index.json?d="+new Date().toISOString().slice(0,10),{cache:"no-cache"})
+  .then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.items))return;const items=d.items.filter(x=>x&&x.id&&isFinite(x.lat)&&isFinite(x.lng));
+    const js=JSON.stringify(items);if(js===JSON.stringify(POPULAR))return;POPULAR=items;store.set("popular",js);if(typeof applyLang==="function"&&$("area"))applyLang();}).catch(()=>{});
 const SERVICE={en:"EngService2",ko:"KorService2",ja:"JpnService2",zhs:"ChsService2",zht:"ChtService2"};
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -490,23 +498,48 @@ let lang=(["en","ko","ja","zhs","zht"].includes(store.get("lang"))?store.get("la
 let areaId=store.get("area")||"hwaseong";
 
 function t(k){return T[lang][k]}
-function findArea(id){if(id==="custom")return customArea;return AREAS.find(x=>x.id===id);}
+function findArea(id){if(id==="custom")return customArea;return AREAS.find(x=>x.id===id)||POPULAR.find(x=>x.id===id);}
 function areaPos(){if(areaId==="gps")return gpsPos;const a=findArea(areaId);return a?{lat:a.lat,lng:a.lng}:null;}
-function areaName(){if(areaId==="gps")return t("areaGps");const a=findArea(areaId);return a?(a[lang]||a.en||a.ko):"";}
+function areaName(){if(areaId==="gps")return t("areaGps");const a=findArea(areaId);return a?(a[lang]||a.en||a.ko||a.name||""):"";}   // a searched place ("custom") only has .name
 function origin(){return gpsPos||areaPos();}
 function areaShort(){const n=String(areaName()||"");return n.split(/[,，(（]/)[0].trim()||n;}
 /* browsing an area: put the chosen place itself first (the KTO entry whose name matches it, else a simple card for the area point) */
-function featureArea(items){
+// The chosen place itself goes first as "selected" — also inside a category (관광지 → 화성행궁) when the results contain it;
+// a stand-in card is only made for "All", where the place must always appear.
+/* FEATURE-MATCH-START — the list item that IS the chosen place (pipeline/check-areas.mjs runs this same code on live data).
+   12/17 checks on all 64 places × ko/en found "국립중앙박물관 어린이박물관" beating "국립중앙박물관", a hanok stay for 불국사, a shop for
+   대구 동성로, a memorial park for "Gangneung". Rules: areas that are a neighbourhood or a city (ZONE_AREAS) never pick a list item —
+   the place pin is shown; never a restaurant, stay or shop; a title is compared as it is without its (…)/[…] notes and as each
+   note ("The 3rd Tunnel (제3땅굴)"); the exact name wins within 1.5 km, otherwise a title that contains the name with at most 2 more letters,
+   only within 300 m; nearer wins inside a tier; no match → the place pin. */
+const ZONE_AREAS=new Set(["insadong","myeongdong","hongdae","seongsu","gangnam","gangneung","sokcho","daejeon","buyeo","yeosu","busan_haeundae","busan_nampo","daegu","jeju_city","seogwipo"]);
+function featureMatch(a,items,keys,norm){
+  if(ZONE_AREAS.has(a.id))return -1;
+  const dist=(la,lo,lb,lob)=>{const r=Math.PI/180,x=Math.sin((lb-la)*r/2)**2+Math.cos(la*r)*Math.cos(lb*r)*Math.sin((lob-lo)*r/2)**2;return 12742000*Math.asin(Math.sqrt(x));};
+  const NOT=new Set(["39","82","32","80","38","79"]),NOTE=/\(([^)]*)\)|（([^）]*)）|\[([^\]]*)\]/g;
+  let best=-1,bk=null;
+  items.forEach((x,i)=>{if(NOT.has(String(x.contenttypeid)))return;
+    const raw=String(x.title||""),vars=[norm(raw.replace(NOTE," "))];for(const m of raw.matchAll(NOTE))vars.push(norm(m[1]||m[2]||m[3]));
+    // not the exact name: only when at most 2 letters differ ("제주해녀박물관" for 해녀박물관, "순천만습지" for 순천만) —
+    // longer differences name a part of the place ("창덕궁 향나무", "전주한옥마을역사관", "순천만 용산전망대")
+    let tier=9;
+    for(const t of vars)if(t.length>=2)for(const k of keys){const r=t===k?0:(t.includes(k)&&t.length-k.length<=2)?1:9;if(r<tier)tier=r;}
+    if(tier===9)return;
+    const d=dist(a.lat,a.lng,+x.mapy,+x.mapx);if(d>=(tier===0?1500:300))return;
+    if(!bk||tier<bk[0]||tier===bk[0]&&d<bk[1]){best=i;bk=[tier,d];}});
+  return best;
+}
+/* FEATURE-MATCH-END */
+function featureArea(items,pseudo=true){
   const a=findArea(areaId);if(!a||areaId==="gps")return items;
   const norm=x=>String(x||"").toLowerCase().replace(/[\s·・.,'’()（）\-]/g,"");
   const keys=[a[lang],a.en,a.ko,a.name].filter(Boolean).map(n=>norm(String(n).split(/[,，(（]/)[0])).filter(k=>k.length>=2);
   // also the last word of "수원 화성행궁" → "화성행궁"
   if(a.ko){const w=String(a.ko).split(/[,，(（]/)[0].trim().split(/\s+/).pop();if(w&&w.length>=3)keys.push(norm(w));}   // "수원 화성행궁" → "화성행궁" (Korean only)
-  let best=-1,bestD=1e9;
-  items.forEach((x,i)=>{const t=norm(x.title);if(!keys.some(k=>t.includes(k)||k.includes(t)&&t.length>=3))return;
-    const d=meters(a.lat,a.lng,+x.mapy,+x.mapx);if(d<1500&&d<bestD){best=i;bestD=d;}});
+  const best=featureMatch(a,items,keys,norm);
   let f;
   if(best>=0){f=items.splice(best,1)[0];}
+  else if(!pseudo)return items;
   else f={title:areaName(),mapx:String(a.lng),mapy:String(a.lat),contenttypeid:lang==="ko"?"12":"76",addr1:""};
   f.__featured=true;return [f].concat(items);}
 function meters(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
@@ -528,6 +561,8 @@ function applyLang(){
     groups[a.g].append(o);
   }
   if(customArea){const og=document.createElement("optgroup");og.label=(REGIONS[lang]||REGIONS.en).custom;const o=el("option",null,customArea.name);o.value="custom";og.append(o);$("area").append(og);}
+  if(POPULAR.length){const og=document.createElement("optgroup");og.label=(REGIONS[lang]||REGIONS.en).popular;
+    for(const p of POPULAR){const o=el("option",null,p[lang]||p.en||p.ko);o.value=p.id;og.append(o);}$("area").append(og);}
   for(const g of Object.keys(REGIONS.en))if(groups[g])$("area").append(groups[g]);
   if(!findArea(areaId)&&areaId!=="gps")areaId="hwaseong";
   $("area").value=areaId==="gps"?lastArea():areaId;
@@ -542,9 +577,9 @@ function renderStatus(){
 }
 function renderChips(){
   $("chips").innerHTML="";const cats=t("cats");if(!(cat in cats))cat="";
-  const order=lang==="ko"?["","12","temple","hike","14","15","39","38","32"]:["","76","temple","hike","78","85","82","79","80"];
+  const order=lang==="ko"?["","12","temple","hike","island","14","15","39","38","32"]:["","76","temple","hike","island","78","85","82","79","80"];
   for(const id of order){const name=cats[id];if(!name)continue;
-    const ic={"76":"🏯","12":"🏯",temple:"🪷",hike:"⛰️","78":"🎨","14":"🎨","85":"🎉","15":"🎉","82":"🍜","39":"🍜","79":"🛍","38":"🛍","80":"🛏","32":"🛏"}[id];
+    const ic={"76":"🏯","12":"🏯",temple:"🪷",hike:"⛰️",island:"🏝","78":"🎨","14":"🎨","85":"🎉","15":"🎉","82":"🍜","39":"🍜","79":"🛍","38":"🛍","80":"🛏","32":"🛏"}[id];
     const b=el("button",null,(ic?ic+" ":"")+name);b.type="button";b.setAttribute("aria-pressed",String(id===cat));
     b.onclick=()=>{cat=id;renderChips();search();};$("chips").append(b);
   }
@@ -666,31 +701,114 @@ async function parseDataGo(res){
   let it=data.response.body&&data.response.body.items&&data.response.body.items.item;
   return !it?[]:Array.isArray(it)?it:[it];
 }
-function tour(op,extra){return dataGo(SERVICE[lang],op,extra);}
+// an item taken from the Korean list on a foreign-language screen (restaurants) is looked up in the Korean service
+const KO_IDS=new Set();
+function tour(op,extra){return dataGo(extra&&extra.contentId&&KO_IDS.has(String(extra.contentId))?"KorService2":SERVICE[lang],op,extra);}
+/* Restaurants on foreign-language screens: KTO has ~14,200 in Korean but only ~400–560 per foreign language, so use the
+   Korean list and show a readable name (data branch food-names/<lang>/<id % 100>.json, built by build-food-names.mjs;
+   until a name is there, a romanization) with the Korean name in brackets. */
+const foodNameCache={};
+async function koFood(params,type){
+  const items=await dataGo("KorService2","locationBasedList2",{...params,contentTypeId:type||"39"});
+  return localizeFood(items);
+}
+async function localizeFood(items){
+  if(lang==="ko")return items;
+  const need=[...new Set(items.map(x=>(+x.contentid)%100))];
+  await Promise.all(need.map(b=>{const k=lang+"/"+b;if(!foodNameCache[k])foodNameCache[k]=fetch("https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/food-names/"+k+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));return foodNameCache[k];}));
+  const out=[];
+  for(const x of items){const ko=decEnt(String(x.title||""));const nm=(await foodNameCache[lang+"/"+((+x.contentid)%100)])[String(x.contentid)]||romanize(ko);
+    KO_IDS.add(String(x.contentid));out.push({...x,title:nm&&nm!==ko?nm+" ("+ko+")":ko,__ko:true});}
+  return out;
+}
+// Revised Romanization of Korean (simplified: no sound-change rules), for names not translated yet
+function romanize(s){
+  const I=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"],
+    V=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"],
+    F=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+  let out="",word="";
+  const flush=()=>{if(word){out+=word.charAt(0).toUpperCase()+word.slice(1);word="";}};
+  for(const ch of String(s||"")){const c=ch.charCodeAt(0)-0xac00;
+    if(c>=0&&c<11172){word+=I[Math.floor(c/588)]+V[Math.floor((c%588)/28)]+F[c%28];}
+    else{flush();out+=ch;}}
+  flush();return out.trim();
+}
+// Search radius: places use 1–20 km; islands and hikes are trips, so they get 10–100 km and "all of Korea" (0).
+// Each kind keeps its own choice; changing it searches again right away.
+const RAD_UI={en:{all:"All Korea",widen:"Widen the radius",none:(r,n,d)=>"Nothing within "+r+". Nearest: "+n+" ("+d+")."},
+ ko:{all:"전국",widen:"반경 넓히기",none:(r,n,d)=>r+" 안에는 없습니다. 가장 가까운 곳: "+n+" ("+d+")"},
+ ja:{all:"韓国全土",widen:"範囲を広げる",none:(r,n,d)=>r+"以内にはありません。最寄り: "+n+"（"+d+"）"},
+ zhs:{all:"全韩国",widen:"扩大范围",none:(r,n,d)=>r+"内没有。最近的: "+n+"（"+d+"）"},
+ zht:{all:"全韓國",widen:"擴大範圍",none:(r,n,d)=>r+"內沒有。最近的: "+n+"（"+d+"）"}};
+const radUi=k=>(RAD_UI[lang]||RAD_UI.en)[k];
+const RAD_SETS={place:{opts:[1000,3000,5000,10000,20000],def:3000},trip:{opts:[10000,30000,50000,100000,0],def:30000}};
+const radKind=()=>cat==="island"?"island":cat==="hike"?"hike":"place";
+let radShown="";
+function syncRadius(){
+  const k=radKind(),set=RAD_SETS[k==="place"?"place":"trip"],sel=$("radius");
+  const def=k==="island"?100000:set.def;
+  let v=store.get("radius:"+k);if(v===null||v===undefined||!set.opts.includes(+v))v=def;
+  if(radShown!==k+lang){sel.innerHTML="";for(const o of set.opts){const op=document.createElement("option");op.value=String(o);op.textContent=o?(o/1000)+" km":radUi("all");sel.append(op);}radShown=k+lang;}
+  sel.value=String(v);return +v;
+}
+function radLabel(r){return r?(r/1000)+" km":radUi("all");}
+// "nothing within the radius" line with the nearest one and a button to widen
+function radNone(r,name,d){
+  const box=el("div","meta hikefar",radUi("none")(radLabel(r),name,fmtD(d))+" ");
+  const set=RAD_SETS.trip.opts,next=set[set.indexOf(r)+1];
+  if(next!==undefined){const b=el("button","ghost small",radUi("widen"));b.type="button";b.onclick=()=>{store.set("radius:"+radKind(),String(next));search();};box.append(b);}
+  return box;
+}
+$("radius").addEventListener("change",()=>{store.set("radius:"+radKind(),$("radius").value);search();});
 async function search(){
-  for(const n of document.querySelectorAll(".hikefar"))n.remove();
+  for(const n of document.querySelectorAll(".hikefar,.islguides"))n.remove();
+  {const n=$("areaYou");if(n){n.textContent="";n.hidden=true;}}
+  syncRadius();
   show("apimsg","");
   renderCourseCard();
   if(cat==="hike"){const pos=areaPos()||gpsPos;searchHikes(pos);return;}
+  if(cat==="island"){searchIslands(areaPos()||gpsPos);return;}
   if(!SERVER.tour&&!localKey("key")){show("apimsg",t("needKey"));$("keybox").open=true;return;}
   const pos=areaPos();if(!pos){show("apimsg",t("needPos"));return;}
   $("count").textContent=t("loading");$("list").innerHTML="";$("search").disabled=true;
   const extra={numOfRows:"30",pageNo:"1",arrange:"E",mapX:String(pos.lng),mapY:String(pos.lat),radius:$("radius").value};
   const temple=cat==="temple";
-  if(temple){extra.contentTypeId=lang==="ko"?"12":"76";extra.numOfRows="200";}
+  if(temple){extra.contentTypeId=lang==="ko"?"12":"76";extra.numOfRows="500";}
   else if(cat)extra.contentTypeId=cat;
   try{
     const pickKind=!cat?"":String(cat)===String(t("food"))?"food":(cat==="12"||cat==="76")?"sight":null;
-    const [res,picks]=await Promise.all([tour("locationBasedList2",extra).then(v=>({v}),e=>({e})),pickKind!==null?loadPicks().then(ps=>ps.filter(p=>!pickKind||pickKinds(p).includes(pickKind))):Promise.resolve([])]);
+    // foreign screens: the (much larger) Korean restaurant / lodging list (KTO: 14,207 vs ~400–560 restaurants, 3,166 vs ~150–430 stays)
+    const koType=lang==="ko"?null:String(cat)===String(t("food"))?"39":String(cat)==="80"?"32":null,koList=!!koType;
+    const [res,picks]=await Promise.all([(koList?koFood(extra,koType):tour("locationBasedList2",extra)).then(v=>({v}),e=>({e})),pickKind!==null?loadPicks().then(ps=>ps.filter(p=>!pickKind||pickKinds(p).includes(pickKind))):Promise.resolve([])]);
     const near=pickItems(picks,pos,+$("radius").value);
     if(res.e&&!near.length)throw res.e;
     let items=res.v||[];
     // KTO's location search misses many places outside central Seoul (e.g. Sokcho: 2 hits within 3 km, while the
     // city's area list has 257). When it returns few, add the area list of the same city and measure distances here.
-    if(!res.e&&items.length<15){try{items=await withAreaList(items,pos,+$("radius").value,extra.contentTypeId);}catch(e){}}
+    if(!res.e&&items.length<15&&!koList){try{items=await withAreaList(items,pos,+$("radius").value,extra.contentTypeId);}catch(e){}}
+    // "All" on foreign screens: KTO's foreign lists have few restaurants and stays (en 560 vs ko 14,207), so the same
+    // search in English and Korean gave different places. Use the Korean restaurant and lodging lists here too,
+    // merged by distance, nearest 30 — like the Korean screen.
+    if(!cat&&lang!=="ko"&&!res.e){
+      const [f,st]=await Promise.all([koFood(extra,"39").catch(()=>[]),koFood(extra,"32").catch(()=>[])]);
+      if(f.length||st.length){
+        items=items.filter(x=>!["82","80"].includes(String(x.contenttypeid)))
+          .concat(f.length?await openOnly(f):[],st)
+          .sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0)).slice(0,+extra.numOfRows);
+      }
+    }
+    // Korean "All": the same closed-restaurant check as the food list, so both languages leave out the same places
+    if(!cat&&lang==="ko"&&items.some(x=>String(x.contenttypeid)==="39")){
+      const food=items.filter(x=>String(x.contenttypeid)==="39"),ok=new Set((await openOnly(food)).map(x=>String(x.contentid)));
+      items=items.filter(x=>String(x.contenttypeid)!=="39"||ok.has(String(x.contentid)));
+    }
+    // drop closed restaurants — Korean screen too (12/15–12/17 only foreign screens were checked: 신가객잔, Jay)
+    if(String(cat)===String(t("food"))&&items.length)items=await openOnly(items);
+    if(String(cat)===String(t("food"))){const bn=await loadBn();items=withBn(bn,items,pos,+$("radius").value,(res.v||[]).length>=+extra.numOfRows);}
+    if(VOTE_TYPES.has(String(cat)))items=await withVotes(items);
     if(temple)items=items.filter(isTemple);
     for(const x of items){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}
-    lastItems=mergePicks(near,items);if(!cat&&areaId!=="gps")lastItems=featureArea(lastItems);renderList(lastItems);
+    lastItems=mergePicks(near,items);if(areaId!=="gps")lastItems=featureArea(lastItems,!cat);renderList(lastItems);
   }
   catch(e){$("count").textContent="";show("apimsg",e&&e.api?t("apiErr")(e.api):t("netErr"));}
   finally{$("search").disabled=false;}
@@ -715,15 +833,18 @@ async function withAreaList(items,pos,radiusM,typeId){
   }
   return out.sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0)).slice(0,60);
 }
-/* Temples: KTO classification (old cat3 A02010800 / new lclsSystm) when present, otherwise the name */
+/* Temples: KTO classification first — new lclsSystm HS0301 (Buddhist temples) or old cat3 A02010800.
+   Confucian shrines and academies (궐리사 HS010900, 화령전 HS010100) are not temples. Name only when KTO gives no class.
+   (Korean titles carry the city in brackets — "반야사(수원)" — so the name test looks at the part before the brackets.) */
 function isTemple(it){
-  const codes=[it.cat3,it.lclsSystm3,it.lclsSystm2].filter(Boolean).join(" ");
-  if(/A02010800/.test(codes))return true;
+  if(/^HS0301/.test(it.lclsSystm3||"")||/A02010800/.test(it.cat3||""))return true;
+  if(it.lclsSystm3||it.cat3)return false;
   const ttl=it.title||"";
   if(/\btemple\b|hermitage/i.test(ttl))return true;
   if(/[寺庵]/.test(ttl))return true;
-  const ko=(ttl.match(/\(([^)]*[\uac00-\ud7a3][^)]*)\)\s*$/)||[,ttl])[1].trim();
-  return /(사|암|사찰|선원)(\s*\([^)]*\))?$/.test(ko)&&!/(회사|대사관|공사|기념사|신문사|출판사|여행사|검사|조사)$/.test(ko);
+  const inBr=(ttl.match(/\(([^)]*[가-힣][^)]*)\)\s*$/)||[])[1];
+  const ko=(inBr&&/[a-z]/i.test(ttl.replace(/\(.*\)/,""))?inBr:ttl.replace(/\s*\([^)]*\)\s*$/,"")).trim();
+  return /(사|암|사찰|선원)$/.test(ko)&&!/(회사|대사관|공사|기념사|신문사|출판사|여행사|검사|조사|궐리사|서원사)$/.test(ko);
 }
 /* Hand-off to map apps. Google Maps opens by plain https link (app if installed, else browser).
    NAVER Map has only an app link: on Android use an intent with a browser fallback, elsewhere try the app and fall back after 1.5 s. */
@@ -745,7 +866,7 @@ function handoffRow(getO,d,name){
   return row;}
 function kakaoLink(it){return "https://map.kakao.com/link/map/"+encodeURIComponent(it.title||"")+","+it.mapy+","+it.mapx;}
 /* No photo in the list item: show a type icon, then (when the card scrolls into view) try KTO's extra photos (detailImage2). */
-const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d="M6.5 9.5v8M10.5 9.5v8M13.5 9.5v8M17.5 9.5v8"/><path d="M4 20h16"/>',
+const TYPE_IC={island:'<path d="M3 18.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M6.5 15.5c1.5-2.5 4-3.5 7-3.5s5.5 1 7 3.5"/><path d="M12.5 12c-.3-3 .2-5.5 1.5-7.5"/><path d="M14 4.5c-2-.8-4-.3-5 1.2M14 4.5c1.8-.9 3.8-.4 4.8 1.1"/>',sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d="M6.5 9.5v8M10.5 9.5v8M13.5 9.5v8M17.5 9.5v8"/><path d="M4 20h16"/>',
  culture:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a3.5 3.5 0 0 0 3.5-3.5c0-5.2-3.8-9.5-8.5-9.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/>',
  festival:'<path d="M4 20l5-13 8 8z"/><path d="M14 4.5l.5 2M18.5 6l-1.5 1.5M19.5 10.5l-2 .5"/>',
  food:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 4.5v3.5M12 3.5v4.5M15 4.5v3.5"/>',
@@ -755,10 +876,10 @@ const TYPE_IC={sight:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 9.5h14"/><path d=
  mountain:'<path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/>',
  pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'};
 const TYPE_OF={12:"sight",76:"sight",25:"sight",14:"culture",78:"culture",15:"festival",85:"festival",39:"food",82:"food",38:"shop",79:"shop",32:"stay",80:"stay",28:"sport",75:"sport"};
-function typeIcon(it){const k=it.pick?"food":(it.lclsSystm3==="NA010100"||it.cat3==="A01010400")?"mountain":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
+function typeIcon(it){const k=(it.pick||it.bn)?"food":(it.__guide||isIsland(it))?"island":(it.lclsSystm3==="NA010100"||it.cat3==="A01010400")?"mountain":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
 const extraImg={};
 function moreImage(it){
-  const id=String(it.contentid||"");if(!id||id.startsWith("pick:"))return Promise.resolve("");
+  const id=String(it.contentid||"");if(!id||/^(pick|bn):/.test(id))return Promise.resolve("");
   const k=lang+":"+id;
   if(!(k in extraImg)){let c=null;try{c=sessionStorage.getItem("xi:"+k);}catch(e){}
     extraImg[k]=c!==null?Promise.resolve(c):tour("detailImage2",{contentId:id,imageYN:"Y",numOfRows:"3",pageNo:"1"})
@@ -778,6 +899,85 @@ function pickItems(picks,pos,radius){
   return picks.filter(p=>isFinite(p.lat)&&isFinite(p.lng)).map(p=>({pick:p,contentid:"pick:"+p.id,title:pickTxt(p.name),addr1:p.address||"",firstimage:p.image||"",
     mapy:p.lat,mapx:p.lng,dist:String(meters(pos.lat,pos.lng,p.lat,p.lng))})).filter(x=>+x.dist<=radius);
 }
+/* 백년가게 (government list of 30+-year shops; data branch bn/index.json, built monthly by build-baeknyeon.mjs):
+   a KTO restaurant on the list gets a badge; listed shops KTO doesn't have join the list as their own rows — distance order, never ranked higher */
+const BN_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/bn/index.json";
+let bnReq=null;
+function loadBn(){if(!bnReq)bnReq=fetch(BN_URL+"?d="+new Date().toISOString().slice(0,10),{cache:"no-cache"}).then(r=>r.ok?r.json():{items:[]})
+  .then(d=>{const items=Array.isArray(d.items)?d.items:[];const byKto={};for(const x of items)if(x.kto)byKto[x.kto]=x;return {items,byKto};}).catch(()=>({items:[],byKto:{}}));return bnReq;}
+const bnName=x=>{const ko=x.n&&x.n.ko||"";if(lang==="ko")return ko;const nm=x.n&&x.n[lang]||romanize(ko);return nm&&nm!==ko?nm+" ("+ko+")":ko;};
+const bnCat=x=>x.c?(x.c[lang]||x.c.ko||""):"";
+/* mark KTO rows on the list, then add listed shops KTO lacks (within the radius, and not beyond the last KTO row when KTO's page was full) */
+function withBn(bn,items,pos,radius,full){
+  for(const it of items){const x=bn.byKto[String(it.contentid)];if(x)it.bnInfo=x;}
+  const far=full&&items.length?Math.max(...items.map(x=>parseFloat(x.dist)||0)):Infinity;
+  const add=bn.items.filter(x=>!x.kto).map(x=>({bn:x,bnInfo:x,contentid:"bn:"+x.id,contenttypeid:"39",title:bnName(x),addr1:x.a||"",mapy:x.lat,mapx:x.lng,
+    dist:String(meters(pos.lat,pos.lng,x.lat,x.lng))})).filter(x=>+x.dist<=Math.min(radius,far));
+  return add.length?items.concat(add).sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0)):items;
+}
+/* 👍/👎 from visitors (server: netlify/lib/votes.mjs). Restaurants and stays only; a visitor can vote only when near the place.
+   Counts show once a place has ≥ 5 votes; places visitors marked closed (≥ 3) are left out. Never changes the order. */
+const VOTE_TYPES=new Set(["39","82","32","80"]);
+const votable=it=>!!it&&!it.course&&(!!it.pick||!!it.bn||VOTE_TYPES.has(String(it.contenttypeid)));
+const voteCache={};
+async function withVotes(items){
+  const ids=items.filter(votable).map(x=>String(x.contentid)).filter(id=>!(id in voteCache)).slice(0,60);
+  if(ids.length){try{const j=await fetch("/api/votes?ids="+encodeURIComponent(ids.join(",")),{signal:AbortSignal.timeout(3000)}).then(r=>r.ok?r.json():{v:{}});
+    for(const id of ids)voteCache[id]=(j.v||{})[id]||null;}catch(e){}}
+  return items.filter(x=>{const v=voteCache[String(x.contentid)];if(v)x.__votes=v;return !(v&&v.gone);});
+}
+const voteLine=v=>v&&isFinite(v.u)?"👍 "+v.u+(v.d?" · 👎 "+v.d:""):"";
+function deviceId(){let v=store.get("vid");if(!v){v=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""));store.set("vid",v);}return v;}
+const VOTE_NEAR=200;
+function voteCheck(pos){
+  const it=current,box=$("votebox");
+  if(!box||!votable(it)||!pos||box.dataset.for===String(it.contentid))return;
+  if(meters(pos.lat,pos.lng,+it.mapy,+it.mapx)>VOTE_NEAR)return;
+  box.dataset.for=String(it.contentid);box.hidden=false;drawVote(it,box);
+}
+function drawVote(it,box,msg){
+  const id=String(it.contentid),mine=store.get("vote:"+id)||"";
+  box.innerHTML="";box.append(el("div","vq",t("voteQ")));
+  const row=el("div","vrow");
+  const up=el("button","small"+(mine==="up"?" on":""),"👍");up.type="button";up.setAttribute("aria-label","👍");
+  const dn=el("button","small"+(mine.startsWith("down")?" on":""),"👎");dn.type="button";dn.setAttribute("aria-label","👎");
+  up.onclick=()=>sendVote(it,box,"up","");
+  dn.onclick=()=>{const why=el("div","vrow why");why.append(el("span","meta",t("voteWhy")));
+    for(const [r,k] of [["bad","voteBad"],["closed","voteClosed"],["wrong","voteWrong"]]){const b=el("button","ghost small",t(k));b.type="button";b.onclick=()=>sendVote(it,box,"down",r);why.append(b);}
+    box.querySelector(".why")?.remove();box.append(why);};
+  row.append(up,dn);box.append(row);
+  if(msg)box.append(el("div","meta",msg));else if(mine)box.append(el("div","meta",t("voteChange")));
+}
+/* thank-you effect: 👍 → a big heart pops and small hearts float up and fade (~1 s); 👎 → the button just bounces.
+   Off with "reduce motion" (the words still show). */
+const HEART_P="M12 21.2s-7.6-4.7-10.1-9.5C.2 8.2 2.1 4.3 5.8 4c2.3-.2 3.8 1.1 4.7 2.5.6.9 2.4.9 3 0 .9-1.4 2.4-2.7 4.7-2.5 3.7.3 5.6 4.2 3.9 7.7-2.5 4.8-10.1 9.5-10.1 9.5z";
+const heartSvg=sz=>'<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+HEART_P+'" fill="#72243E" transform="translate(0 1.2)"/><path d="'+HEART_P+'" fill="#D4537E"/><path d="M5.9 5.6c-2.4.3-3.6 2.9-2.5 5.2.6 1.2 1.6 2.4 2.7 3.4-.4-2.7.3-6 3.2-7.6-.9-.7-2-1.1-3.4-1z" fill="#ED93B1"/><ellipse cx="7" cy="8" rx="1.6" ry="1.1" fill="#fff" opacity=".9" transform="rotate(-30 7 8)"/><circle cx="9.3" cy="6.6" r=".55" fill="#fff" opacity=".8"/></svg>';
+function voteFx(v,rect,btn){
+  if(v==="up"){try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!rect)return;
+  if(v!=="up"){if(btn){btn.classList.remove("vpop");void btn.offsetWidth;btn.classList.add("vpop");}return;}
+  const x=rect.left+rect.width/2,y=rect.top;
+  const add=(sz,anim,vars,ms)=>{const e=el("span","vheart");e.innerHTML=heartSvg(sz);e.style.left=(x-sz/2)+"px";e.style.top=(y-(sz>50?70:6))+"px";
+    for(const k in vars)e.style.setProperty(k,vars[k]);e.style.animation=anim;document.body.append(e);setTimeout(()=>e.remove(),ms);};
+  add(60,"vbig 1.1s cubic-bezier(.2,.8,.3,1) forwards",{},1150);
+  for(let i=0;i<9;i++)setTimeout(()=>add(Math.round(24+Math.random()*16),"vfly "+(1+Math.random()*.4).toFixed(2)+"s ease-out forwards",
+    {"--dx":Math.round(Math.random()*150-75)+"px","--dy":Math.round(-90-Math.random()*90)+"px","--s":(0.8+Math.random()*.5).toFixed(2),"--rot":Math.round(Math.random()*50-25)+"deg"},1500),i*60);
+}
+async function sendVote(it,box,v,r){
+  const id=String(it.contentid);
+  if(!gpsPos){drawVote(it,box,t("voteFar"));return;}
+  for(const b of box.querySelectorAll("button"))b.disabled=true;
+  try{
+    const res=await fetch("/api/vote",{method:"POST",headers:{"content-type":"application/json"},signal:AbortSignal.timeout(8000),
+      body:JSON.stringify({id,v,r,vid:deviceId(),at:[gpsPos.lat,gpsPos.lng],p:[+it.mapy,+it.mapx]})});
+    if(res.status===403){drawVote(it,box,t("voteFar"));return;}
+    if(!res.ok)throw 0;
+    store.set("vote:"+id,v+(r?":"+r:""));delete voteCache[id];
+    const btn=box.querySelectorAll(".vrow button")[v==="up"?0:1];const rect=btn&&btn.getBoundingClientRect();
+    drawVote(it,box,t(v==="up"?"voteThanks":"voteThanksDown"));
+    voteFx(v,rect,box.querySelectorAll(".vrow button")[v==="up"?0:1]);
+  }catch(e){drawVote(it,box,t("voteErr"));}
+}
 const normName=x=>String(x||"").replace(/\s|\(.*?\)/g,"").toLowerCase();
 /* a pick can be both, e.g. a café that is also a sight: kind "food" (default), "sight" or ["food","sight"] */
 const pickKinds=p=>[].concat(p.kind||"food");
@@ -786,10 +986,23 @@ function mergePicks(near,items){
   const taken=new Set();for(const x of near)for(const k of Object.values(x.pick.name||{}))taken.add(normName(k));
   return near.concat(items.filter(it=>!taken.has(normName(it.title)))).sort((a,b)=>(parseFloat(a.dist)||0)-(parseFloat(b.dist)||0));
 }
-function fillYouDist(){if(!gpsPos)return;for(const s of document.querySelectorAll("#list .you")){const d=meters(gpsPos.lat,gpsPos.lng,+s.dataset.lat,+s.dataset.lng);if(isFinite(d))s.textContent=t("youDist")(fmtD(d));}}
+function fillYouDist(){areaYouLine();if(!gpsPos)return;for(const s of document.querySelectorAll("#list .you")){const d=meters(gpsPos.lat,gpsPos.lng,+s.dataset.lat,+s.dataset.lng);if(isFinite(d))s.textContent=t("youDist")(fmtD(d));}}
+/* Browsing around a chosen place: under the count, how far that place is from you ("Everland · 23.4 km from you").
+   Not when the chosen place's own card is already in the list with that distance. */
+function areaYouLine(){
+  let n=$("areaYou");if(!n){n=el("div","meta");n.id="areaYou";$("count").after(n);}
+  const ap=areaId!=="gps"?areaPos():null;
+  if(!ap||!gpsPos||document.querySelector("#list li.featured")||!$("list").children.length){n.textContent="";n.hidden=true;return;}
+  const d=meters(gpsPos.lat,gpsPos.lng,ap.lat,ap.lng);
+  n.textContent="📍 "+t("areaFromYou")(areaShort()||t("odiiHereWord"),fmtD(d));n.hidden=false;
+}
 function renderList(items){
   setTimeout(()=>{fillYouDist();if(!gpsPos&&areaId!=="gps"&&watchId===null&&hasConsent()&&navigator.geolocation&&window.isSecureContext)$("gps").click();},0);
   $("list").innerHTML="";$("count").textContent=items.length?t("found")(items.length):t("none");
+  // KTO sometimes pins several different spots on one address point (e.g. Seojangdae on Haenggung's gate address):
+  // for those, the map button searches the name instead of trusting the point
+  const at={};for(const x of items){const k=(+x.mapy).toFixed(5)+","+(+x.mapx).toFixed(5);(at[k]=at[k]||new Set()).add(x.title);}
+  const shared=x=>{const k=(+x.mapy).toFixed(5)+","+(+x.mapx).toFixed(5);return at[k]&&at[k].size>1&&!isEvent(x);};
   for(const it of items){
     const li=el("li");
     const info=el("div","info");
@@ -799,17 +1012,54 @@ function renderList(items){
     const dl=el("div","dl");
     if(it.__featured){li.classList.add("featured");dl.append(el("span","badge sel",t("selected")));
       const you=el("span","you");you.dataset.lat=it.mapy;you.dataset.lng=it.mapx;dl.append(you);}
-    else if(!isNaN(m2))dl.append(el("span","d",areaId==="gps"?fmtD(m2):t("fromPlace")(areaShort(),fmtD(m2))));
+    else if(!isNaN(m2))dl.append(el("span","d",areaId==="gps"?fmtD(m2):areaShort()?t("fromPlace")(areaShort(),fmtD(m2)):t("areaDist")(fmtD(m2))));
     if(dl.childNodes.length)info.append(dl);
-    const tt=el("div","t");if(it.pick)tt.append(el("span","badge","★ "+t("pick")));tt.append(document.createTextNode(it.title||""));
+    const tt=el("div","t");if(it.pick)tt.append(el("span","badge","★ "+t("pick")));if(it.bnInfo)tt.append(el("span","badge bn",t("bnBadge")));tt.append(document.createTextNode(it.title||""));
     info.insertBefore(tt,info.firstChild);info.append(addr);
     if(it.pick){const pm=[pickTxt(it.pick.menu),pickTxt(it.pick.text)].filter(Boolean).join(" · ");if(pm)info.append(el("div","pm",pm));}
+    if(it.bn&&bnCat(it.bn))info.append(el("div","pm",bnCat(it.bn)));
+    if(voteLine(it.__votes))info.append(el("div","pm votes",voteLine(it.__votes)));
     const acts=el("div","acts");
     const g=el("button","small",t("guide"));g.type="button";g.onclick=()=>openGuide(it);
-    const m=el("a","btn ghost small",t("map"));m.href=kakaoLink(it);m.target="_blank";m.rel="noopener";
+    const m=el("a","btn ghost small",t("map"));m.href=it.bn?"https://place.map.kakao.com/"+it.bn.id:shared(it)?"https://map.kakao.com/link/search/"+encodeURIComponent(it.title||""):kakaoLink(it);m.target="_blank";m.rel="noopener";
+    if(shared(it))it.__approx=true;
     acts.append(g,m);info.append(acts);
     li.append(img(it,"thumb"),info);$("list").append(li);
+    if(isEvent(it))eventBadge(it,li,tt);
   }
+}
+/* 12/17: card buttons on one line. With large phone text (Android Chrome follows the system font size) guide + map + save
+   no longer fit: then "Map" becomes a 📍 button (same link, its name kept for screen readers) and the save button stays
+   on the row. Checked whenever a list changes and when the screen size changes. */
+function fitActs(){
+  for(const a of document.querySelectorAll("ol.places>li>.acts")){
+    const m=a.querySelector("a.btn.ghost");if(!m)continue;
+    if(!m.dataset.full)m.dataset.full=m.textContent;
+    if(a.classList.contains("tight")){a.classList.remove("tight");m.textContent=m.dataset.full;m.removeAttribute("aria-label");}
+    const cut=a.scrollWidth>a.clientWidth+1||[...a.children].some(c=>!c.classList.contains("savebtn")&&c.scrollWidth>c.clientWidth+1);   // buttons shrink, so look for cut text too
+    if(cut){a.classList.add("tight");m.setAttribute("aria-label",m.dataset.full);m.textContent="📍";}
+  }
+}
+let fitReq=0;const fitSoon=()=>{if(!fitReq)fitReq=requestAnimationFrame(()=>{fitReq=0;fitActs();});};
+new MutationObserver(ms=>{if(ms.some(m=>!(m.target.closest&&m.target.closest(".acts"))))fitSoon();}).observe(document.documentElement,{childList:true,subtree:true});   // own text swaps don't re-trigger
+addEventListener("resize",fitSoon);
+/* Festivals / events: a tourist can't go to one that has ended — show its dates and status, dim ended ones */
+const isEvent=x=>String(x.contenttypeid)==="15"||String(x.contenttypeid)==="85";
+const evCache={};
+function kstToday(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,"");}
+async function eventBadge(it,li,tt){
+  try{
+    const id=String(it.contentid);
+    if(!evCache[id])evCache[id]=tour("detailIntro2",{contentId:id,contentTypeId:String(it.contenttypeid)}).then(r=>r[0]||{}).catch(()=>({}));
+    const d=await evCache[id];const sd=String(d.eventstartdate||""),ed=String(d.eventenddate||sd);
+    if(sd.length!==8)return;
+    const md=x=>(+x.slice(4,6))+"."+(+x.slice(6));const today=kstToday();
+    let cls,txt;
+    if(ed<today){cls="ended";txt=t("evEnded")+" "+md(ed);li.classList.add("evended");}
+    else if(sd>today){cls="soon";txt=t("evSoon")+" "+md(sd)+"–"+md(ed);}
+    else{cls="now";txt=t("evNow")+" ~"+md(ed);}
+    tt.prepend(el("span","badge ev "+cls,txt));
+  }catch(e){}
 }
 
 /* ---------- Guide ---------- */
@@ -817,12 +1067,29 @@ function step(n,title){
   const s=el("div","step");const h=el("div","step-head");h.append(el("span","num",String(n).padStart(2,"0")),el("h3",null,title));
   const body=el("div");s.append(h,body);return {s,body};
 }
+/* Representative point (server: Kakao Map). KTO often pins a sight at its street address — Haenggung ~390 m east of the
+   palace — so routes, the map pin, food and audio use the main gate / Kakao's point when the server finds a better one. */
+const FIX_TYPES=new Set(["12","14","28","38","76","78","75","79"]);
+function placeFix(it){
+  if(!SERVER.kakao||it.pick||it.__fixTried||!FIX_TYPES.has(String(it.contenttypeid)))return Promise.resolve(null);
+  it.__fixTried=true;
+  const ko=(String(it.title||"").match(/[\(（]([^()（）]*[가-힣][^()（）]*)[\)）]/)||[])[1]||(/[가-힣]/.test(it.title||"")?it.title:"");
+  if(!ko)return Promise.resolve(null);
+  const k="fix:"+it.contentid;try{const c=sessionStorage.getItem(k);if(c)return Promise.resolve(JSON.parse(c));}catch(e){}
+  return fetch("/api/place?name="+encodeURIComponent(ko)+"&lat="+it.mapy+"&lng="+it.mapx).then(r=>r.ok?r.json():null)
+    .then(j=>{const v=j&&j.lat?j:null;try{sessionStorage.setItem(k,JSON.stringify(v));}catch(e){}return v;}).catch(()=>null);
+}
 function openGuide(it){
   stopSpeaking();activeCourse=null;
+  if(!it.__fixTried)placeFix(it).then(r=>{if(!r||current!==it)return;
+    it.__ktoLat=it.mapy;it.__ktoLng=it.mapx;it.mapy=String(r.lat);it.mapx=String(r.lng);it.__fixed=r;it.__approx=false;openGuide(it);});
   current=it;const g=$("guide");g.innerHTML="";g.hidden=false;
   if(it.firstimage)g.append(img({firstimage:it.firstimage},"hero"));
   else moreImage(it).then(u=>{if(!u||current!==it)return;const h=img({firstimage:u},"hero");g.prepend(h);});
   g.append(el("h2",null,it.title||""),el("div","meta",[it.addr1,it.addr2].filter(Boolean).join(" ")));
+  if(it.bnInfo)g.append(el("div","meta bnwhat","🏮 "+t("bnWhat")));
+  if(it.__fixed)g.append(el("div","meta",it.__fixed.kind==="gate"?t("fixGate")(it.__fixed.name):t("fixKakao")(it.__fixed.off)));
+  if(it.__approx){const n=el("div","msg","📍 "+t("approx")+" ");const a=el("a",null,"Kakao Map ↗");a.href="https://map.kakao.com/link/search/"+encodeURIComponent(it.title||"");a.target="_blank";a.rel="noopener";n.append(a);g.append(n);}
   let o=origin();
   const fromLine=el("div","meta",t("from")+": "+(gpsPos?t("fromGps"):t("fromArea")(areaName())));g.append(fromLine);
   const distLine=el("div","meta distline");g.append(distLine);
@@ -835,6 +1102,7 @@ function openGuide(it){
   const ab=el("button","ghost small",t("whole"));ab.type="button";ab.onclick=()=>{setFollow(false);fitAll();};
   const mn=el("span","meta");mn.id="mapnote";tools.append(fb,ab,mn);g.append(tools);
   const arr=el("div","arrived");arr.id="arrived";arr.hidden=true;g.append(arr);
+  const vb=el("div","votebox");vb.id="votebox";vb.hidden=true;g.append(vb);if(gpsPos)voteCheck(gpsPos);
 
   const s1=step(1,t("s1"));const b1=el("button",null,t("s1btn"));b1.type="button";s1.body.append(b1);
   const r1=el("div");s1.body.append(r1);b1.onclick=()=>{b1.disabled=true;loadTransit(it,o,r1).finally(()=>b1.disabled=false);};
@@ -887,8 +1155,13 @@ async function loadFood(it,box){
   const lat=+it.mapy,lng=+it.mapx;
   const [picks,tourRes]=await Promise.all([
     loadPicks().then(ps=>ps.filter(p=>pickKinds(p).includes("food"))),
-    tour("locationBasedList2",{numOfRows:"5",pageNo:"1",arrange:"E",mapX:String(it.mapx),mapY:String(it.mapy),radius:"1000",contentTypeId:String(t("food"))}).then(v=>({v}),e=>({e}))
+    (lang==="ko"?tour("locationBasedList2",{numOfRows:"12",pageNo:"1",arrange:"E",mapX:String(it.mapx),mapY:String(it.mapy),radius:"1000",contentTypeId:String(t("food"))})
+      :koFood({numOfRows:"12",pageNo:"1",arrange:"E",mapX:String(it.mapx),mapY:String(it.mapy),radius:"1000"})).then(v=>({v}),e=>({e}))
   ]);
+  // closed restaurants: KTO keeps them for a long time — drop the ones on our hide list and the ones Kakao Map no longer has there
+  if(tourRes.v)tourRes.v=await openOnly(tourRes.v);
+  if(tourRes.v){const bn=await loadBn();tourRes.v=withBn(bn,tourRes.v,{lat,lng},1000,tourRes.v.length>=12).filter(f=>String(f.contentid)!==String(it.contentid));}
+  if(tourRes.v)tourRes.v=await withVotes(tourRes.v);
   const self=it.pick&&it.pick.id;
   const near=picks.filter(p=>p.id!==self&&isFinite(p.lat)&&isFinite(p.lng)).map(p=>({p,d:meters(lat,lng,p.lat,p.lng)}))
     .filter(x=>x.d<=PICK_M).sort((a,b)=>a.d-b.d).slice(0,5);
@@ -913,11 +1186,34 @@ async function loadFood(it,box){
       if(menu||txt)wrap.append(el("span","pm",[menu,txt].filter(Boolean).join(" · ")));
       li.append(wrap,el("span","dist",fmtD(r.d)));ul.append(li);
     }else{const f=r.f;
-      const li=el("li");const a=el("a",null,f.title);a.href=kakaoLink(f);a.target="_blank";a.rel="noopener";
-      li.append(a,el("span","dist",fmtD(r.d)));ul.append(li);
+      const li=el("li",f.bnInfo?"pick":null);const a=el("a",null,f.title);a.href=f.bn?"https://place.map.kakao.com/"+f.bn.id:kakaoLink(f);a.target="_blank";a.rel="noopener";
+      if(f.bnInfo){const wrap=el("span","pk");wrap.append(el("span","badge bn",t("bnBadge")),a);if(f.bn&&bnCat(f.bn))wrap.append(el("span","pm",bnCat(f.bn)));li.append(wrap);}else li.append(a);
+      if(voteLine(f.__votes))(li.querySelector(".pk")||li).append(el("span","pm",voteLine(f.__votes)));
+      li.append(el("span","dist",fmtD(r.d)));ul.append(li);
     }
   }
   box.append(ul);
+  // "report a closed / wrong place" → mail with the names and KTO ids shown here (they go on the hide list)
+  const shown=rows.filter(r=>r.f).map(r=>r.f.title+" #"+r.f.contentid).join("\n");
+  if(shown){const rp=el("a","note",t("foodReport"));rp.href="mailto:ktrip.help@gmail.com?subject="+encodeURIComponent("[K-Trip] "+t("foodReport"))+"&body="+encodeURIComponent(t("foodReportBody")+"\n\n"+shown);box.append(rp);}
+}
+// hide list (data branch hide/food.json: {"ids":["<KTO contentid>",…]}) + Kakao open-check via /api/alive
+let foodHideReq=null;
+function foodHide(){if(!foodHideReq)foodHideReq=fetch("https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/hide/food.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>new Set((j.ids||[]).map(String))).catch(()=>new Set());return foodHideReq;}
+const aliveCache={};
+async function openOnly(items){
+  const hide=await foodHide();let xs=items.filter(f=>!hide.has(String(f.contentid)));
+  if(!SERVER.kakao||!xs.length)return xs;
+  const nameKo=f=>{const m=String(f.title||"").match(/[\(（]([^()（）]*[가-힣][^()（）]*)[\)）]\s*$/);return m?m[1]:f.title;};
+  const ask=xs.filter(f=>!(f.contentid in aliveCache));
+  // the server checks at most 15 a request: ask in groups of 15 (rows 16–30 used to come back "unknown" and stayed)
+  const groups=[];for(let i=0;i<ask.length;i+=15)groups.push(ask.slice(i,i+15));
+  await Promise.all(groups.map(async g=>{try{
+    const q=JSON.stringify(g.map(f=>[nameKo(f),+f.mapy,+f.mapx]));
+    const j=await fetch("/api/alive?q="+encodeURIComponent(q),{signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():{r:[]});
+    g.forEach((f,i)=>{const v=(j.r||[])[i];if(v&&v!=="unknown")aliveCache[f.contentid]=v;});   // "unknown" is asked again next time
+  }catch(e){}}));
+  return xs.filter(f=>aliveCache[f.contentid]!=="gone");
 }
 /* ---------- Hiking (data branch hikes/index.json, built by pipeline/build-hikes.mjs) ---------- */
 const HIKES_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/hikes/index.json";
@@ -967,12 +1263,13 @@ async function searchHikes(pos){
   const rows=ms.map(m=>({m,d:pos?meters(pos.lat,pos.lng,m.station.lat,m.station.lng):null})).sort((a,b)=>pos?a.d-b.d:0);
   for(const n of document.querySelectorAll(".hikefar"))n.remove();
   // the subway hike guides are for the Seoul area; far from it, show the mountains KTO lists near here instead
-  if(pos&&rows.length&&rows[0].d>60000&&!searchHikes.showSeoul){
+  const R=+$("radius").value,inR=pos&&R?rows.filter(r=>r.d<=R):rows;
+  if(pos&&rows.length&&rows[0].d>60000&&!searchHikes.showSeoul&&!inR.length){
     let items=[];
     try{
       const typeId=lang==="ko"?"12":"76";
       items=await tour("locationBasedList2",{mapX:String(pos.lng),mapY:String(pos.lat),radius:"20000",contentTypeId:typeId,numOfRows:"200",pageNo:"1",arrange:"E"});
-      try{items=await withAreaList(items,pos,20000,typeId);}catch(e){}
+      try{items=await withAreaList(items,pos,R||100000,typeId);}catch(e){}
       // KTO's mountain class: new system lclsSystm3 NA010100 (자연 > 산), old system cat3 A01010400
       const isMt=x=>x.lclsSystm3==="NA010100"||x.cat3==="A01010400";
       items=items.filter(isMt);
@@ -986,8 +1283,10 @@ async function searchHikes(pos){
     $("list").before(note);note.append(" ",more);
     return;
   }
-  lastItems=null;$("list").innerHTML="";$("count").textContent=hk("count")(rows.length);
-  for(const {m,d} of rows){
+  const list=searchHikes.showSeoul?rows:inR;
+  lastItems=null;$("list").innerHTML="";$("count").textContent=list.length?hk("count")(list.length):"";
+  if(!list.length&&rows.length)$("list").before(radNone(R,L10(rows[0].m.name),rows[0].d));
+  for(const {m,d} of list){
     const li=el("li");const info=el("div","info");
     const tt=el("div","t",L10(m.name));
     const meta=[m.heightM?m.heightM+" m":"",hk("diff")[m.difficulty],L10(m.time)].filter(Boolean).join(" · ");
@@ -1066,51 +1365,270 @@ async function openHike(m){
   setFollow(false);fitAll();
 }
 
+
+/* ---------- Islands (A: KTO's island class near here · B: hand-written island trip guides, data branch islands/index.json) ---------- */
+const ISLANDS_URL="https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/islands/index.json";
+const IK_ALL={
+ en:{others:"Island trip guides farther away",badge:"Guide",nearN:(n,all,r)=>(r?n+(n===1?" island":" islands")+" within "+r:"Nearest "+n+" of "+all+" islands in Korea")+" · official tourist info · nearest first",head:"Island trip guides",headNote:"Getting there, ferry or bridge, last boat and stories",guide:"Island guide",near:n=>n+(n===1?" island":" islands")+" within 30 km · official tourist info · nearest first",noNear:"No islands listed within 30 km of here.",none:"Could not load the island guides. Check your connection.",
+  eyebrow:"Island trip",s1:"Get to the port",s1b:"Get to the ticket office",s2:"Crossing",s2b:"Walk over the bridges",s3:"On the island",s4:"Food near the port",
+  ferry:m=>"Ferry about "+m+" min",passport:"Bring your passport — ID is checked to buy a ticket and to board.",book:"Booking / timetable",
+  last:(x,h)=>"Last boat about "+x+" (this season) — "+h+" left.",lastLate:x=>"The last boat is about "+x+". You may not get back today: check before you go.",lastDep:(x,h)=>"Last sailing from the port about "+x+" (this season) — "+h+" left.",lastDepGone:x=>"Today's last sailing (about "+x+") has gone. Plan for another day.",lastShut:x=>"Closes about "+x+" (this season), last entry an hour before.",hm:(h,m)=>(h?h+" h ":"")+m+" min",away:d=>d+" away"},
+ ko:{others:"더 먼 곳의 섬 여행 안내",badge:"안내",nearN:(n,all,r)=>(r?r+" 안의 섬 "+n+"곳":"전국 섬 "+all+"곳 중 가까운 "+n+"곳")+" · 관광공사 정보 · 가까운 순",head:"섬 여행 안내",headNote:"가는 길, 배·다리, 막배, 이야기",guide:"섬 안내",near:n=>"30km 안의 섬 "+n+"곳 · 관광공사 정보 · 가까운 순",noNear:"30km 안에 등록된 섬이 없습니다.",none:"섬 안내를 불러오지 못했습니다. 연결을 확인하세요.",
+  eyebrow:"섬 여행",s1:"항구까지 가기",s1b:"매표소까지 가기",s2:"바다 건너기",s2b:"다리 건너기",s3:"섬에서",s4:"항구 주변 음식점",
+  ferry:m=>"배로 약 "+m+"분",passport:"신분증(외국인은 여권)을 꼭 챙기세요 — 표를 살 때와 배에 탈 때 확인합니다.",book:"예약·시간표",
+  last:(x,h)=>"막배 약 "+x+" (현재 계절) — "+h+" 남음",lastLate:x=>"막배는 약 "+x+"입니다. 오늘 돌아오기 어려울 수 있으니 출발 전 확인하세요.",lastDep:(x,h)=>"항구 출발 마지막 배 약 "+x+" (현재 계절) — "+h+" 남음",lastDepGone:x=>"오늘 마지막 배(약 "+x+")는 이미 떠났습니다. 다른 날로 계획하세요.",lastShut:x=>"운영 종료 약 "+x+" (현재 계절), 입장은 1시간 전까지",hm:(h,m)=>(h?h+"시간 ":"")+m+"분",away:d=>"여기서 "+d},
+ ja:{others:"もっと遠くの島旅ガイド",badge:"ガイド",nearN:(n,all,r)=>(r?r+"以内の島 "+n+"か所":"韓国の島 "+all+"か所のうち近い "+n+"か所")+"・観光公社の情報・近い順",head:"島旅ガイド",headNote:"行き方、船・橋、最終便、ストーリー",guide:"島ガイド",near:n=>"30km以内の島 "+n+"か所・観光公社の情報・近い順",noNear:"30km以内に登録された島はありません。",none:"島ガイドを読み込めませんでした。接続を確認してください。",
+  eyebrow:"島旅",s1:"港まで",s1b:"チケット売り場まで",s2:"海を渡る",s2b:"橋を歩いて渡る",s3:"島で",s4:"港の近くの食事",
+  ferry:m=>"船で約"+m+"分",passport:"パスポートを必ず持参 — 乗船券の購入時と乗船時に確認されます。",book:"予約・時刻表",
+  last:(x,h)=>"最終便 約"+x+"（今の季節）— 残り"+h,lastLate:x=>"最終便は約"+x+"です。今日中に戻れないかもしれません。出発前に確認してください。",lastDep:(x,h)=>"港発の最終便 約"+x+"（今の季節）— 残り"+h,lastDepGone:x=>"今日の最終便（約"+x+"）は出発済みです。別の日に計画してください。",lastShut:x=>"営業終了 約"+x+"（今の季節）、入場は1時間前まで",hm:(h,m)=>(h?h+"時間":"")+m+"分",away:d=>"ここから"+d},
+ zhs:{others:"更远的海岛旅行指南",badge:"指南",nearN:(n,all,r)=>(r?r+"内的海岛 "+n+" 个":"全韩国 "+all+" 个海岛中最近的 "+n+" 个")+" · 韩国观光公社信息 · 由近到远",head:"海岛旅行指南",headNote:"交通、船或桥、末班船、故事",guide:"海岛指南",near:n=>"30公里内的海岛 "+n+" 个 · 韩国观光公社信息 · 由近到远",noNear:"30公里内没有登记的海岛。",none:"无法加载海岛指南，请检查网络。",
+  eyebrow:"海岛旅行",s1:"前往码头",s1b:"前往售票处",s2:"渡海",s2b:"步行过桥",s3:"在岛上",s4:"码头附近美食",
+  ferry:m=>"乘船约 "+m+" 分钟",passport:"请务必携带护照 — 购票和登船时都要查验证件。",book:"预订 / 时刻表",
+  last:(x,h)=>"末班船约 "+x+"（当前季节）— 还剩 "+h,lastLate:x=>"末班船约 "+x+"，今天可能来不及返回，出发前请确认。",lastDep:(x,h)=>"码头末班出发约 "+x+"（当前季节）— 还剩 "+h,lastDepGone:x=>"今天的末班船（约 "+x+"）已开出，请改天安排。",lastShut:x=>"约 "+x+" 关闭（当前季节），关闭前 1 小时停止入场",hm:(h,m)=>(h?h+" 小时 ":"")+m+" 分钟",away:d=>"距此 "+d},
+ zht:{others:"更遠的島嶼旅行指南",badge:"指南",nearN:(n,all,r)=>(r?r+"內的島嶼 "+n+" 個":"全韓國 "+all+" 個島嶼中最近的 "+n+" 個")+" · 韓國觀光公社資訊 · 由近到遠",head:"島嶼旅行指南",headNote:"交通、船或橋、末班船、故事",guide:"島嶼指南",near:n=>"30公里內的島嶼 "+n+" 個 · 韓國觀光公社資訊 · 由近到遠",noNear:"30公里內沒有登記的島嶼。",none:"無法載入島嶼指南，請檢查網路。",
+  eyebrow:"島嶼旅行",s1:"前往碼頭",s1b:"前往售票處",s2:"渡海",s2b:"步行過橋",s3:"在島上",s4:"碼頭附近美食",
+  ferry:m=>"搭船約 "+m+" 分鐘",passport:"請務必攜帶護照 — 購票和登船時都會查驗證件。",book:"預訂 / 時刻表",
+  last:(x,h)=>"末班船約 "+x+"（目前季節）— 還剩 "+h,lastLate:x=>"末班船約 "+x+"，今天可能來不及返回，出發前請確認。",lastDep:(x,h)=>"碼頭末班出發約 "+x+"（目前季節）— 還剩 "+h,lastDepGone:x=>"今天的末班船（約 "+x+"）已開出，請改天安排。",lastShut:x=>"約 "+x+" 關閉（目前季節），關閉前 1 小時停止入場",hm:(h,m)=>(h?h+" 小時 ":"")+m+" 分鐘",away:d=>"距此 "+d}};
+const ik=k=>(IK_ALL[lang]||IK_ALL.en)[k];
+let islandsReq=null;
+function loadIslands(){if(!islandsReq)islandsReq=fetch(ISLANDS_URL+"?d="+new Date().toISOString().slice(0,10),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>d&&Array.isArray(d.islands)?d.islands:null).catch(()=>{islandsReq=null;return null;});return islandsReq;}
+const isIsland=x=>x.lclsSystm3==="NA020500"||x.cat3==="A01011300";
+// the guide whose island this KTO item is (KTO's point for the island within 2.5 km of the guide's island centre)
+function guideFor(it,gs){if(!gs||!it||it.__guide)return null;const la=+it.mapy,lo=+it.mapx;
+  // by name (KTO sometimes pins an island at its ferry port, e.g. Biyangdo at Hallim) within 20 km, else by position
+  const nm=String(it.title||"").replace(/\s/g,"").toLowerCase();
+  const keys=s=>[...(s.kto||[]),String((s.name&&s.name.en)||"").replace(/\(.*?\)|island|botania/gi,"").replace(/\s/g,"").toLowerCase()].filter(k=>k.length>=2);
+  return gs.find(s=>keys(s).some(k=>nm.includes(k))&&meters(la,lo,s.island.lat,s.island.lng)<20000)
+    ||gs.find(s=>meters(la,lo,s.island.lat,s.island.lng)<2500)||null;}
+// all islands KTO lists, nationwide (≈270 in Korean, ≈230 in English), loaded once per language
+const islandsAll={};
+function loadKtoIslands(){const k=lang;if(!islandsAll[k])islandsAll[k]=tour("areaBasedList2",{lclsSystm1:"NA",lclsSystm2:"NA02",lclsSystm3:"NA020500",numOfRows:"1000",pageNo:"1",arrange:"A"})
+  .then(xs=>{for(const x of xs){if(x.title)x.title=decEnt(x.title);if(x.addr1)x.addr1=decEnt(x.addr1);}return xs.filter(x=>+x.mapy&&+x.mapx);}).catch(e=>{delete islandsAll[k];throw e;});return islandsAll[k];}
+const ISL_SHOW=40;
+async function searchIslands(pos){
+  $("count").textContent=t("loading");$("list").innerHTML="";lastItems=null;
+  for(const n of document.querySelectorAll(".islguides"))n.remove();
+  const gReq=loadIslands();
+  let all=[],err=null;
+  if(SERVER.tour||localKey("key")){try{all=await loadKtoIslands();}catch(e){err=e;}}
+  const gs=await gReq;
+  if(cat!=="island")return;
+  // nearest islands from the whole country, in distance order; a hand-written guide whose island KTO doesn't list
+  // is slotted in at its own distance (never moved up)
+  const rows=all.map(x=>({...x,dist:pos?String(meters(pos.lat,pos.lng,+x.mapy,+x.mapx)):""}));
+  const extra=[];
+  for(const s of gs||[])if(!rows.some(x=>guideFor(x,[s])))extra.push({title:L10(s.name),addr1:L10(s.region),mapy:s.island.lat,mapx:s.island.lng,
+    dist:pos?String(meters(pos.lat,pos.lng,s.island.lat,s.island.lng)):"",__guide:s});
+  let items=rows.concat(extra);
+  if(pos)items.sort((a,b)=>+a.dist-+b.dist);
+  const total=items.length,R=+$("radius").value;
+  const nearest=items[0];
+  if(pos&&R)items=items.filter(x=>+x.dist<=R);
+  items=items.slice(0,ISL_SHOW);
+  lastItems=items;renderList(items);
+  $("count").textContent=items.length?ik("nearN")(items.length,total,pos&&R?radLabel(R):null):"";
+  if(pos&&!items.length&&nearest)$("list").before(radNone(R,nearest.title,+nearest.dist));
+  if(err&&!items.length)show("apimsg",err&&err.api?t("apiErr")(err.api):t("netErr"));
+  const shown=new Set();
+  [...$("list").children].forEach((li,i)=>{const it=items[i];const s=it.__guide||guideFor(it,gs);if(!s)return;shown.add(s.id);
+    li.classList.add("hasguide");
+    const tt=li.querySelector(".info .t");if(tt)tt.prepend(el("span","badge gd",ik("badge")));
+    const b=el("button","small",ik("guide"));b.type="button";b.onclick=()=>openIsland(s);
+    const acts=li.querySelector(".acts");if(!acts)return;
+    if(it.__guide)acts.innerHTML="";   // no KTO record behind it: the island guide is the guide
+    acts.prepend(b);});
+  // the other island guides (farther away), as a short line at the end — the list above stays in distance order
+  const rest=(gs||[]).filter(s=>!shown.has(s.id)).map(s=>({s,d:pos?meters(pos.lat,pos.lng,s.island.lat,s.island.lng):0})).sort((a,b)=>a.d-b.d);
+  if(!gs){const box=el("div","islguides");box.append(el("div","meta",ik("none")));$("list").after(box);return;}
+  if(rest.length){const box=el("div","islguides");box.append(el("div","t",ik("others")),el("div","meta",ik("headNote")));
+    const row=el("div","row");
+    for(const {s,d} of rest){const b=el("button","ghost small",L10(s.name)+(pos?" · "+fmtD(d):""));b.type="button";b.onclick=()=>openIsland(s);row.append(b);}
+    box.append(row);$("list").after(box);}
+}
+// this season's closing time ("HH:MM", Korea time) for the month now
+function closeToday(c){const m=+new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul",month:"numeric"});const r=(c.close||[]).find(x=>x.months.includes(m));return r?r.time:null;}
+function minsUntilKst(hhmmStr){const [h,mi]=hhmmStr.split(":").map(Number);const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));return h*60+mi-(now.getHours()*60+now.getMinutes());}
+async function openIsland(s){
+  stopSpeaking();activeCourse=null;
+  const g=$("guide");g.innerHTML="";g.hidden=false;
+  const it={course:{id:"island-"+s.id},contentid:"island:"+s.id,title:L10(s.name),mapy:s.port.lat,mapx:s.port.lng};
+  current=it;const c=s.cross,ferry=s.type==="ferry";
+  g.append(el("div","eyebrow",ik("eyebrow")),el("h2",null,L10(s.name)),el("div","meta",L10(s.region)),
+    el("div","meta",ferry?"⛴ "+ik("ferry")(c.min):"🌉 "+L10(c.walk)));
+  if(s.intro)g.append(el("p","overview",L10(s.intro)));
+  // last boat / closing gauge for this season
+  const ct=closeToday(c);
+  if(ct){const left=minsUntilKst(ct);
+    const kind=c.closeKind||(ferry?"back":"entry"),hm=left>0?ik("hm")(Math.floor(left/60),left%60):"";
+    const txt=kind==="entry"?ik("lastShut")(ct):kind==="depart"?(left>0?ik("lastDep")(ct,hm):ik("lastDepGone")(ct)):(left>0?ik("last")(ct,hm):ik("lastLate")(ct));
+    g.append(el("div",kind!=="entry"&&left<150?"msg":"meta",(ferry?"⛴ ":"🕔 ")+txt));}
+  const mapBox=el("div");mapBox.id="map";g.append(mapBox);
+  const tools=el("div","maptools");
+  const fb=el("button","small",t("followOn"));fb.type="button";fb.id="followBtn";
+  fb.onclick=()=>{if(!gpsPos&&watchId===null)$("gps").click();setFollow(!follow);if(follow&&gpsPos&&map){if(engine==="naver"){map.setCenter(N([gpsPos.lat,gpsPos.lng]));if(map.getZoom()<17)map.setZoom(17);}else map.setView([gpsPos.lat,gpsPos.lng],Math.max(map.getZoom(),17));}};
+  const ab=el("button","ghost small",t("whole"));ab.type="button";ab.onclick=()=>{setFollow(false);fitAll();};
+  const mn=el("span","meta");mn.id="mapnote";tools.append(fb,ab,mn);g.append(tools);
+  // 1. to the port / ticket office, from where you are now
+  const st={title:L10(s.port.label),mapy:s.port.lat,mapx:s.port.lng};
+  const s1=step(1,c.step1?L10(c.step1):ferry?ik("s1"):ik("s1b"));s1.body.append(el("div","t",(ferry?"⛴ ":"🎫 ")+L10(s.port.label)));
+  const fromLine=el("div","meta");s1.body.append(fromLine);
+  const setFrom=()=>{fromLine.textContent=t("from")+": "+(gpsPos?t("fromGps"):areaPos()?t("fromArea")(areaName()):"—");};setFrom();
+  const r1=el("div");const b1=el("button",null,t("s1btn"));b1.type="button";s1.body.append(b1);
+  b1.onclick=async()=>{b1.disabled=true;try{const o=await freshOrigin();setFrom();if(!o){show("gpsmsg",t("needPos"));return;}await loadTransit(st,o,r1);}finally{b1.disabled=false;}};
+  s1.body.append(r1,handoffRow(async()=>{const o=await freshOrigin();setFrom();return o;},{lat:+st.mapy,lng:+st.mapx},st.title));
+  // 2. the crossing: ferry facts, ID, booking, last boat
+  const s2=step(2,c.step2?L10(c.step2):ferry?ik("s2"):ik("s2b"));
+  if(ferry){s2.body.append(el("div","t","⛴ "+[ik("ferry")(c.min),c.every?L10(c.every):""].filter(Boolean).join(" · ")));
+    s2.body.append(el("div","msg","🛂 "+ik("passport")));}
+  else s2.body.append(el("div","t","🌉 "+L10(c.walk)));
+  s2.body.append(el("div","meta","💳 "+L10(c.fare)),el("p",null,L10(c.how)),el("p","meta",L10(c.closeNote)));
+  if(c.book){const a=el("a","btn ghost small",ik("book")+" ↗");a.href=c.book.url;a.target="_blank";a.rel="noopener";a.title=L10(c.book.label);s2.body.append(a);}
+  // 3. points on the island
+  const s3=step(3,ik("s3"));for(const p of s.points)s3.body.append(hikeStop(p,true));
+  // 4. food near the port, nearest first
+  const s4=step(4,ik("s4"));const r4=el("div","loading",t("loading"));s4.body.append(r4);
+  g.append(s1.s,s2.s,s3.s,s4.s);
+  if(s.sources&&s.sources.length)g.append(srcList(s.sources));
+  g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  loadFood({mapy:s.port.lat,mapx:s.port.lng},r4);
+  if(watchId===null&&hasConsent()&&navigator.geolocation&&window.isSecureContext)$("gps").click();
+  await initMap(it,{lat:s.port.lat,lng:s.port.lng},{noDest:true});
+  if(current!==it||!map)return;
+  clearRoute();for(const x of courseMarkers){try{engine==="naver"?x.setMap(null):x.remove();}catch(e){}}courseMarkers=[];
+  routePts=[[s.port.lat,s.port.lng]];
+  courseMarkers.push(addNum([s.port.lat,s.port.lng],ferry?"⛴":"🎫",false));
+  for(const p of s.points){courseMarkers.push(addNum([p.lat,p.lng],p.n,false));routePts.push([p.lat,p.lng]);}
+  setFollow(false);fitAll();
+}
+
 /* ---------- Odii audio guide (KTO) ---------- */
 const ODII_LANG={en:"en",ko:"ko",ja:"jp",zhs:"en",zht:"en"};  // Odii has ko / en / jp only
 function odii(op,extra,code){return dataGo("Odii",op,{langCode:code||ODII_LANG[lang],...extra});}
-const ODII_RADIUS=120;
+// Audio guide (KTO Odii). A tourist who opens "Hwaseong Haenggung" wants the palace's own stories first, not whatever
+// story sits nearest to KTO's map point (often the street address). So: look 1 km around, split into
+// (1) stories about THIS place — Odii's spot name matches the place name — in Odii's own order, then
+// (2) nearby stories within 300 m, nearest first, each with its distance. Nothing for this place → say so plainly.
+const ODII_RADIUS=1000,ODII_NEAR=300,ODII_NEAR_SHOW=3,ODII_HERE_SHOW=6,ODII_SITE=165;
+// name keys for matching a place to Odii spots: "Hwaseong Haenggung Palace (화성행궁)" → hwaseonghaenggungpalace, hwaseonghaenggung, 화성행궁…
+const GENERIC=/^(palace|temple|island|park|museum|market|street|village|beach|mountain|fortress|hall|gate|tower|shrine|the|of|and)$/i;
+const nameKeys=x=>{const s0=String(x||"");const ks=new Set();
+  for(const m of s0.matchAll(/[\(（\[]([^\)）\]]+)[\)）\]]/g))ks.add(m[1].replace(/\s+/g,"").toLowerCase());
+  const raw=s0.replace(/\(.*?\)|\[.*?\]|（.*?）/g," ").trim();const w=raw.split(/\s+/).filter(Boolean);
+  ks.add(w.join("").toLowerCase());ks.add(w.filter(x=>!GENERIC.test(x)).join("").toLowerCase());
+  if(w.length>1&&/[가-힣]/.test(w[w.length-1]))ks.add(w[w.length-1]);
+  return [...ks].filter(k=>k.length>=(/[가-힣]/.test(k)?3:5));};
+// pre-translated Korean Odii stories (data branch odii-tr/<lang>/<tid % 200>.json, built by build-odii-tr.mjs)
+const ODII_TR={ja:1,zhs:1,zht:1};
+const ODII_TR_NOTE={ja:"韓国観光公社（Odii）の韓国語解説を自動翻訳し、スマートフォンの音声で読み上げます。",zhs:"由韩国观光公社（Odii）韩文讲解自动翻译，并用手机语音朗读。",zht:"由韓國觀光公社（Odii）韓文解說自動翻譯，並以手機語音朗讀。"};
+const odiiTrCache={};
+async function odiiTranslated(items){
+  const out=[];const need=[...new Set((items||[]).map(a=>(+a.tid)%200))];
+  await Promise.all(need.map(b=>{const k=lang+"/"+b;if(!odiiTrCache[k])odiiTrCache[k]=fetch("https://raw.githubusercontent.com/jay70park-cyber/trip-companion/data/odii-tr/"+k+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));return odiiTrCache[k];}));
+  for(const a of items||[]){const tr=(await odiiTrCache[lang+"/"+((+a.tid)%200)])[String(a.stid)];
+    if(tr)out.push({...a,title:tr.t,audioTitle:tr.a,script:tr.s,audioUrl:"",koTitle:a.title,koAudioTitle:a.audioTitle});}
+  return out;
+}
+function odiiIsHere(a,it){const ks=nameKeys(it.title);const tt=[a.title,a.audioTitle,a.koTitle,a.koAudioTitle].map(x=>String(x||"").replace(/\s+/g,"").toLowerCase());
+  return ks.some(k=>tt.some(v=>v&&(v.includes(k)||(v.length>=4&&k.includes(v)))));}
+// One row per spot: Odii often has several different recordings about one spot (光化門 / 光化門、朝鮮の歴史 / 光化門、近代の歴史).
+// Show one (with a recording, the plainest title) and fold the others under "N more about <spot>".
+function spotKey(a){let x=String(a.title||a.audioTitle||"").replace(/[\(（][^)）]*[\)）]/g," ");
+  x=x.split(/[、,，:：;；]|\s[-–—·]\s/)[0];
+  if(lang!=="ko")x=x.replace(/[가-힣]+/g," ");
+  return x.replace(/\s+/g,"").toLowerCase()||String(a.stid);}
+function groupSpots(list,get){const out=[],at=new Map();
+  for(const e of list){const a=get(e),k=spotKey(a);
+    if(at.has(k)){out[at.get(k)].more.push(e);continue;}at.set(k,out.length);out.push({rep:e,more:[]});}
+  for(const g of out){const all=[g.rep,...g.more];const score=e=>{const a=get(e);return (a.audioUrl?0:1e4)+String(a.audioTitle||a.title||"").length;};
+    all.sort((x,y)=>score(x)-score(y));g.rep=all[0];g.more=all.slice(1);}
+  return out;}
+function spotRows(ul,groups,get,dist,limit,fellBack){
+  groups.forEach((g,i)=>{const li=odiiItem(get(g.rep),fellBack,dist(g.rep));if(i>=limit)li.hidden=true;ul.append(li);
+    if(g.more.length){const sub=el("ul","odii sub");sub.hidden=true;for(const e of g.more)sub.append(odiiItem(get(e),fellBack,null));
+      const mb=el("button","ghost small",t("odiiSpotMore")(g.more.length));mb.type="button";
+      mb.onclick=()=>{sub.hidden=!sub.hidden;mb.textContent=sub.hidden?t("odiiSpotMore")(g.more.length):t("odiiSpotLess");};
+      li.append(mb,sub);}});
+  return groups.length;}
+function odiiItem(a,fellBack,dist){
+  const li=el("li");const head=el("div","odii-head");const ttl=a.audioTitle||a.title||"";
+  head.append(el("b",null,ttl));
+  const secs=parseInt(a.playTime,10);if(secs>0)head.append(el("span","meta",Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0")));
+  li.append(head);
+  const spot=a.title&&a.title!==ttl&&(lang==="ko"||!/[가-힣]/.test(a.title))?a.title+" · ":"";
+  if(dist!=null)li.append(el("div","meta","📍 "+spot+t("odiiAway")(odiiFrom,fmtD(dist))));
+  if(a.audioUrl){
+    const au=document.createElement("audio");au.controls=true;au.preload="none";au.src=String(a.audioUrl).replace(/^http:/,"https:");
+    au.addEventListener("play",()=>{stopSpeaking();document.querySelectorAll("audio").forEach(x=>{if(x!==au)x.pause();});});
+    li.append(au);
+  }
+  const txt=a.script?decEnt(String(a.script).replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"")).trim():"";
+  if(!a.audioUrl){
+    // no recording from Odii: read the script with the phone's voice (same player as the walking courses)
+    if(txt&&!fellBack&&"speechSynthesis" in window){
+      li.append(el("div","meta",t("phoneVoice")));
+      const lb=el("button","primary small",t("listen"));lb.type="button";
+      const s={name:{[lang]:ttl},text:{[lang]:txt.replace(/\n+/g," ")}};
+      lb.onclick=()=>toggleSpeak(s,lb);li.append(lb);
+    }else li.append(el("div","meta",t("textOnly")));
+  }
+  if(txt){const d=document.createElement("details");d.append(el("summary",null,t("script")));
+    for(const para of txt.split(/\n+/)){if(para.trim())d.append(el("p",null,para.trim()));}li.append(d);}
+  return li;
+}
+// distances in "Nearby stories" are from the place itself (named, not "here", which reads as "from you")
+let odiiFrom="";
 async function loadOdii(it,box){
+  odiiFrom=String(it.title||"").replace(/\s*[\(（][^)）]*[\)）]\s*$/,"").trim()||t("odiiHereWord");
   try{
-    const params={mapX:String(it.mapx),mapY:String(it.mapy),radius:String(ODII_RADIUS),numOfRows:"10",pageNo:"1"};
-    const code=ODII_LANG[lang];let items=null,fellBack=code==="en"&&lang!=="en";
-    try{items=await odii("storyLocationBasedList",params);}catch(e){if(code==="en")throw e;}
-    if((!items||!items.length)&&code!=="en"){items=await odii("storyLocationBasedList",params,"en");fellBack=true;}
+    const params={mapX:String(it.mapx),mapY:String(it.mapy),radius:String(ODII_RADIUS),numOfRows:"300",pageNo:"1"};
+    // KTO's point is often the street address (Haenggung's is ~390 m east of the palace), so a story whose spot name
+    // matches the place becomes the anchor; every story within the site around it is "this place", in Odii's tour order
+    const split=items0=>{const here=[],near=[];
+      // Odii lists the same story under several themes (경복궁의 정문 is in two tours with the same recording):
+      // keep one per story — same stid, same recording or same script — preferring the one with a recording
+      const seen=new Map(),items=[];
+      for(const a of items0||[]){const sc=String(a.script||"").replace(/\s+/g,"").slice(0,200);
+        const keys=["s:"+a.stid,a.audioUrl?"u:"+String(a.audioUrl).split("/").pop():"",sc.length>40?"t:"+sc:""].filter(Boolean);
+        const dup=keys.map(k=>seen.get(k)).find(x=>x!==undefined);
+        if(dup!==undefined){if(!items[dup].audioUrl&&a.audioUrl)items[dup]=a;continue;}
+        keys.forEach(k=>seen.set(k,items.length));items.push(a);}const pos=a=>({lat:+(a.mapY||a.mapy),lng:+(a.mapX||a.mapx)});
+      const named=(items||[]).filter(a=>odiiIsHere(a,it));
+      const anchor=named.length?pos(named[0]):null;const ref=anchor||{lat:+it.mapy,lng:+it.mapx};
+      for(const a of items||[]){const p=pos(a);
+        if(named.includes(a)||(anchor&&meters(anchor.lat,anchor.lng,p.lat,p.lng)<=ODII_SITE))here.push(a);
+        else{const d=meters(ref.lat,ref.lng,p.lat,p.lng);if(isFinite(d)&&d<=ODII_NEAR)near.push({a,d});}}
+      here.sort((x,y)=>(named.includes(y)-named.includes(x))||(+x.tid-+y.tid)||(+x.stid-+y.stid));
+      near.sort((x,y)=>x.d-y.d);return {here,near};};
+    let fellBack=false,res={here:[],near:[]},translated=false;
+    const native=lang==="en"?"en":lang==="ko"?"ko":lang==="ja"?"jp":null;   // Odii languages: ko / en / jp
+    if(native){try{res=split(await odii("storyLocationBasedList",params,native));}catch(e){if(native!=="jp")throw e;}}
+    // Japanese / Chinese: Odii has (almost) nothing, so use the Korean stories with our pre-made translations
+    if(!res.here.length&&ODII_TR[lang]){try{const tr=split(await odiiTranslated(await odii("storyLocationBasedList",params,"ko")));
+      if(tr.here.length||tr.near.length){res=tr;fellBack=false;translated=true;}}catch(e){}}
+    if(!res.here.length&&!translated&&lang!=="en"){const en=split(await odii("storyLocationBasedList",params,"en"));
+      if(en.here.length||!res.near.length){res=en;fellBack=true;}}
     box.className="";box.innerHTML="";
-    if(!items.length){box.append(el("div","meta",t("audioNone")));return;}
+    if(!res.here.length&&!res.near.length){box.append(el("div","meta",t("odiiNoHere")));return;}
     if(fellBack&&t("audioEnNote"))box.append(el("div","meta",t("audioEnNote")));
-    const ul=el("ul","odii");
-    for(const a of items){
-      const li=el("li");
-      const head=el("div","odii-head");
-      const ttl=a.audioTitle||a.title||"";
-      head.append(el("b",null,ttl));
-      const secs=parseInt(a.playTime,10);
-      if(secs>0)head.append(el("span","meta",Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0")));
-      li.append(head);
-      if(a.audioUrl){
-        const au=document.createElement("audio");au.controls=true;au.preload="none";au.src=String(a.audioUrl).replace(/^http:/,"https:");
-        au.addEventListener("play",()=>{document.querySelectorAll("audio").forEach(x=>{if(x!==au)x.pause();});});
-        li.append(au);
-      }
-      const txt=a.script?decEnt(String(a.script).replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"")).trim():"";
-      if(!a.audioUrl){
-        // no recording from Odii: read the script with the phone's voice (same player as the walking courses)
-        if(txt&&!fellBack&&"speechSynthesis" in window){
-          li.append(el("div","meta",t("phoneVoice")));
-          const lb=el("button","primary small",t("listen"));lb.type="button";
-          const s={name:{[lang]:ttl},text:{[lang]:txt.replace(/\n+/g," ")}};
-          lb.onclick=()=>toggleSpeak(s,lb);li.append(lb);
-        }else li.append(el("div","meta",t("textOnly")));
-      }
-      if(a.script){
-        const d=document.createElement("details");d.append(el("summary",null,t("script")));
-        for(const para of txt.split(/\n+/)){if(para.trim())d.append(el("p",null,para.trim()));}
-        li.append(d);
-      }
-      ul.append(li);
+    if(translated)box.append(el("div","meta",ODII_TR_NOTE[lang]));
+    if(res.here.length){
+      box.append(el("div","odii-sec",t("odiiHere")));
+      const ul=el("ul","odii");const hg=groupSpots(res.here,a=>a);
+      // a nearby story about a spot that is already here (光化門、近代の歴史 recorded a little further off) joins that spot
+      const hk=new Map(hg.map(g=>[spotKey(g.rep),g]));res.near=res.near.filter(e=>{const g=hk.get(spotKey(e.a));if(g){g.more.push(e.a);return false;}return true;});
+      spotRows(ul,hg,a=>a,()=>null,ODII_HERE_SHOW,fellBack);box.append(ul);
+      if(hg.length>ODII_HERE_SHOW){const mb=el("button","ghost small",t("odiiHereMore")(hg.length-ODII_HERE_SHOW));mb.type="button";
+        mb.onclick=()=>{ul.querySelectorAll(":scope>li[hidden]").forEach(x=>x.hidden=false);mb.remove();};box.append(mb);}
+    }else box.append(el("div","meta",t("odiiNoHere")));
+    if(res.near.length){
+      box.append(el("div","odii-sec",t("odiiNear")));
+      const ul=el("ul","odii near");
+      const ng=groupSpots(res.near,e=>e.a);spotRows(ul,ng,e=>e.a,e=>e.d,ODII_NEAR_SHOW,fellBack);
+      box.append(ul);
+      if(ng.length>ODII_NEAR_SHOW){const mb=el("button","ghost small",t("odiiMore")(ng.length-ODII_NEAR_SHOW));mb.type="button";
+        mb.onclick=()=>{ul.querySelectorAll(":scope>li[hidden]").forEach(x=>x.hidden=false);mb.remove();};box.append(mb);}
     }
-    box.append(ul,el("div","note",t("odiiCredit")));
+    box.append(el("div","note",t("odiiCredit")));
   }catch(e){box.className="msg";box.textContent=e&&e.api?t("apiErr")(e.api):t("netErr");}
 }
 /* A pick that KTO also lists: find the KTO entry in the current language (nearest within 60 m of KTO's own point) */
@@ -1121,6 +1639,11 @@ async function ktoTwin(p){
   return hit||null;
 }
 async function loadOverview(it,box){
+  if(it.bn){box.className="overview";box.innerHTML="";const x=it.bn;
+    if(bnCat(x))box.append(el("p",null,bnCat(x)));
+    if(x.tel){const p=el("p");const a=el("a",null,"☎ "+x.tel);a.href="tel:"+x.tel.replace(/[^0-9+]/g,"");p.append(a);box.append(p);}
+    const p=el("p");const a=el("a",null,"Kakao Map ↗");a.href="https://place.map.kakao.com/"+x.id;a.target="_blank";a.rel="noopener";p.append(a);box.append(p);
+    return;}
   if(it.pick){box.className="overview";box.innerHTML="";
     const lines=[pickTxt(it.pick.menu),pickTxt(it.pick.text)].filter(Boolean);
     for(const l of lines)box.append(el("p",null,l));
@@ -1131,10 +1654,13 @@ async function loadOverview(it,box){
     return;}
   try{
     const items=await tour("detailCommon2",{contentId:String(it.contentid)});
-    const ov=items[0]&&items[0].overview;
+    const ov=it.__ko?null:items[0]&&items[0].overview;   // a Korean-list item: its description is Korean → shown below with "Translate"
     box.className="overview";box.innerHTML="";
     if(ov){const txt=decEnt(ov.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"")).replace(/\u00a0/g," ").trim();
-      for(const para of txt.split(/\n+/)){if(para.trim())box.append(el("p",null,para.trim()));}}
+      for(const para of txt.split(/\n+/)){if(para.trim())box.append(el("p",null,para.trim()));}
+      if("speechSynthesis" in window){const lb=el("button","small",t("listenIntro"));lb.type="button";
+        const sp={name:{[lang]:it.title||""},text:{[lang]:txt.replace(/\n+/g," ")}};lb.onclick=()=>toggleSpeak(sp,lb);
+        lb.classList.add("introlisten");box.prepend(lb);}}   // at the top: the description below is folded behind "Read more"
     // practical details (hours, closed days, fees, contact, parking) from KTO detailIntro2 — also shown when there is no description
     // no description in this language: show the Korean original (KTO keeps languages separately) with a one-tap translation
     if(!ov&&lang!=="ko"){const ko=await koreanOverview(it);if(ko)box.append(ko);}
@@ -1405,6 +1931,7 @@ function updateMe(pos,acc){
     }
   }
   if(current&&current.course){checkStops(pos);return;}
+  voteCheck(pos);
   if(current&&destLL){
     const d=meters(pos.lat,pos.lng,destLL[0],destLL[1]);
     const box=$("arrived");
@@ -1504,7 +2031,7 @@ async function openCourse(id){
     body.append(el("p",null,L10(s.text)));
     const acts=el("div","acts");
     if("speechSynthesis" in window||recordedFor(s)){const lb=el("button","small",t("listen"));lb.type="button";lb.dataset.stop=s.n;lb.onclick=()=>toggleSpeak(s,lb);acts.append(lb);}
-    const au=s.audio&&(s.audio[{en:"en",ko:"ko",ja:"ja"}[lang]]||s.audio.en);
+    const au=s.audio&&s.audio[{en:"en",ko:"ko",ja:"ja"}[lang]];   // ja/zh: no English Odii recording under the stop (the stop has its own narration)
     if(au&&au.url){const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=au.url;a.style.width="100%";a.style.marginTop="8px";
       a.addEventListener("play",()=>{stopSpeaking();document.querySelectorAll("audio").forEach(x=>{if(x!==a)x.pause();});});
       body.append(el("div","meta",t("audioBtn")+(au.title?" · "+au.title:"")),a);}

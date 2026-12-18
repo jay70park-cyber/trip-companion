@@ -168,7 +168,14 @@ body.sheet-open #consent:not([hidden]){position:fixed;left:12px;right:12px;top:7
 .hikefar button{margin-left:4px}
 /* feedback button: footer of every tab and end of every guide / course / hike */
 .fbbtn{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
-footer.foot .fbbtn{margin:0 0 10px;font-size:14px}
+footer.foot .fbbtn{margin:0;font-size:14px}
+/* footer (12/18, Jay: hard to read): feedback button on its own row; links never break mid-phrase; data source and contact on their own lines */
+footer.foot,body[data-tab] footer.foot[data-tabs]{flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:13px;line-height:1.5;padding:18px 0 8px;margin-top:8px;border-top:1px solid var(--line,rgba(0,0,0,.1))}
+body[data-tab="explore"] footer.foot[data-tabs~="explore"],body[data-tab="saved"] footer.foot[data-tabs~="saved"],footer.foot:not([data-tabs]){display:flex}
+footer.foot::before{content:"";flex-basis:100%;order:1;height:4px}
+footer.foot>.fbbtn{order:0}
+footer.foot>a:not(.fbbtn),footer.foot>#withdraw{order:2;white-space:nowrap;padding:6px 0;text-decoration-thickness:1px;text-underline-offset:3px}
+footer.foot>.meta{order:3;flex-basis:100%;white-space:pre-line;font-size:12.5px;line-height:1.6;margin-top:6px;overflow-wrap:anywhere}
 .fbwrap{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
 /* 12/09: list distance line (area centre · from you) and guide straight-line distance */
 ol.places>li .dl{font-size:12.5px;line-height:1.35;color:var(--muted)}
