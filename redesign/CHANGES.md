@@ -187,3 +187,7 @@
 - icons/guide-jay.webp: background removed (rainbow/white) and replaced with a soft beige disc (app bg tone); purple shirt recoloured to guide green (#1f5f54, app accent family). Thumbs-up and sparkles kept; stray rainbow patch near the thumb removed. 128 px, ~2.9 KB.
 - sw.js: tc-shell-v48 so installed apps pick up the new icon.
 - Checked: chips3 (ko 411 1.3×, en 390, ja 360, zhs 270) cut 0.
+
+## 2026-12-19 — Production release (main) + 13 walking courses made public
+- Removed `"preview": true` from the 13 new courses (pipeline/stories/*.json and _mk_suwon.py/_mk_kto.py) → stories workflow republishes data `courses/` for production.
+- main ← dev: course links + drama label, chips 3×3, All chip (guide-tone avatar | 전체 보기 / 한국관광공사 관광정보 | round flag), sw tc-shell-v48. Backup branch backup-main-1219 = 12e6914.

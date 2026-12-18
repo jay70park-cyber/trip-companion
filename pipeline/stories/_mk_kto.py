@@ -11,7 +11,7 @@ def course_src(cid, title):
 # ---------------------------------------------------------------- 부산 이바구길
 C = course_src(1942566, "이바구길을 걷다")
 write({
-    "id": "busan_ibagu", "places": ["1942566"],  "type": "story", "preview": True, "areas": ["busan_nampo"],
+    "id": "busan_ibagu", "places": ["1942566"],  "type": "story", "areas": ["busan_nampo"],
     "name": T("Busan Ibagu-gil Story Road", "부산 이바구길", "釜山 イバグキル（物語の道）", "釜山故事路（Ibagu-gil）", "釜山故事路（Ibagu-gil）"),
     "start": {"poi": "부산역", "lat": 35.115203, "lng": 129.041550, "label": T("Busan Station", "부산역", "釜山駅", "釜山站", "釜山站")},
     "intro": T(
@@ -83,7 +83,7 @@ write({
 # ---------------------------------------------------------------- 부산 영도다리
 C = course_src(1942553, "영도다리를 건너다")
 write({
-    "id": "busan_yeongdo", "places": ["1942553"],  "type": "story", "preview": True, "areas": ["busan_nampo"],
+    "id": "busan_yeongdo", "places": ["1942553"],  "type": "story", "areas": ["busan_nampo"],
     "name": T("Across Yeongdo Bridge", "영도다리를 건너다", "影島大橋を渡る", "走过影岛大桥", "走過影島大橋"),
     "start": {"poi": "남포역", "lat": 35.097906, "lng": 129.034736, "label": T("Nampo Station (Line 1)", "남포역 (1호선)", "南浦駅（1号線）", "南浦站（1号线）", "南浦站（1號線）")},
     "intro": T(
@@ -139,7 +139,7 @@ write({
 # ---------------------------------------------------------------- 서울 3·1운동
 C = course_src(2590223, "3·1운동의 정신을 느껴보는 서울 여행")
 write({
-    "id": "seoul_samil", "places": ["2590223"],  "type": "story", "preview": True, "areas": ["insadong"],
+    "id": "seoul_samil", "places": ["2590223"],  "type": "story", "areas": ["insadong"],
     "name": T("March 1st Movement Walk", "3·1운동의 길", "三・一運動の道", "三一运动之路", "三一運動之路"),
     "start": {"poi": "안국역 5번출구", "lat": 37.576547, "lng": 126.986064, "label": T("Anguk Station Exit 5 (Line 3)", "안국역 5번 출구 (3호선)", "安国駅5番出口（3号線）", "安国站5号出口（3号线）", "安國站5號出口（3號線）")},
     "intro": T(
@@ -187,7 +187,7 @@ write({
 # ---------------------------------------------------------------- 서울 돈의문
 C = course_src(1951271, "사라진 성곽길을 따라 걷기")
 write({
-    "id": "seoul_donuimun", "places": ["1951271"],  "type": "story", "preview": True, "areas": ["deoksu", "gyeongbok"],
+    "id": "seoul_donuimun", "places": ["1951271"],  "type": "story", "areas": ["deoksu", "gyeongbok"],
     "name": T("The Lost West Gate Walk", "사라진 성곽길: 돈의문 따라 걷기", "消えた城郭の道：敦義門をたどる", "消失的城墙路：寻访敦义门", "消失的城牆路：尋訪敦義門"),
     "start": {"poi": "광화문역 7번출구", "lat": 37.570527, "lng": 126.976523, "label": T("Gwanghwamun Station Exit 7 (Line 5)", "광화문역 7번 출구 (5호선)", "光化門駅7番出口（5号線）", "光化门站7号出口（5号线）", "光化門站7號出口（5號線）")},
     "intro": T(
@@ -243,7 +243,7 @@ write({
 # ---------------------------------------------------------------- 서울 부암동
 C = course_src(2390486, "세련됨에 깃든 촌스러움이 정겹다. 부암동")
 write({
-    "id": "seoul_buam", "places": ["2390486"],  "type": "story", "preview": True, "areas": ["gyeongbok"],
+    "id": "seoul_buam", "places": ["2390486"],  "type": "story", "areas": ["gyeongbok"],
     "name": T("Buam-dong: Old Gate, Hidden Valley", "부암동: 옛 성문과 숨은 계곡", "付岩洞：古い城門と隠れた渓谷", "付岩洞：古城门与隐秘溪谷", "付岩洞：古城門與隱秘溪谷"),
     "start": {"poi": "창의문", "lat": 37.592631, "lng": 126.966511, "label": T("Changuimun Gate (bus stop 'Jahamun Gogae')", "창의문 (버스 자하문고개 정류장)", "彰義門（バス停「紫霞門峠」）", "彰义门（公交“紫霞门岭”站）", "彰義門（公車「紫霞門嶺」站）")},
     "intro": T(
@@ -307,7 +307,7 @@ write({
 # ---------------------------------------------------------------- 서울 성북동
 C = course_src(1953117, "성북동 마을과 고택, 예술가들의 이야기")
 write({
-    "id": "seoul_seongbuk", "places": ["1953117"],  "type": "story", "preview": True, "areas": [],
+    "id": "seoul_seongbuk", "places": ["1953117"],  "type": "story", "areas": [],
     "name": T("Seongbuk-dong: Houses of Writers and Artists", "성북동: 문인과 예술가의 집", "城北洞：文人と芸術家の家", "城北洞：文人与艺术家之家", "城北洞：文人與藝術家之家"),
     "start": {"poi": "한성대입구역 6번출구", "lat": 37.588765, "lng": 127.006239, "label": T("Hansung Univ. Station Exit 6 (Line 4)", "한성대입구역 6번 출구 (4호선)", "漢城大入口駅6番出口（4号線）", "汉城大入口站6号出口（4号线）", "漢城大入口站6號出口（4號線）")},
     "intro": T(
@@ -363,7 +363,7 @@ write({
 # ---------------------------------------------------------------- 광주 양림동
 C = course_src(2358008, "근현대를 넘나드는 100년 여행")
 write({
-    "id": "gwangju_yangnim", "places": ["2358008"],  "type": "story", "preview": True, "areas": [],
+    "id": "gwangju_yangnim", "places": ["2358008"],  "type": "story", "areas": [],
     "name": T("Gwangju Yangnim-dong: 100 Years of Modern History", "광주 양림동 근대 100년 여행", "光州 楊林洞 近代100年の旅", "光州杨林洞近代百年之旅", "光州楊林洞近代百年之旅"),
     "start": {"poi": "남광주역", "lat": 35.139301, "lng": 126.922979, "label": T("Namgwangju Station (Line 1)", "남광주역 (1호선)", "南光州駅（1号線）", "南光州站（1号线）", "南光州站（1號線）")},
     "intro": T(
@@ -411,7 +411,7 @@ write({
 # ---------------------------------------------------------------- 김해 가야
 C = course_src(2364112, "찬란한 가야문화의 심장부 김해로 출발")
 write({
-    "id": "gimhae_gaya", "places": ["2364112"],  "type": "story", "preview": True, "areas": [],
+    "id": "gimhae_gaya", "places": ["2364112"],  "type": "story", "areas": [],
     "name": T("Gimhae: Heart of the Gaya Kingdom", "김해 가야 왕국의 길", "金海 伽耶王国の道", "金海伽耶王国之路", "金海伽耶王國之路"),
     "start": {"poi": "박물관역", "lat": 35.240059, "lng": 128.871887, "label": T("Museum Station (Busan–Gimhae Light Rail)", "박물관역 (부산김해경전철)", "博物館駅（釜山金海軽電鉄）", "博物馆站（釜山金海轻轨）", "博物館站（釜山金海輕軌）")},
     "intro": T(
@@ -467,7 +467,7 @@ write({
 # ---------------------------------------------------------------- 제주 김만덕
 C = course_src(2030576, "제주의 여장부 김만덕을 따라 걷는 산책")
 write({
-    "id": "jeju_mandeok", "places": ["2030576"],  "type": "story", "preview": True, "areas": ["jeju_city"],
+    "id": "jeju_mandeok", "places": ["2030576"],  "type": "story", "areas": ["jeju_city"],
     "name": T("Jeju: In the Steps of Kim Man-deok", "제주 김만덕을 따라 걷는 산책", "済州 金万徳をたどる散歩", "济州追随金万德的散步", "濟州追隨金萬德的散步"),
     "start": {"poi": "김만덕기념관", "lat": 33.515875, "lng": 126.530391, "label": T("Kim Man-deok Memorial Hall", "김만덕기념관", "金万徳記念館", "金万德纪念馆", "金萬德紀念館")},
     "intro": T(

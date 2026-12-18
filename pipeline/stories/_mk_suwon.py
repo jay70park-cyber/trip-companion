@@ -24,7 +24,7 @@ BOOK = T(
 
 # ---------------------------------------------------------------- 1. 행궁동 사람길
 write({
-    "id": "suwon_alley_people", "places": ["3489886"],  "type": "story", "preview": True, "areas": ["hwaseong"],
+    "id": "suwon_alley_people", "places": ["3489886"],  "type": "story", "areas": ["hwaseong"],
     "name": T("King's Alley Walk 1: Haenggung-dong People's Road", "왕의 골목여행 1코스: 행궁동 사람길", "王の路地旅 1コース：行宮洞 人の道", "王的胡同之旅 1号线：行宫洞人之路", "王的巷弄之旅 1號線：行宮洞人之路"),
     "start": {"poi": "행궁동행정복지센터", "lat": CENTER[0], "lng": CENTER[1], "label": CENTER_LABEL},
     "intro": {k: v + (" " if k in ("en", "ko") else "") + BOOK[k] for k, v in T(
@@ -96,7 +96,7 @@ write({
 # ---------------------------------------------------------------- 2. 사통팔달의 길
 STAGE = (37.281055, 127.016328)
 write({
-    "id": "suwon_alley_crossroads", "places": ["3489886"],  "type": "story", "preview": True, "areas": ["hwaseong"],
+    "id": "suwon_alley_crossroads", "places": ["3489886"],  "type": "story", "areas": ["hwaseong"],
     "name": T("King's Alley Walk 3: Road Open in Every Direction", "왕의 골목여행 3코스: 사통팔달의 길", "王の路地旅 3コース：四通八達の道", "王的胡同之旅 3号线：四通八达之路", "王的巷弄之旅 3號線：四通八達之路"),
     "start": {"poi": "정조테마공연장", "lat": STAGE[0], "lng": STAGE[1], "label": T("Jeongjo Theme Theater, by Haenggung Square", "정조테마공연장 (화성행궁 광장 옆)", "正祖テーマ公演場（華城行宮広場の横）", "正祖主题剧场（华城行宫广场旁）", "正祖主題劇場（華城行宮廣場旁）")},
     "intro": {k: v + (" " if k in ("en", "ko") else "") + BOOK[k] for k, v in T(
@@ -167,7 +167,7 @@ write({
 
 # ---------------------------------------------------------------- 3. K-드라마 길
 write({
-    "id": "suwon_kdrama", "places": ["3489886"],  "type": "story", "theme": "drama", "preview": True, "areas": ["hwaseong"],
+    "id": "suwon_kdrama", "places": ["3489886"],  "type": "story", "theme": "drama", "areas": ["hwaseong"],
     "name": T("Haenggung-dong K-Drama Walk", "행궁동 K-드라마 길", "行宮洞 K-ドラマロード", "行宫洞韩剧之路", "行宮洞韓劇之路"),
     "start": {"poi": "행궁동행정복지센터", "lat": CENTER[0], "lng": CENTER[1], "label": CENTER_LABEL},
     "intro": T(
@@ -247,7 +247,7 @@ write({
 # ---------------------------------------------------------------- 4. 수원화성 성곽길
 PALDAL = (37.277483, 127.016701)
 write({
-    "id": "suwon_wall", "places": ["4067984"],  "type": "story", "preview": True, "areas": ["hwaseong"],
+    "id": "suwon_wall", "places": ["4067984"],  "type": "story", "areas": ["hwaseong"],
     "name": T("Hwaseong Fortress Wall Loop", "수원화성 성곽길 한 바퀴", "水原華城 城郭の道ひと回り", "水原华城城墙一圈", "水原華城城牆一圈"),
     "start": {"poi": "수원화성 팔달문", "lat": PALDAL[0], "lng": PALDAL[1], "label": T("Paldalmun Gate (South Gate)", "팔달문(남문)", "八達門（南門）", "八达门（南门）", "八達門（南門）")},
     "intro": T(
