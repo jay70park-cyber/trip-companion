@@ -595,13 +595,40 @@ function setLang(l){lang=l;store.set("lang",l);if(window.naver&&window.naver.map
   document.addEventListener("click",e=>{if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;zh.setAttribute("aria-expanded","false");}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){menu.hidden=true;zh.setAttribute("aria-expanded","false");zh.focus();}});
 })();
+/* "찾기" place search (12/18, Jay: "박물관" listed only small local museums). KTO keyword search returns every match
+   (박물관 583, museum 951) but the app took the first 15 in 가나다 order (가천·감귤·강릉…; 국립경주박물관 was #59).
+   Now: all matches (one request), then ranked —
+   ① same name as typed ② name starts with it ③ national (국립 / National / 国立) ④ a place others are named after
+   (광장시장 365일장, ○○ 광장시장점 …: well known) ⑤ sights and culture before shops, food, events and courses
+   ⑥ has a photo ⑦ shorter name. More words narrow it: "경주 박물관" = 박물관 with 경주 in the name or address. */
+const FIND_SHOW=20;
+async function findPlaces(q){
+  const words=q.split(/\s+/).filter(Boolean);
+  const key=words.length>1?words.slice().sort((a,b)=>b.length-a.length)[0]:q;
+  let items=(await tour("searchKeyword2",{keyword:key,numOfRows:"1000",pageNo:"1",arrange:"O"})).filter(x=>x.mapx&&x.mapy);
+  if(words.length>1){const rest=words.filter(w=>w!==key).map(w=>w.toLowerCase());
+    items=items.filter(x=>{const h=(String(x.title||"")+" "+String(x.addr1||"")+" "+String(x.addr2||"")).toLowerCase();return rest.every(w=>h.includes(w));});
+    if(!items.length)items=(await tour("searchKeyword2",{keyword:q,numOfRows:"1000",pageNo:"1",arrange:"O"})).filter(x=>x.mapx&&x.mapy);}
+  const k=key.toLowerCase().replace(/\s+/g,"");
+  const core=x=>String(x.title||"").replace(/\s*[\(（\[][^)）\]]*[\)）\]]/g,"").trim().toLowerCase();
+  const cores=items.map(core),flat=cores.map(c=>c.replace(/\s+/g,""));
+  const SIGHT=new Set(["12","14","76","78","28","75"]),LOW=new Set(["39","82","25","15","85","32","80"]);
+  const score=items.map((x,i)=>{const c=flat[i];let s=0;
+    if(c===k)s+=1000;else if(c.startsWith(k))s+=300;
+    if(/국립|national|国立/i.test(x.title||""))s+=120;
+    if(c.length>=3){let n=0;for(let j=0;j<flat.length&&n<5;j++)if(j!==i&&flat[j]!==c&&flat[j].includes(c))n++;s+=n*25;}
+    const ty=String(x.contenttypeid);if(SIGHT.has(ty))s+=40;else if(LOW.has(ty))s-=60;
+    if(x.firstimage)s+=15;
+    return s-Math.min(c.length,40)*0.5;});
+  return items.map((x,i)=>[x,score[i]]).sort((a,b)=>b[1]-a[1]).slice(0,FIND_SHOW).map(e=>e[0]);
+}
 $("placeForm").onsubmit=async(e)=>{
   e.preventDefault();
   const q=$("placeQ").value.trim();const box=$("placePicks");
   if(q.length<2){box.hidden=true;return;}
   box.hidden=false;box.innerHTML="";box.append(el("li","meta",t("loading")));
   try{
-    const items=(await tour("searchKeyword2",{keyword:q,numOfRows:"15",pageNo:"1",arrange:"O"})).filter(x=>x.mapx&&x.mapy);
+    const items=await findPlaces(q);
     box.innerHTML="";
     if(!items.length){box.append(el("li","meta",t("findNone")));return;}
     for(const it of items){
