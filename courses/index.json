@@ -511,7 +511,6 @@
    "areas": [
     "busan_nampo"
    ],
-   "preview": true,
    "places": [
     "1942566"
    ],
@@ -545,7 +544,6 @@
    "areas": [
     "busan_nampo"
    ],
-   "preview": true,
    "places": [
     "1942553"
    ],
@@ -577,7 +575,6 @@
    "id": "gimhae_gaya",
    "type": "story",
    "areas": [],
-   "preview": true,
    "places": [
     "2364112"
    ],
@@ -640,7 +637,6 @@
    "id": "gwangju_yangnim",
    "type": "story",
    "areas": [],
-   "preview": true,
    "places": [
     "2358008"
    ],
@@ -674,7 +670,6 @@
    "areas": [
     "jeju_city"
    ],
-   "preview": true,
    "places": [
     "2030576"
    ],
@@ -708,7 +703,6 @@
    "areas": [
     "gyeongbok"
    ],
-   "preview": true,
    "places": [
     "2390486"
    ],
@@ -743,7 +737,6 @@
     "deoksu",
     "gyeongbok"
    ],
-   "preview": true,
    "places": [
     "1951271"
    ],
@@ -777,7 +770,6 @@
    "areas": [
     "insadong"
    ],
-   "preview": true,
    "places": [
     "2590223"
    ],
@@ -809,7 +801,6 @@
    "id": "seoul_seongbuk",
    "type": "story",
    "areas": [],
-   "preview": true,
    "places": [
     "1953117"
    ],
@@ -843,7 +834,6 @@
    "areas": [
     "hwaseong"
    ],
-   "preview": true,
    "places": [
     "3489886"
    ],
@@ -877,7 +867,6 @@
    "areas": [
     "hwaseong"
    ],
-   "preview": true,
    "places": [
     "3489886"
    ],
@@ -911,7 +900,6 @@
    "areas": [
     "hwaseong"
    ],
-   "preview": true,
    "theme": "drama",
    "places": [
     "3489886"
@@ -946,7 +934,6 @@
    "areas": [
     "hwaseong"
    ],
-   "preview": true,
    "places": [
     "4067984"
    ],
