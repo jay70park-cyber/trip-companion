@@ -242,4 +242,10 @@ ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
 #chips button:first-child{grid-column:1/-1}
 #chips.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #chips.two button:first-child{grid-column:auto}
+/* "All" chip: avatar | label | flag (12/18) */
+#chips button.allchip{justify-content:space-between;gap:8px;padding:4px 12px 4px 4px;min-height:48px}
+#chips .chipav{width:38px;height:38px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 2px #fff}
+#chips .chiplabel{flex:1;text-align:center;min-width:0}
+#chips .chipflag{flex:none;font-size:22px;line-height:1}
+#chips.two .chipav{width:30px;height:30px}#chips.two .chipflag{font-size:18px}
 

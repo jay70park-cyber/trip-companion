@@ -67,7 +67,15 @@ renderChips=function(){_renderChips.apply(this,arguments);
     const key=EMOJI2IC[head]||(head&&/\p{Extended_Pictographic}/u.test(head)?"all":"all");
     const label=EMOJI2IC[head]||/\p{Extended_Pictographic}/u.test(head)?txt.slice(sp+1):txt;
     b.innerHTML=CHIP_IC[key];b.append(document.createTextNode(label));
-  }};
+  }
+  // "All" (12/18, Jay): his guide avatar on the left, the label in the middle, the Korean flag on the right
+  const all=document.querySelector("#chips button");
+  if(all){const label=all.textContent;all.classList.add("allchip");all.innerHTML="";
+    const av=document.createElement("img");av.src="icons/guide-jay.webp";av.alt="";av.width=38;av.height=38;av.className="chipav";av.decoding="async";
+    const fl=document.createElement("span");fl.className="chipflag";fl.setAttribute("aria-hidden","true");fl.textContent="🇰🇷";
+    all.append(av,el("span","chiplabel",label),fl);}
+  if(typeof fitChips==="function")fitChips();
+};
 
 /* ---------- R5. saved places and mountains (this device only) ---------- */
 function savedAll(){try{return JSON.parse(store.get("saved")||"[]")}catch(e){return[]}}
