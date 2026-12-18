@@ -6,7 +6,7 @@ const src = html.slice(html.indexOf("const FIND_SHOW="), html.indexOf('$("placeF
 let SVC = "KorService2";
 async function tour(op, q) {
   const u = `https://apis.data.go.kr/B551011/${SVC}/${op}?${new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...q })}`;
-  for (let i = 0; i < 8; i++) { try { const r = await fetch(u, { signal: AbortSignal.timeout(30000) }); const j = await r.json(); return [].concat(j.response.body.items?.item || []); } catch (e) { await sleep(2000 * (i + 1)); } }
+  for (let i = 0; i < 4; i++) { try { const r = await fetch(u, { signal: AbortSignal.timeout(30000) }); const txt = await r.text(); let j; try { j = JSON.parse(txt); } catch (e) { console.log('  not json', r.status, txt.slice(0, 160)); throw e; } return [].concat(j.response.body.items?.item || []); } catch (e) { console.log('  retry', i + 1, e.cause?.code || e.message); await sleep(2000 * (i + 1)); } }
   return [];
 }
 const findPlaces = new Function("tour", src + "\nreturn findPlaces;")(tour);
