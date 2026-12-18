@@ -617,9 +617,9 @@ async function findPlaces(q){
   const near=(a,b)=>Math.abs(a.mapy-b.mapy)<0.027&&Math.abs(a.mapx-b.mapx)<0.033;   // about 3 km
   const SIGHT=new Set(["12","14","76","78","28","75"]),LOW=new Set(["39","82","25","15","85","32","80"]);
   const score=items.map((x,i)=>{const c=flat[i],ti=String(x.title||"");let s=0;
-    if(c===k)s+=400;else if(!broad&&c.startsWith(k))s+=60;
-    if(/국립|national|国立/i.test(ti))s+=120;
-    if(/세계유산|유네스코|unesco|world heritage|世界遺産|世界遗产|世界遺產/i.test(ti))s+=200;
+    if(c===k)s+=250;else if(!broad&&c.startsWith(k))s+=60;
+    if(/국립|\bnational\b|国立/i.test(ti))s+=120;
+    if(/유네스코|unesco|world heritage|世界遺産|世界遗产|世界遺產/i.test(ti))s+=200;   // the KTO tag "[유네스코 세계유산]", not a name like 고창 세계유산 고인돌박물관
     let n=0;for(let j=0;j<items.length&&n<6;j++){if(j===i||!near(x,items[j]))continue;
       if(broad?(c.length>=3&&flat[j]!==c&&flat[j].includes(c)):flat[j]!==c)n++;}
     s+=n*(broad?25:40);
