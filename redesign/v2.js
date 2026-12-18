@@ -75,7 +75,7 @@ renderChips=function(){_renderChips.apply(this,arguments);
   const all=document.querySelector("#chips button");
   if(all){const [t1,t2]=ALLTXT[lang]||ALLTXT.en;all.classList.add("allchip");all.innerHTML="";
     const av=document.createElement("img");av.src="icons/guide-jay.webp";av.alt="";av.width=46;av.height=46;av.className="chipav";av.decoding="async";
-    const fl=document.createElement("img");fl.src="icons/kr-round.svg";fl.alt="";fl.width=34;fl.height=34;fl.className="chipflag";
+    const fl=document.createElement("img");fl.src="icons/kr-round.svg";fl.alt="";fl.width=46;fl.height=46;fl.className="chipflag";
     const tx=el("span","chiptext");tx.append(el("b",null,t1),el("small",null,t2));
     all.append(av,tx,fl);all.setAttribute("aria-label",t1);}
   if(typeof fitChips==="function")fitChips();
