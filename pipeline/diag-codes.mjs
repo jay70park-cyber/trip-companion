@@ -5,22 +5,20 @@ async function kto(op, q) {
   for (let i = 0; i < 5; i++) { try { const r = await fetch(u, { signal: AbortSignal.timeout(30000) }); const j = await r.json(); return { total: j.response.body.totalCount, items: [].concat(j.response.body.items?.item || []) }; } catch (e) { console.log("  retry", op, e.cause?.code || e.message); await sleep(3000 * (i + 1)); } }
   return { total: -1, items: [] };
 }
-// 1) all 여행코스 (type 25), grouped by category
-const c = await kto("areaBasedList2", { contentTypeId: "25", numOfRows: "1000", pageNo: "1", arrange: "O" });
-console.log("== type25 total", c.total, "got", c.items.length);
-const by = {}; for (const x of c.items) (by[x.cat2 + "/" + (x.lclsSystm2 || "")] ||= []).push(x);
-for (const [k, v] of Object.entries(by)) console.log("  ", k, v.length);
-const walk = c.items.filter((x) => x.cat2 === "C0115");
-console.log("== 도보코스 C0115:", walk.length);
-for (const x of walk) console.log(`W | ${x.contentid} | ${x.title} | ${x.areacode}-${x.sigungucode} | ${x.mapy},${x.mapx} | ${x.firstimage ? "img" : "-"}`);
-// stops of each walking course
+// 1) all 여행코스 (type 25), walking courses (new classification lclsSystm2 C0115)
+let all = [];
+for (const pg of ["1", "2"]) { const c = await kto("areaBasedList2", { contentTypeId: "25", numOfRows: "1000", pageNo: pg, arrange: "O" }); all = all.concat(c.items); }
+const walk = all.filter((x) => x.cat2 === "C0115" || x.lclsSystm2 === "C0115");
+console.log("== type25", all.length, "walking", walk.length);
 for (const x of walk) {
   const d = await kto("detailInfo2", { contentId: x.contentid, contentTypeId: "25", numOfRows: "30", pageNo: "1" });
-  console.log(`S | ${x.contentid} | ${x.title} | ${d.items.length} stops | ${d.items.map((s) => s.subname).join(" > ").slice(0, 300)}`);
-  await sleep(150);
+  const c = await kto("detailIntro2", { contentId: x.contentid, contentTypeId: "25", numOfRows: "1", pageNo: "1" });
+  const it = c.items[0] || {};
+  console.log(`S | ${x.contentid} | ${x.title} | ${x.lDongRegnCd || x.areacode}-${x.lDongSignguCd || x.sigungucode} | ${x.mapy},${x.mapx} | ${it.distance || "?"} | ${it.taketime || "?"} | ${d.items.length} | ${d.items.map((s) => s.subname).join(" > ").slice(0, 260)}`);
+  await sleep(120);
 }
 // 2) keyword search for program/route-like entries
-for (const k of ["골목여행", "골목투어", "도보여행", "도보투어", "걷기여행", "역사길", "성곽길", "탐방로", "해설사", "투어 프로그램", "야행", "스탬프투어", "올레"]) {
+for (const k of ["골목", "투어", "산책길", "둘레길 코스", "도보 코스", "걷는 길", "옛길"]) {
   const r = await kto("searchKeyword2", { keyword: k, numOfRows: "200", pageNo: "1", arrange: "O" });
   console.log(`== kw "${k}": ${r.total}`);
   for (const x of r.items.slice(0, 60)) console.log(`K | ${k} | ${x.contentid} | ${x.contenttypeid} | ${x.title} | ${String(x.addr1 || "").slice(0, 20)}`);
