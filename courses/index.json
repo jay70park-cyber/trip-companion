@@ -506,6 +506,106 @@
    "ai": true
   },
   {
+   "id": "busan_ibagu",
+   "type": "story",
+   "areas": [
+    "busan_nampo"
+   ],
+   "preview": true,
+   "places": [
+    "1942566"
+   ],
+   "name": {
+    "en": "Busan Ibagu-gil Story Road",
+    "ko": "부산 이바구길",
+    "ja": "釜山 イバグキル（物語の道）",
+    "zhs": "釜山故事路（Ibagu-gil）",
+    "zht": "釜山故事路（Ibagu-gil）"
+   },
+   "start": {
+    "lat": 35.115203,
+    "lng": 129.04155,
+    "label": {
+     "en": "Busan Station",
+     "ko": "부산역",
+     "ja": "釜山駅",
+     "zhs": "釜山站",
+     "zht": "釜山站"
+    }
+   },
+   "stops": 7,
+   "distanceM": 1203,
+   "durationMin": 102,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "busan_yeongdo",
+   "type": "story",
+   "areas": [
+    "busan_nampo"
+   ],
+   "preview": true,
+   "places": [
+    "1942553"
+   ],
+   "name": {
+    "en": "Across Yeongdo Bridge",
+    "ko": "영도다리를 건너다",
+    "ja": "影島大橋を渡る",
+    "zhs": "走过影岛大桥",
+    "zht": "走過影島大橋"
+   },
+   "start": {
+    "lat": 35.097906,
+    "lng": 129.034736,
+    "label": {
+     "en": "Nampo Station (Line 1)",
+     "ko": "남포역 (1호선)",
+     "ja": "南浦駅（1号線）",
+     "zhs": "南浦站（1号线）",
+     "zht": "南浦站（1號線）"
+    }
+   },
+   "stops": 5,
+   "distanceM": 3162,
+   "durationMin": 102,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "gimhae_gaya",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "places": [
+    "2364112"
+   ],
+   "name": {
+    "en": "Gimhae: Heart of the Gaya Kingdom",
+    "ko": "김해 가야 왕국의 길",
+    "ja": "金海 伽耶王国の道",
+    "zhs": "金海伽耶王国之路",
+    "zht": "金海伽耶王國之路"
+   },
+   "start": {
+    "lat": 35.240059,
+    "lng": 128.871887,
+    "label": {
+     "en": "Museum Station (Busan–Gimhae Light Rail)",
+     "ko": "박물관역 (부산김해경전철)",
+     "ja": "博物館駅（釜山金海軽電鉄）",
+     "zhs": "博物馆站（釜山金海轻轨）",
+     "zht": "博物館站（釜山金海輕軌）"
+    }
+   },
+   "stops": 5,
+   "distanceM": 3302,
+   "durationMin": 104,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
    "id": "gojong",
    "type": "story",
    "areas": [
@@ -533,7 +633,345 @@
    "stops": 6,
    "distanceM": 3857,
    "durationMin": 125,
-   "updated": "2026-12-08",
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "gwangju_yangnim",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "places": [
+    "2358008"
+   ],
+   "name": {
+    "en": "Gwangju Yangnim-dong: 100 Years of Modern History",
+    "ko": "광주 양림동 근대 100년 여행",
+    "ja": "光州 楊林洞 近代100年の旅",
+    "zhs": "光州杨林洞近代百年之旅",
+    "zht": "光州楊林洞近代百年之旅"
+   },
+   "start": {
+    "lat": 35.139301,
+    "lng": 126.922979,
+    "label": {
+     "en": "Namgwangju Station (Line 1)",
+     "ko": "남광주역 (1호선)",
+     "ja": "南光州駅（1号線）",
+     "zhs": "南光州站（1号线）",
+     "zht": "南光州站（1號線）"
+    }
+   },
+   "stops": 4,
+   "distanceM": 1944,
+   "durationMin": 77,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "jeju_mandeok",
+   "type": "story",
+   "areas": [
+    "jeju_city"
+   ],
+   "preview": true,
+   "places": [
+    "2030576"
+   ],
+   "name": {
+    "en": "Jeju: In the Steps of Kim Man-deok",
+    "ko": "제주 김만덕을 따라 걷는 산책",
+    "ja": "済州 金万徳をたどる散歩",
+    "zhs": "济州追随金万德的散步",
+    "zht": "濟州追隨金萬德的散步"
+   },
+   "start": {
+    "lat": 33.515875,
+    "lng": 126.530391,
+    "label": {
+     "en": "Kim Man-deok Memorial Hall",
+     "ko": "김만덕기념관",
+     "ja": "金万徳記念館",
+     "zhs": "金万德纪念馆",
+     "zht": "金萬德紀念館"
+    }
+   },
+   "stops": 5,
+   "distanceM": 3668,
+   "durationMin": 110,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "seoul_buam",
+   "type": "story",
+   "areas": [
+    "gyeongbok"
+   ],
+   "preview": true,
+   "places": [
+    "2390486"
+   ],
+   "name": {
+    "en": "Buam-dong: Old Gate, Hidden Valley",
+    "ko": "부암동: 옛 성문과 숨은 계곡",
+    "ja": "付岩洞：古い城門と隠れた渓谷",
+    "zhs": "付岩洞：古城门与隐秘溪谷",
+    "zht": "付岩洞：古城門與隱秘溪谷"
+   },
+   "start": {
+    "lat": 37.592631,
+    "lng": 126.966511,
+    "label": {
+     "en": "Changuimun Gate (bus stop 'Jahamun Gogae')",
+     "ko": "창의문 (버스 자하문고개 정류장)",
+     "ja": "彰義門（バス停「紫霞門峠」）",
+     "zhs": "彰义门（公交“紫霞门岭”站）",
+     "zht": "彰義門（公車「紫霞門嶺」站）"
+    }
+   },
+   "stops": 6,
+   "distanceM": 3080,
+   "durationMin": 116,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "seoul_donuimun",
+   "type": "story",
+   "areas": [
+    "deoksu",
+    "gyeongbok"
+   ],
+   "preview": true,
+   "places": [
+    "1951271"
+   ],
+   "name": {
+    "en": "The Lost West Gate Walk",
+    "ko": "사라진 성곽길: 돈의문 따라 걷기",
+    "ja": "消えた城郭の道：敦義門をたどる",
+    "zhs": "消失的城墙路：寻访敦义门",
+    "zht": "消失的城牆路：尋訪敦義門"
+   },
+   "start": {
+    "lat": 37.570527,
+    "lng": 126.976523,
+    "label": {
+     "en": "Gwanghwamun Station Exit 7 (Line 5)",
+     "ko": "광화문역 7번 출구 (5호선)",
+     "ja": "光化門駅7番出口（5号線）",
+     "zhs": "光化门站7号出口（5号线）",
+     "zht": "光化門站7號出口（5號線）"
+    }
+   },
+   "stops": 5,
+   "distanceM": 2677,
+   "durationMin": 96,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "seoul_samil",
+   "type": "story",
+   "areas": [
+    "insadong"
+   ],
+   "preview": true,
+   "places": [
+    "2590223"
+   ],
+   "name": {
+    "en": "March 1st Movement Walk",
+    "ko": "3·1운동의 길",
+    "ja": "三・一運動の道",
+    "zhs": "三一运动之路",
+    "zht": "三一運動之路"
+   },
+   "start": {
+    "lat": 37.576547,
+    "lng": 126.986064,
+    "label": {
+     "en": "Anguk Station Exit 5 (Line 3)",
+     "ko": "안국역 5번 출구 (3호선)",
+     "ja": "安国駅5番出口（3号線）",
+     "zhs": "安国站5号出口（3号线）",
+     "zht": "安國站5號出口（3號線）"
+    }
+   },
+   "stops": 4,
+   "distanceM": 1410,
+   "durationMin": 66,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "seoul_seongbuk",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "places": [
+    "1953117"
+   ],
+   "name": {
+    "en": "Seongbuk-dong: Houses of Writers and Artists",
+    "ko": "성북동: 문인과 예술가의 집",
+    "ja": "城北洞：文人と芸術家の家",
+    "zhs": "城北洞：文人与艺术家之家",
+    "zht": "城北洞：文人與藝術家之家"
+   },
+   "start": {
+    "lat": 37.588765,
+    "lng": 127.006239,
+    "label": {
+     "en": "Hansung Univ. Station Exit 6 (Line 4)",
+     "ko": "한성대입구역 6번 출구 (4호선)",
+     "ja": "漢城大入口駅6番出口（4号線）",
+     "zhs": "汉城大入口站6号出口（4号线）",
+     "zht": "漢城大入口站6號出口（4號線）"
+    }
+   },
+   "stops": 5,
+   "distanceM": 3589,
+   "durationMin": 109,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "suwon_alley_crossroads",
+   "type": "story",
+   "areas": [
+    "hwaseong"
+   ],
+   "preview": true,
+   "places": [
+    "3489886"
+   ],
+   "name": {
+    "en": "King's Alley Walk 3: Road Open in Every Direction",
+    "ko": "왕의 골목여행 3코스: 사통팔달의 길",
+    "ja": "王の路地旅 3コース：四通八達の道",
+    "zhs": "王的胡同之旅 3号线：四通八达之路",
+    "zht": "王的巷弄之旅 3號線：四通八達之路"
+   },
+   "start": {
+    "lat": 37.281055,
+    "lng": 127.016328,
+    "label": {
+     "en": "Jeongjo Theme Theater, by Haenggung Square",
+     "ko": "정조테마공연장 (화성행궁 광장 옆)",
+     "ja": "正祖テーマ公演場（華城行宮広場の横）",
+     "zhs": "正祖主题剧场（华城行宫广场旁）",
+     "zht": "正祖主題劇場（華城行宮廣場旁）"
+    }
+   },
+   "stops": 7,
+   "distanceM": 1988,
+   "durationMin": 112,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "suwon_alley_people",
+   "type": "story",
+   "areas": [
+    "hwaseong"
+   ],
+   "preview": true,
+   "places": [
+    "3489886"
+   ],
+   "name": {
+    "en": "King's Alley Walk 1: Haenggung-dong People's Road",
+    "ko": "왕의 골목여행 1코스: 행궁동 사람길",
+    "ja": "王の路地旅 1コース：行宮洞 人の道",
+    "zhs": "王的胡同之旅 1号线：行宫洞人之路",
+    "zht": "王的巷弄之旅 1號線：行宮洞人之路"
+   },
+   "start": {
+    "lat": 37.284092,
+    "lng": 127.012675,
+    "label": {
+     "en": "Haenggung-dong Community Center",
+     "ko": "행궁동 행정복지센터",
+     "ja": "行宮洞 行政福祉センター",
+     "zhs": "行宫洞 行政福利中心",
+     "zht": "行宮洞 行政福利中心"
+    }
+   },
+   "stops": 7,
+   "distanceM": 1941,
+   "durationMin": 109,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "suwon_kdrama",
+   "type": "story",
+   "areas": [
+    "hwaseong"
+   ],
+   "preview": true,
+   "theme": "drama",
+   "places": [
+    "3489886"
+   ],
+   "name": {
+    "en": "Haenggung-dong K-Drama Walk",
+    "ko": "행궁동 K-드라마 길",
+    "ja": "行宮洞 K-ドラマロード",
+    "zhs": "行宫洞韩剧之路",
+    "zht": "行宮洞韓劇之路"
+   },
+   "start": {
+    "lat": 37.284092,
+    "lng": 127.012675,
+    "label": {
+     "en": "Haenggung-dong Community Center",
+     "ko": "행궁동 행정복지센터",
+     "ja": "行宮洞 行政福祉センター",
+     "zhs": "行宫洞 行政福利中心",
+     "zht": "行宮洞 行政福利中心"
+    }
+   },
+   "stops": 8,
+   "distanceM": 2638,
+   "durationMin": 132,
+   "updated": "2026-12-18",
+   "ai": false
+  },
+  {
+   "id": "suwon_wall",
+   "type": "story",
+   "areas": [
+    "hwaseong"
+   ],
+   "preview": true,
+   "places": [
+    "4067984"
+   ],
+   "name": {
+    "en": "Hwaseong Fortress Wall Loop",
+    "ko": "수원화성 성곽길 한 바퀴",
+    "ja": "水原華城 城郭の道ひと回り",
+    "zhs": "水原华城城墙一圈",
+    "zht": "水原華城城牆一圈"
+   },
+   "start": {
+    "lat": 37.277483,
+    "lng": 127.016701,
+    "label": {
+     "en": "Paldalmun Gate (South Gate)",
+     "ko": "팔달문(남문)",
+     "ja": "八達門（南門）",
+     "zhs": "八达门（南门）",
+     "zht": "八達門（南門）"
+    }
+   },
+   "stops": 8,
+   "distanceM": 5630,
+   "durationMin": 174,
+   "updated": "2026-12-18",
    "ai": false
   },
   {
@@ -563,7 +1001,7 @@
    "stops": 4,
    "distanceM": 1743,
    "durationMin": 143,
-   "updated": "2026-12-08",
+   "updated": "2026-12-18",
    "ai": false
   },
   {
@@ -593,7 +1031,7 @@
    "stops": 3,
    "distanceM": 786,
    "durationMin": 100,
-   "updated": "2026-12-08",
+   "updated": "2026-12-18",
    "ai": false
   },
   {
@@ -623,7 +1061,7 @@
    "stops": 3,
    "distanceM": 574,
    "durationMin": 98,
-   "updated": "2026-12-08",
+   "updated": "2026-12-18",
    "ai": false
   },
   {
@@ -653,7 +1091,7 @@
    "stops": 3,
    "distanceM": 1441,
    "durationMin": 125,
-   "updated": "2026-12-08",
+   "updated": "2026-12-18",
    "ai": false
   }
  ],
