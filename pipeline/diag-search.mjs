@@ -10,7 +10,7 @@ async function tour(op, q) {
   return [];
 }
 const findPlaces = new Function("tour", src + "\nreturn findPlaces;")(tour);
-for (const [svc, q] of [["KorService2", "박물관"], ["KorService2", "미술관"], ["KorService2", "시장"], ["KorService2", "경주 박물관"], ["KorService2", "불국사"], ["KorService2", "해운대"], ["KorService2", "궁"], ["EngService2", "museum"], ["EngService2", "market"], ["EngService2", "Gyeongbokgung"], ["JpnService2", "博物館"], ["ChsService2", "博物馆"]]) {
+for (const [svc, q] of [["KorService2", "박물관"], ["KorService2", "미술관"], ["KorService2", "시장"], ["KorService2", "경주 박물관"], ["KorService2", "불국사"], ["KorService2", "해운대"], ["EngService2", "museum"], ["EngService2", "market"], ["EngService2", "Gyeongbokgung"], ["EngService2", "Bulguksa"], ["KorService2", "경복궁"], ["KorService2", "국립중앙박물관"], ["JpnService2", "博物館"], ["ChsService2", "博物馆"]]) {
   SVC = svc; const r = await findPlaces(q);
   console.log(`== ${svc} "${q}" → ${r.length}`); r.forEach((x, i) => console.log(`   ${i + 1}. ${x.title} [${x.contenttypeid}] ${String(x.addr1 || "").slice(0, 14)}`));
 }

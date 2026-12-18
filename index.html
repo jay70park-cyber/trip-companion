@@ -597,26 +597,32 @@ function setLang(l){lang=l;store.set("lang",l);if(window.naver&&window.naver.map
 })();
 /* "찾기" place search (12/18, Jay: "박물관" listed only small local museums). KTO keyword search returns every match
    (박물관 583, museum 951) but the app took the first 15 in 가나다 order (가천·감귤·강릉…; 국립경주박물관 was #59).
-   Now: all matches (one request), then ranked —
-   ① same name as typed ② name starts with it ③ national (국립 / National / 国立) ④ a place others are named after
-   (광장시장 365일장, ○○ 광장시장점 …: well known) ⑤ sights and culture before shops, food, events and courses
-   ⑥ has a photo ⑦ shorter name. More words narrow it: "경주 박물관" = 박물관 with 경주 in the name or address. */
+   Now all matches (one request), ranked by:
+   ① a name the same as typed (a specific place) ② national (국립 / National / 国立) and World Heritage
+   ③ well known = other entries close by that carry its name (국립경주박물관 신라천년서고, 광장시장 365일장, ○○ 광장시장점) —
+      for a specific name, any match close by (불국사밀면·불국사 한옥 next to 경주 불국사, none by 불국사(서울))
+   ④ sights and culture before food, stays, events and courses ⑤ has a photo ⑥ shorter name.
+   A broad word ("박물관", "시장", "museum": more than 60 matches) gets no bonus for names that merely start with it
+   (박물관 수, 시장스시). More words narrow it: "경주 박물관" = 박물관 with 경주 in the name or address. */
 const FIND_SHOW=20;
 async function findPlaces(q){
   const words=q.split(/\s+/).filter(Boolean);
   const key=words.length>1?words.slice().sort((a,b)=>b.length-a.length)[0]:q;
   let items=(await tour("searchKeyword2",{keyword:key,numOfRows:"1000",pageNo:"1",arrange:"O"})).filter(x=>x.mapx&&x.mapy);
   if(words.length>1){const rest=words.filter(w=>w!==key).map(w=>w.toLowerCase());
-    items=items.filter(x=>{const h=(String(x.title||"")+" "+String(x.addr1||"")+" "+String(x.addr2||"")).toLowerCase();return rest.every(w=>h.includes(w));});
+    const all=items;items=all.filter(x=>{const h=(String(x.title||"")+" "+String(x.addr1||"")+" "+String(x.addr2||"")).toLowerCase();return rest.every(w=>h.includes(w));});
     if(!items.length)items=(await tour("searchKeyword2",{keyword:q,numOfRows:"1000",pageNo:"1",arrange:"O"})).filter(x=>x.mapx&&x.mapy);}
-  const k=key.toLowerCase().replace(/\s+/g,"");
-  const core=x=>String(x.title||"").replace(/\s*[\(（\[][^)）\]]*[\)）\]]/g,"").trim().toLowerCase();
-  const cores=items.map(core),flat=cores.map(c=>c.replace(/\s+/g,""));
+  const broad=items.length>60,k=key.toLowerCase().replace(/\s+/g,"");
+  const flat=items.map(x=>String(x.title||"").replace(/\s*[\(（\[][^)）\]]*[\)）\]]/g,"").toLowerCase().replace(/\s+/g,""));
+  const near=(a,b)=>Math.abs(a.mapy-b.mapy)<0.027&&Math.abs(a.mapx-b.mapx)<0.033;   // about 3 km
   const SIGHT=new Set(["12","14","76","78","28","75"]),LOW=new Set(["39","82","25","15","85","32","80"]);
-  const score=items.map((x,i)=>{const c=flat[i];let s=0;
-    if(c===k)s+=1000;else if(c.startsWith(k))s+=300;
-    if(/국립|national|国立/i.test(x.title||""))s+=120;
-    if(c.length>=3){let n=0;for(let j=0;j<flat.length&&n<5;j++)if(j!==i&&flat[j]!==c&&flat[j].includes(c))n++;s+=n*25;}
+  const score=items.map((x,i)=>{const c=flat[i],ti=String(x.title||"");let s=0;
+    if(c===k)s+=400;else if(!broad&&c.startsWith(k))s+=60;
+    if(/국립|national|国立/i.test(ti))s+=120;
+    if(/세계유산|유네스코|unesco|world heritage|世界遺産|世界遗产|世界遺產/i.test(ti))s+=200;
+    let n=0;for(let j=0;j<items.length&&n<6;j++){if(j===i||!near(x,items[j]))continue;
+      if(broad?(c.length>=3&&flat[j]!==c&&flat[j].includes(c)):flat[j]!==c)n++;}
+    s+=n*(broad?25:40);
     const ty=String(x.contenttypeid);if(SIGHT.has(ty))s+=40;else if(LOW.has(ty))s-=60;
     if(x.firstimage)s+=15;
     return s-Math.min(c.length,40)*0.5;});
