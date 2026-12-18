@@ -95,7 +95,7 @@ function saveBtn(type,x){const b=el("button","ghost small savebtn");b.type="butt
 // add a Save button to each row the app draws (same order as the items it was given)
 const _renderList=renderList;
 renderList=function(items){_renderList.apply(this,arguments);
-  [...$("list").children].forEach((li,i)=>{const it=items[i],acts=li.querySelector(".acts");if(it&&acts)acts.append(saveBtn("place",it));});};
+  [...$("list").children].forEach((li,i)=>{const it=items[i],acts=li.querySelector(".acts");if(it&&acts&&!acts.querySelector(".savebtn"))acts.append(saveBtn("place",it));});};
 const _searchHikes=searchHikes;
 searchHikes=async function(){await _searchHikes.apply(this,arguments);const ms=await loadHikes();if(!ms)return;
   for(const li of $("list").children){const name=li.querySelector(".t")?.textContent,m=ms.find(x=>L10(x.name)===name),acts=li.querySelector(".acts");
@@ -122,7 +122,9 @@ async function renderSaved(){
 
 // 11/30: the action buttons get their own full-width row under the photo + text (so they never squeeze, even with large system fonts)
 function liftActs(ul){for(const li of ul.children){const a=li.querySelector(":scope>.info>.acts");if(a)li.append(a);}}
-for(const id of ["list","savedList"]){const ul=$(id);if(ul)new MutationObserver(()=>liftActs(ul)).observe(ul,{childList:true});}
+for(const id of ["list","savedList"]){const ul=$(id);if(ul){new MutationObserver(()=>liftActs(ul)).observe(ul,{childList:true});liftActs(ul);}}
+// 12/19: a list drawn before this file finished loading (slow network right after an update) still gets its Save button and button row
+try{if(typeof lastItems!=="undefined"&&lastItems)[...$("list").children].forEach((li,i)=>{const it=lastItems[i],acts=li.querySelector(".acts");if(it&&acts&&!acts.querySelector(".savebtn"))acts.append(saveBtn("place",it));});}catch(e){}
 
 /* ---------- R6. tabs ---------- */
 function tabLabels(){for(const b of nav.querySelectorAll("button"))b.querySelector("span").textContent=u2("tabs")[b.dataset.tab];}

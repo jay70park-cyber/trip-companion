@@ -542,7 +542,7 @@ function featureArea(items,pseudo=true){
   else f={title:areaName(),mapx:String(a.lng),mapy:String(a.lat),contenttypeid:lang==="ko"?"12":"76",addr1:""};
   f.__featured=true;return [f].concat(items);}
 function meters(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
-function fmtD(m){return m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km";}
+function fmtD(m){return m<1000?Math.round(m)+"\u00a0m":(m/1000).toFixed(1)+"\u00a0km";}   // 12/19: number and unit never split
 function show(id,msg){$(id).textContent=msg||"";$(id).hidden=!msg;}
 
 function applyLang(){

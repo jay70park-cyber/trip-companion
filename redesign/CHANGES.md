@@ -191,3 +191,9 @@
 ## 2026-12-19 — Production release (main) + 13 walking courses made public
 - Removed `"preview": true` from the 13 new courses (pipeline/stories/*.json and _mk_suwon.py/_mk_kto.py) → stories workflow republishes data `courses/` for production.
 - main ← dev: course links + drama label, chips 3×3, All chip (guide-tone avatar | 전체 보기 / 한국관광공사 관광정보 | round flag), sw tc-shell-v48. Backup branch backup-main-1219 = 12e6914.
+
+## 2026-12-19 — List cards: fit for large text / Chrome zoom (dev)
+- Jay's phone (Chrome zoom ≈ 140% → about 293 px wide): distance line used the mono font, which spread Korean words apart and left "m" alone on a line. Now body font, and fmtD joins number and unit with a no-break space.
+- Festival status badge ("종료 10.11") sits on its own line above the name instead of splitting the name.
+- v2.js: a list drawn before v2.js finished loading (slow network right after an update) now still gets its full-width button row and Save button; Save is never added twice.
+- sw.js: tc-shell-v49. Checked at 270 / 293 / 411 px: every card has guide · map · save on one row, no script errors.

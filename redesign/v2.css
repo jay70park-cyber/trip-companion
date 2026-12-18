@@ -250,3 +250,8 @@ ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
 #chips .chipflag{width:46px;height:46px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #fff}
 #chips.two button.allchip{grid-column:1/-1}
 #chips.two button:last-child{grid-column:1/-1}
+/* 12/19 screen fit (large phone text / Chrome zoom ≈ 290 px wide):
+   distance line in the body font (the mono font spread Korean words apart and dropped "m" to its own line);
+   festival status badge on its own line above the name instead of pushing the name into two broken lines */
+ol.places>li .dl,ol.places>li .dl .d{font-family:inherit;font-variant-numeric:tabular-nums}
+#list .t>.badge.ev{display:table;margin:0 0 3px}
