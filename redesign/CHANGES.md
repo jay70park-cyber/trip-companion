@@ -209,3 +209,4 @@
 - .github/workflows/layout.yml: runs on every dev push touching the screen, against the live dev site once this commit is deployed.
 - Fixes found by the first run: language and card buttons now ≥34–36 px tall (were 29); numbers and units joined everywhere incl. course/guide data text ("6 km" split); chips fall back to two columns when the aligned layout would cut a name (en 360 "Attractions"); Japanese 買い物 instead of ショッピング (did not fit at 270 px).
 - sw.js tc-shell-v51. Local run ko/en/ja (recorded data) and zhs/zht (no data): PASS.
+- Follow-up 303bca6: CI on live data found the Korean food list 378 px wide at 293 px (a long unbroken name); names/address/distance now wrap inside the card. R1 report names the widest element. sw v52. CI Layout check on dev: PASS (25 screens × 14 steps).
