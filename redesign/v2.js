@@ -68,12 +68,16 @@ renderChips=function(){_renderChips.apply(this,arguments);
     const label=EMOJI2IC[head]||/\p{Extended_Pictographic}/u.test(head)?txt.slice(sp+1):txt;
     b.innerHTML=CHIP_IC[key];b.append(document.createTextNode(label));
   }
-  // "All" (12/18, Jay): his guide avatar on the left, the label in the middle, the Korean flag on the right
+  // "All" (12/18, Jay): guide avatar | "See all" + data source | round Korean flag.
+  // The second line names the data source, not a recommendation: the places are KTO tourism data, KTO did not pick them.
+  const ALLTXT={en:["See all","Korea Tourism Organization data"],ko:["전체 보기","한국관광공사 관광정보"],ja:["すべて見る","韓国観光公社の観光情報"],
+    zhs:["查看全部","韩国观光公社旅游信息"],zht:["查看全部","韓國觀光公社旅遊資訊"]};
   const all=document.querySelector("#chips button");
-  if(all){const label=all.textContent;all.classList.add("allchip");all.innerHTML="";
-    const av=document.createElement("img");av.src="icons/guide-jay.webp";av.alt="";av.width=38;av.height=38;av.className="chipav";av.decoding="async";
-    const fl=document.createElement("span");fl.className="chipflag";fl.setAttribute("aria-hidden","true");fl.textContent="🇰🇷";
-    all.append(av,el("span","chiplabel",label),fl);}
+  if(all){const [t1,t2]=ALLTXT[lang]||ALLTXT.en;all.classList.add("allchip");all.innerHTML="";
+    const av=document.createElement("img");av.src="icons/guide-jay.webp";av.alt="";av.width=46;av.height=46;av.className="chipav";av.decoding="async";
+    const fl=document.createElement("img");fl.src="icons/kr-round.svg";fl.alt="";fl.width=34;fl.height=34;fl.className="chipflag";
+    const tx=el("span","chiptext");tx.append(el("b",null,t1),el("small",null,t2));
+    all.append(av,tx,fl);all.setAttribute("aria-label",t1);}
   if(typeof fitChips==="function")fitChips();
 };
 
