@@ -182,3 +182,8 @@
 - 12/18: "All" chip, second version (Jay's frame: avatar with thumbs-up on the left, two lines in the middle, round Korean flag on the right). Middle: "전체 보기 / 한국관광공사 관광정보" (5 languages). Jay asked for "한국관광공사 추천"; the app shows KTO tourism data, KTO does not recommend these places, and an endorsement next to a national flag could read as an official government app (Play deceptive-behaviour / government-affiliation rules), so the line names the data source instead. Flag: icons/kr-round.svg, drawn to the official Taegukgi proportions (3:2, taeguk ½ height, trigrams ☰☵☲☷ at the corners) and cropped to a circle. Avatar: wider crop with the thumbs-up (icons/guide-jay.webp, 2.9 KB). Two-across layout keeps the All chip full width and lets the last chip span the row. Checked ko 411 1.3× (selected / not), en 390, ja 360, zhs 270. Service worker tc-shell-v47.
 - 12/18: "All" chip — middle text centred (Jay).
 - 12/18: "All" chip — avatar and flag circles both 46 px, equal 5 px edge on both sides (Jay).
+
+## 2026-12-19 — All chip: avatar retoned to guide palette (dev)
+- icons/guide-jay.webp: background removed (rainbow/white) and replaced with a soft beige disc (app bg tone); purple shirt recoloured to guide green (#1f5f54, app accent family). Thumbs-up and sparkles kept; stray rainbow patch near the thumb removed. 128 px, ~2.9 KB.
+- sw.js: tc-shell-v48 so installed apps pick up the new icon.
+- Checked: chips3 (ko 411 1.3×, en 390, ja 360, zhs 270) cut 0.
