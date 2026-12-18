@@ -236,3 +236,10 @@ ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
 .courselink{margin:10px 0;padding:10px 12px;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:12px}
 .courselink .eyebrow{margin-bottom:6px}
 .courselink button{display:block;width:100%;text-align:left;margin-top:6px;white-space:normal}
+/* category chips: "All" on its own row + 3×3 grid; .two = two across when labels don't fit (12/18) */
+#chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#chips button{justify-content:center;min-width:0;white-space:nowrap}
+#chips button:first-child{grid-column:1/-1}
+#chips.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#chips.two button:first-child{grid-column:auto}
+

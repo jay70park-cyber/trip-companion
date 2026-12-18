@@ -582,7 +582,13 @@ function renderChips(){
     const b=el("button",null,(ic?ic+" ":"")+name);b.type="button";b.setAttribute("aria-pressed",String(id===cat));
     b.onclick=()=>{cat=id;renderChips();search();};$("chips").append(b);
   }
+  fitChips();
 }
+/* category chips (12/18, Jay: one chip left alone on the last row): "All" on its own row, the other nine in a 3×3 grid
+   of equal cells; if a label doesn't fit three across (big text, narrow phone), two across with "All" as one of ten. */
+function fitChips(){const c=$("chips");if(!c)return;c.classList.remove("two");
+  requestAnimationFrame(()=>{if([...c.children].some(b=>b.scrollWidth>b.clientWidth+1))c.classList.add("two");});}
+addEventListener("resize",()=>fitChips());
 function setLang(l){lang=l;store.set("lang",l);if(window.naver&&window.naver.maps){location.reload();return;}lastItems=null;$("list").innerHTML="";$("guide").hidden=true;applyLang();search();}
 /* Language switch: EN · 한국어 · 日本語 · 中文▾ (简体 / 繁體 in a small menu) */
 (function(){
