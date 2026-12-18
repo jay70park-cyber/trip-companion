@@ -232,7 +232,7 @@ write({
                "華虹門は水原川が城を通る所に建てられた北水門で、大きさの違う七つの虹形の水門があります。中央の水門を最も広くして大雨にも備えました。華虹門の下の最初の橋は『ソンジェ背負って走れ』でソンジェがソルに告白した場所で、今もファンの撮影スポット。水門がライトアップされる夜景も美しいです。水原川の散歩道は二人の桜デートの場所でもあります。",
                "华虹门是水原川穿城处的北水门，有七个大小不同的拱形水门，中间最宽，以便大雨时排水。华虹门下的第一座桥，就是《背着善宰跑》中善宰向率儿告白的地方，至今仍是粉丝拍照的热门地点，水门亮灯的夜景尤其美。水原川步道也是两人樱花约会的地方。",
                "華虹門是水原川穿城處的北水門，有七個大小不同的拱形水門，中間最寬，以便大雨時排水。華虹門下的第一座橋，就是《背著善宰跑》中善宰向率兒告白的地方，至今仍是粉絲拍照的熱門地點，水門亮燈的夜景尤其美。水原川步道也是兩人櫻花約會的地方。"),
-             [kto("화홍문"), DRAMA_COL, DRAMA_MAP], year="1796"),
+             [kto("화홍문"), DRAMA_COL, DRAMA_MAP], year="1796", snapM=60),
         stop("용연", 37.287886, 127.018386,
              T("Yongyeon Pond & Banghwasuryujeong", "용연과 방화수류정", "龍淵と訪花随柳亭", "龙渊与访花随柳亭", "龍淵與訪花隨柳亭"),
              T("The pond below the pavilion Banghwasuryujeong is where Seon-jae and Sol ride bicycles together. Built in 1794 as the fortress's northeast corner tower, the pavilion was named for its view — 'seeking flowers and following willows' — and King Jeongjo rested here on his visits. Its unusual plan and roof make it look different from every side.",
