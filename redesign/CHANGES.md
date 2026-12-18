@@ -202,3 +202,10 @@
 - Korean chip names: 관광지→관광, 문화시설→문화, 음식점→음식 (others already 2 characters; 섬 stays).
 - v2.js wraps fitChips: after 3- or 2-column choice, every chip gets the same left padding so icons start at one x and text at one x (the widest chip's icon+text block is centred; a chip spanning the last row keeps the column edge). All languages.
 - sw.js tc-shell-v50. Checked ko 293/411, en 293/390, ja 360, zhs 270: one icon x and one text x per screen, nothing cut, no errors.
+
+## 2026-12-19 — Layout principles, checklist and automatic check
+- redesign/LAYOUT.md: base widths (270/293/360/390/411 px, 5 languages), rules R1–R10 with the case that broke each, per-change checklist.
+- tests/layout_check.py: Chromium check of 14 screens (home, list, festival, food, guide, course, hiking, saved…) per language × width; exit 1 on any rule failure; screenshots for review.
+- .github/workflows/layout.yml: runs on every dev push touching the screen, against the live dev site once this commit is deployed.
+- Fixes found by the first run: language and card buttons now ≥34–36 px tall (were 29); numbers and units joined everywhere incl. course/guide data text ("6 km" split); chips fall back to two columns when the aligned layout would cut a name (en 360 "Attractions"); Japanese 買い物 instead of ショッピング (did not fit at 270 px).
+- sw.js tc-shell-v51. Local run ko/en/ja (recorded data) and zhs/zht (no data): PASS.

@@ -1,0 +1,32 @@
+name: Layout check
+# 12/19: every push to dev that touches the screen is checked on the live dev site (real data),
+# 5 languages x 5 phone widths, rules in redesign/LAYOUT.md. Red = do not report, fix first.
+on:
+  push:
+    branches: [dev]
+    paths: ["index.html", "redesign/**", "sw.js", "icons/**", "tests/layout_check.py", ".github/workflows/layout.yml"]
+  workflow_dispatch:
+concurrency: { group: layout-dev, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the dev deploy of this commit
+        run: |
+          want=$(grep -o 'tc-shell-v[0-9]*' sw.js | head -1)
+          for i in $(seq 1 40); do
+            got=$(curl -fsSL "https://dev--classy-puffpuff-3becd9.netlify.app/sw.js?t=$(date +%s)" | grep -o 'tc-shell-v[0-9]*' | head -1 || true)
+            echo "want $want got $got"; [ "$got" = "$want" ] && exit 0; sleep 15
+          done
+          echo "dev site did not update in time"; exit 1
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.* && python -m playwright install --with-deps chromium
+      - name: Check layout
+        env: { BASE: "https://dev--classy-puffpuff-3becd9.netlify.app", OUT: layout-out }
+        run: sleep 20 && python tests/layout_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: layout-out, path: layout-out, retention-days: 14 }

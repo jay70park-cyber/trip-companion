@@ -255,3 +255,6 @@ ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
    festival status badge on its own line above the name instead of pushing the name into two broken lines */
 ol.places>li .dl,ol.places>li .dl .d{font-family:inherit;font-variant-numeric:tabular-nums}
 #list .t>.badge.ev{display:table;margin:0 0 3px}
+/* 12/19 LAYOUT.md rule 5: every tap target at least 36 px high (language switch was 29, card buttons 29–30) */
+.lang button{min-height:34px}
+ol.places>li>.acts>*:not(.savebtn){min-height:36px;display:inline-flex;align-items:center;justify-content:center}

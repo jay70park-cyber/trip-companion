@@ -99,14 +99,26 @@ const _fitChips=fitChips;
 fitChips=function(){const c=$("chips");if(!c)return _fitChips.apply(this,arguments);
   const bs=[...c.querySelectorAll("button:not(.allchip)")];bs.forEach(b=>{b.style.paddingLeft="";b.style.paddingRight="";b.style.justifyContent="";});
   _fitChips.apply(this,arguments);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    const inner=b=>{const sv=b.querySelector("svg"),tn=[...b.childNodes].find(n=>n.nodeType===3);if(!tn)return 0;const r=document.createRange();r.selectNodeContents(tn);
+  const inner=b=>{const sv=b.querySelector("svg"),tn=[...b.childNodes].find(n=>n.nodeType===3);if(!tn)return 0;const r=document.createRange();r.selectNodeContents(tn);
       return (sv?sv.getBoundingClientRect().width+(parseFloat(getComputedStyle(b).columnGap)||0):0)+r.getBoundingClientRect().width;};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fitChipsAlign(c,bs,inner)));};
+function fitChipsAlign(c,bs,inner){
     const maxIn=Math.max(0,...bs.map(inner));
-    const colW=Math.min(...bs.map(b=>b.getBoundingClientRect().width)),pad=Math.max(6,Math.floor((colW-maxIn)/2)-2);   // a chip spanning the last row keeps the column's left edge
+    const colW=Math.min(...bs.map(b=>b.getBoundingClientRect().width));
+    // same start for all needs the widest icon+text plus both edges to fit; if not, use two columns (LAYOUT.md rule 7)
+    if(colW-maxIn<20&&!c.classList.contains("two")){c.classList.add("two");return requestAnimationFrame(()=>fitChipsAlign(c,bs,inner));}
+    const pad=Math.max(6,Math.floor((colW-maxIn)/2)-2);   // a chip spanning the last row keeps the column's left edge
     for(const b of bs){
       b.style.justifyContent="flex-start";b.style.paddingLeft=pad+"px";b.style.paddingRight="4px";}
-  }));};
+}
+// 12/19 LAYOUT.md rule 8: a number and its unit never split across lines ("6" / "km"). Any text the app draws —
+// including course and guide text from data files — gets a no-break space between them.
+const UNIT_RE=/(\d)[ ](m|km|min|분|分钟|分)(?![A-Za-z])/g;
+function joinUnits(root){if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while((n=tw.nextNode())){const v=n.nodeValue;if(/\d /.test(v)){const w=v.replace(UNIT_RE,"$1\u00a0$2");if(w!==v)n.nodeValue=w;}}}
+new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes)if(a.nodeType===1)joinUnits(a);else if(a.nodeType===3&&a.parentNode)joinUnits(a.parentNode);})
+  .observe(document.body,{childList:true,subtree:true});
+joinUnits(document.body);
 const _renderList=renderList;
 renderList=function(items){_renderList.apply(this,arguments);
   [...$("list").children].forEach((li,i)=>{const it=items[i],acts=li.querySelector(".acts");if(it&&acts&&!acts.querySelector(".savebtn"))acts.append(saveBtn("place",it));});};
