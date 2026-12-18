@@ -2004,7 +2004,7 @@ const noteFor=(type,theme)=>theme==="drama"?t("dramaNote"):type==="story"?t("sto
 function courseLinks(it,g,after){
   loadCourseIndex().then(ix=>{
     if(current!==it||!ix)return;const id=String(it.contentid||"");
-    const zs=(ix.zones||[]).filter(z=>Array.isArray(z.places)&&z.places.includes(id));if(!zs.length)return;
+    const zs=(ix.zones||[]).filter(z=>Array.isArray(z.places)&&z.places.includes(id)).sort((a,b)=>L10(a.name).localeCompare(L10(b.name),undefined,{numeric:true}));if(!zs.length)return;
     const box=el("div","courselink");box.append(el("div","eyebrow",t("courseLinkTitle")));
     for(const z of zs){const b=el("button","ghost",L10(z.name));b.type="button";b.onclick=()=>openCourse(z.id);
       box.append(b,el("div","meta",t("courseStats")(z.stops,fmtKm(z.distanceM),z.durationMin)));}
