@@ -1,0 +1,178 @@
+{
+ "id": "seoul_seongbuk",
+ "places": [
+  "1953117"
+ ],
+ "type": "story",
+ "preview": true,
+ "areas": [],
+ "name": {
+  "en": "Seongbuk-dong: Houses of Writers and Artists",
+  "ko": "성북동: 문인과 예술가의 집",
+  "ja": "城北洞：文人と芸術家の家",
+  "zhs": "城北洞：文人与艺术家之家",
+  "zht": "城北洞：文人與藝術家之家"
+ },
+ "start": {
+  "poi": "한성대입구역 6번출구",
+  "lat": 37.588765,
+  "lng": 127.006239,
+  "label": {
+   "en": "Hansung Univ. Station Exit 6 (Line 4)",
+   "ko": "한성대입구역 6번 출구 (4호선)",
+   "ja": "漢城大入口駅6番出口（4号線）",
+   "zhs": "汉城大入口站6号出口（4号线）",
+   "zht": "漢城大入口站6號出口（4號線）"
+  }
+ },
+ "intro": {
+  "en": "A hillside neighbourhood just outside the city wall where writers, painters and independence fighters lived. Visit the homes of a museum director, a novelist and a poet-monk, a temple born from a famous gift, and Bukjeong village clinging to the wall as it looked in the 1970s–80s. Based on KTO's course; the mountain gate Sukjeongmun is left out, Choi Sunu's house and Bukjeong village added.",
+  "ko": "도성 바로 바깥, 문인과 화가, 독립운동가들이 살던 언덕 동네입니다. 박물관장과 소설가, 시인이자 승려의 집, 한 사람의 기부로 태어난 절, 그리고 1970~80년대 모습 그대로 성곽에 기댄 북정마을을 둘러봅니다. 한국관광공사 추천 코스를 바탕으로 산 위의 숙정문은 빼고 최순우 옛집과 북정마을을 더했습니다.",
+  "ja": "都城のすぐ外、文人や画家、独立運動家が暮らした丘の町です。博物館長、小説家、詩人で僧侶だった人の家、一人の寄付から生まれた寺、そして1970〜80年代の姿のまま城壁に寄り添う北亭村を巡ります。韓国観光公社のコースをもとに、山上の粛靖門を外し、崔淳雨旧宅と北亭村を加えました。",
+  "zhs": "位于都城外的山坡街区，曾住着文人、画家和独立运动人士。走访博物馆馆长、小说家、诗人兼僧人的故居，一座因一份捐赠而诞生的寺庙，以及保留1970–80年代样貌、依城墙而建的北亭村。依据韩国观光公社路线，去掉了山上的肃靖门，加入崔淳雨故居和北亭村。",
+  "zht": "位於都城外的山坡街區，曾住著文人、畫家和獨立運動人士。走訪博物館館長、小說家、詩人兼僧人的故居，一座因一份捐贈而誕生的寺廟，以及保留1970–80年代樣貌、依城牆而建的北亭村。依據韓國觀光公社路線，去掉了山上的肅靖門，加入崔淳雨故居和北亭村。"
+ },
+ "stops": [
+  {
+   "poi": "최순우옛집",
+   "lat": 37.592977,
+   "lng": 127.00035,
+   "year": "1976",
+   "name": {
+    "en": "Choi Sunu's House",
+    "ko": "최순우 옛집",
+    "ja": "崔淳雨旧宅",
+    "zhs": "崔淳雨故居",
+    "zht": "崔淳雨故居"
+   },
+   "text": {
+    "en": "A 1930s hanok where Choi Sunu (1916–1984), director of the National Museum of Korea and author of the beloved essay 'Leaning on the Entasis Pillar of Muryangsujeon', lived his last years. Citizens bought it through the Korean National Trust to save it from demolition. The small house and garden show his eye for simple Korean beauty.",
+    "ko": "국립중앙박물관장을 지내고 〈무량수전 배흘림기둥에 기대서서〉로 사랑받은 혜곡 최순우(1916~1984)가 말년을 보낸 1930년대 한옥입니다. 헐릴 위기에 시민들이 한국내셔널트러스트를 통해 사들여 지켜 냈습니다. 작은 집과 마당에서 그가 아낀 소박한 한국의 아름다움을 느낄 수 있습니다.",
+    "ja": "国立中央博物館長を務め、随筆『無量寿殿の胴張りの柱にもたれて』で愛された崔淳雨（1916〜1984）が晩年を過ごした1930年代の韓屋です。取り壊しの危機に市民が韓国ナショナルトラストを通じて買い取り守りました。小さな家と庭に、彼が愛した素朴な韓国の美が感じられます。",
+    "zhs": "曾任国立中央博物馆馆长、以随笔《倚靠无量寿殿的梭柱》广受喜爱的崔淳雨（1916–1984）晚年居住的1930年代韩屋。面临拆除时，市民通过韩国国民信托买下保存。小小的房子和庭院里能感受到他珍爱的朴素韩国之美。",
+    "zht": "曾任國立中央博物館館長、以隨筆《倚靠無量壽殿的梭柱》廣受喜愛的崔淳雨（1916–1984）晚年居住的1930年代韓屋。面臨拆除時，市民透過韓國國民信託買下保存。小小的房子和庭院裡能感受到他珍愛的樸素韓國之美。"
+   },
+   "sources": [
+    {
+     "label": "한국내셔널트러스트 — 혜곡최순우기념관",
+     "url": "https://www.nationaltrust.or.kr/"
+    }
+   ]
+  },
+  {
+   "poi": "수연산방",
+   "lat": 37.595053,
+   "lng": 126.994836,
+   "year": "1933",
+   "name": {
+    "en": "Suyeonsanbang (Yi Tae-jun's House)",
+    "ko": "수연산방 (상허 이태준 가옥)",
+    "ja": "寿硯山房（李泰俊の家）",
+    "zhs": "寿砚山房（李泰俊故居）",
+    "zht": "壽硯山房（李泰俊故居）"
+   },
+   "text": {
+    "en": "The novelist Yi Tae-jun lived here from 1933 to 1946 and wrote many of his works under the name Suyeonsanbang. The neat T-shaped hanok is a designated folk heritage house; his granddaughter now runs it as a traditional tea house, so you can sit in the rooms where he wrote.",
+    "ko": "소설가 상허 이태준이 1933년부터 1946년까지 살며 많은 작품을 쓴 집으로, 당호를 '수연산방'이라 했습니다. 대청을 가운데 둔 T자형의 아담한 한옥으로 서울시 민속문화유산입니다. 지금은 손녀가 전통찻집으로 운영해, 그가 글을 쓰던 방에 앉아 차를 마실 수 있습니다.",
+    "ja": "小説家・李泰俊が1933年から1946年まで暮らし多くの作品を書いた家で、号を「寿硯山房」としました。大庁を中心にしたT字形のこぢんまりした韓屋で、ソウル市の民俗文化遺産です。今は孫娘が伝統茶房として営み、彼が執筆した部屋でお茶を楽しめます。",
+    "zhs": "小说家李泰俊1933年至1946年居住于此，写下许多作品，并将书斋取名“寿砚山房”。以大厅为中心的T字形小巧韩屋，是首尔市民俗文化遗产。现由他的孙女经营为传统茶馆，可以坐在他写作的房间里喝茶。",
+    "zht": "小說家李泰俊1933年至1946年居住於此，寫下許多作品，並將書齋取名「壽硯山房」。以大廳為中心的T字形小巧韓屋，是首爾市民俗文化遺產。現由他的孫女經營為傳統茶館，可以坐在他寫作的房間裡喝茶。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 수연산방",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%88%98%EC%97%B0%EC%82%B0%EB%B0%A9"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 성북동 마을과 고택, 예술가들의 이야기",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=성북동 마을과 고택, 예술가들의 이야기"
+    }
+   ]
+  },
+  {
+   "poi": "길상사",
+   "lat": 37.598545,
+   "lng": 126.993943,
+   "year": "1997",
+   "name": {
+    "en": "Gilsangsa Temple",
+    "ko": "길상사",
+    "ja": "吉祥寺",
+    "zhs": "吉祥寺",
+    "zht": "吉祥寺"
+   },
+   "text": {
+    "en": "Once the grand restaurant Daewongak. Moved by the monk Beopjeong's teaching of 'non-possession', its owner Kim Young-han gave the land and some 40 buildings, and it opened as a temple in 1997. Look for the gentle Bodhisattva statue by Choi Jong-tae, a Catholic sculptor, and the hall that keeps Beopjeong's belongings. Quiet meditation rooms are open to all.",
+    "ko": "옛 요정 대원각 자리입니다. 법정스님의 '무소유'에 감동한 주인 김영한이 7천여 평의 땅과 40여 동의 건물을 기증해 1997년 절로 문을 열었습니다. 가톨릭 신자인 조각가 최종태가 만든 온화한 관세음보살상과 법정스님의 유품을 모신 진영각을 꼭 보세요. 누구나 쓸 수 있는 명상 공간 '침묵의 집'도 있습니다.",
+    "ja": "かつての料亭・大苑閣の跡です。法頂僧侶の「無所有」の教えに感動した主人・金英韓が土地と40余棟の建物を寄贈し、1997年に寺として開かれました。カトリック信者の彫刻家・崔鍾泰による穏やかな観世音菩薩像と、法頂僧侶の遺品を祀る真影閣をぜひ。誰でも使える瞑想の場「沈黙の家」もあります。",
+    "zhs": "原是高级餐馆大苑阁。店主金英韩被法顶法师“无所有”的思想感动，捐出土地和40多栋建筑，1997年作为寺庙开放。别错过天主教雕塑家崔钟泰所作的温和观世音菩萨像，以及供奉法顶法师遗物的真影阁。还有人人可用的冥想空间“沉默之家”。",
+    "zht": "原是高級餐館大苑閣。店主金英韓被法頂法師「無所有」的思想感動，捐出土地和40多棟建築，1997年作為寺廟開放。別錯過天主教雕塑家崔鍾泰所作的溫和觀世音菩薩像，以及供奉法頂法師遺物的真影閣。還有人人可用的冥想空間「沉默之家」。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 길상사(서울)",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B8%B8%EC%83%81%EC%82%AC%28%EC%84%9C%EC%9A%B8%29"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 성북동 마을과 고택, 예술가들의 이야기",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=성북동 마을과 고택, 예술가들의 이야기"
+    }
+   ]
+  },
+  {
+   "poi": "만해한용운심우장",
+   "lat": 37.593623,
+   "lng": 126.991659,
+   "year": "1933",
+   "name": {
+    "en": "Simujang (Han Yong-un's House)",
+    "ko": "심우장 (만해 한용운 집)",
+    "ja": "尋牛荘（韓龍雲の家）",
+    "zhs": "寻牛庄（韩龙云故居）",
+    "zht": "尋牛莊（韓龍雲故居）"
+   },
+   "text": {
+    "en": "Han Yong-un — Buddhist reformer, independence activist and poet, one of the 33 signers of the 1919 Declaration — lived here from 1933 until 1944. The tiny five-bay house faces north, said to be so he would not face the Japanese Government-General. The name, 'seeking the ox', comes from a Buddhist parable of searching for enlightenment; he planted the juniper in the yard himself.",
+    "ko": "3·1운동 민족대표 33인 중 한 사람이자 불교 개혁가, 독립운동가, 시인인 만해 한용운이 1933년부터 1944년까지 살았던 집입니다. 다섯 칸에 불과한 작은 집이 북향인 것은 조선총독부를 등지려 했기 때문이라고 전합니다. '심우장'은 깨달음을 찾는 일을 소를 찾는 데 비유한 불교 설화에서 따왔고, 마당의 향나무는 만해가 직접 심었습니다.",
+    "ja": "三・一運動の民族代表33人の一人で、仏教改革者・独立運動家・詩人の韓龍雲が1933年から1944年まで暮らした家です。わずか5間の小さな家が北向きなのは、朝鮮総督府に背を向けるためだったと伝わります。「尋牛」は悟りを求めることを牛探しに例えた仏教説話から。庭のビャクシンは彼自身が植えました。",
+    "zhs": "三一运动33位民族代表之一、佛教改革者、独立运动家兼诗人韩龙云于1933年至1944年居住于此。这座只有五间的小屋朝北，据说是为了背对朝鲜总督府。“寻牛”出自把追寻开悟比作寻牛的佛教故事，院中的桧柏是他亲手种的。",
+    "zht": "三一運動33位民族代表之一、佛教改革者、獨立運動家兼詩人韓龍雲於1933年至1944年居住於此。這座只有五間的小屋朝北，據說是為了背對朝鮮總督府。「尋牛」出自把追尋開悟比作尋牛的佛教故事，院中的檜柏是他親手種的。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 만해한용운심우장",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%A7%8C%ED%95%B4%ED%95%9C%EC%9A%A9%EC%9A%B4%EC%8B%AC%EC%9A%B0%EC%9E%A5"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 성북동 마을과 고택, 예술가들의 이야기",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=성북동 마을과 고택, 예술가들의 이야기"
+    }
+   ]
+  },
+  {
+   "poi": "북정마을",
+   "lat": 37.592648,
+   "lng": 126.992482,
+   "name": {
+    "en": "Bukjeong Village",
+    "ko": "북정마을",
+    "ja": "北亭村",
+    "zhs": "北亭村",
+    "zht": "北亭村"
+   },
+   "text": {
+    "en": "One of the last 'moon villages' by the old city wall. Building was once banned near the wall, but under Japanese rule and after the Korean War, people pouring into Seoul cut into the slope and built homes against it, along lanes that still look as they did in the 1970s–80s. People live here: please be quiet. The wall path runs just above the village.",
+    "ko": "도성 성곽에 기대어 생긴, 사대문 밖에 마지막으로 남은 달동네 가운데 하나입니다. 본래 성벽 가까이에는 집을 지을 수 없었지만, 일제강점기와 한국전쟁 뒤 서울로 몰려든 사람들이 비탈을 깎아 성곽에 기대 집을 짓고 골목을 냈습니다. 1970~80년대 모습이 남아 있습니다. 주민이 사는 곳이니 조용히 걸어 주세요. 마을 위로 성곽길이 이어집니다.",
+    "ja": "都城の城壁に寄り添ってできた、最後に残るタルトンネ（坂の上の町）の一つです。もとは城壁の近くに家を建てられませんでしたが、日本統治時代と朝鮮戦争後にソウルへ集まった人々が斜面を削り、城壁にもたれて家を建て路地をつくりました。1970〜80年代の姿が残ります。住民が暮らす場所なので静かに歩いてください。村の上に城郭の道が続きます。",
+    "zhs": "依城墙而生、仅存的“月亮村”（山坡贫民区）之一。原本城墙附近禁止建房，但日据时期和朝鲜战争后涌入首尔的人们削坡靠着城墙盖房、开出巷弄，至今保留着1970–80年代的样貌。这里有居民生活，请安静行走。村子上方就是城墙步道。",
+    "zht": "依城牆而生、僅存的「月亮村」（山坡貧民區）之一。原本城牆附近禁止建房，但日據時期和韓戰後湧入首爾的人們削坡靠著城牆蓋房、開出巷弄，至今保留著1970–80年代的樣貌。這裡有居民生活，請安靜行走。村子上方就是城牆步道。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 북정마을",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B6%81%EC%A0%95%EB%A7%88%EC%9D%84"
+    }
+   ]
+  }
+ ]
+}

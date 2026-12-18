@@ -1,0 +1,191 @@
+{
+ "id": "jeju_mandeok",
+ "places": [
+  "2030576"
+ ],
+ "type": "story",
+ "preview": true,
+ "areas": [
+  "jeju_city"
+ ],
+ "name": {
+  "en": "Jeju: In the Steps of Kim Man-deok",
+  "ko": "제주 김만덕을 따라 걷는 산책",
+  "ja": "済州 金万徳をたどる散歩",
+  "zhs": "济州追随金万德的散步",
+  "zht": "濟州追隨金萬德的散步"
+ },
+ "start": {
+  "poi": "김만덕기념관",
+  "lat": 33.515875,
+  "lng": 126.530391,
+  "label": {
+   "en": "Kim Man-deok Memorial Hall",
+   "ko": "김만덕기념관",
+   "ja": "金万徳記念館",
+   "zhs": "金万德纪念馆",
+   "zht": "金萬德紀念館"
+  }
+ },
+ "intro": {
+  "en": "Kim Man-deok (1739–1812) rose from a hard childhood to become one of Jeju's great merchants. When famine struck the island in the 1790s she spent her fortune on grain from the mainland and saved thousands; King Jeongjo rewarded her by granting her wish to see Mt Geumgang, a journey few islanders — and fewer women — could make. Walk from her memorial along the old port to the hill shrine that honours her and the lighthouse above Jeju harbour. Based on KTO's course.",
+  "ko": "김만덕(1739~1812)은 어려운 어린 시절을 딛고 제주의 큰 상인이 되었습니다. 1790년대 제주에 큰 흉년이 들자 전 재산으로 육지의 곡식을 사들여 수많은 사람을 살렸고, 정조는 그 공을 기려 섬 사람, 그것도 여성으로서는 어려웠던 금강산 구경의 소원을 들어주었습니다. 기념관에서 옛 포구를 지나 그녀를 기리는 모충사, 제주항을 내려다보는 사라봉과 산지등대까지 걷습니다. 한국관광공사 추천 코스를 바탕으로 했습니다.",
+  "ja": "金万徳（1739〜1812）は苦しい幼少期を乗り越えて済州の大商人になりました。1790年代に済州が大飢饉に見舞われると全財産で本土の穀物を買い入れて多くの人を救い、正祖はその功をたたえ、島の人、それも女性には難しかった金剛山見物の願いをかなえました。記念館から古い港を通り、彼女を祀る慕忠祠、済州港を見下ろす紗羅峰と山地灯台まで歩きます。韓国観光公社のコースをもとにしています。",
+  "zhs": "金万德（1739–1812）克服艰苦的童年，成为济州大商人。1790年代济州发生大饥荒，她倾尽家财从内陆购粮，救活了许多人；正祖为表彰她，满足了她去看金刚山的心愿——这对岛民尤其是女性来说极为难得。从纪念馆出发，经过旧港口，走到纪念她的慕忠祠、俯瞰济州港的纱罗峰和山地灯塔。依据韩国观光公社路线。",
+  "zht": "金萬德（1739–1812）克服艱苦的童年，成為濟州大商人。1790年代濟州發生大饑荒，她傾盡家財從內陸購糧，救活了許多人；正祖為表彰她，滿足了她去看金剛山的心願——這對島民尤其是女性來說極為難得。從紀念館出發，經過舊港口，走到紀念她的慕忠祠、俯瞰濟州港的紗羅峰和山地燈塔。依據韓國觀光公社路線。"
+ },
+ "stops": [
+  {
+   "poi": "김만덕기념관",
+   "lat": 33.515875,
+   "lng": 126.530391,
+   "year": "1739",
+   "name": {
+    "en": "Kim Man-deok Memorial Hall",
+    "ko": "김만덕기념관",
+    "ja": "金万徳記念館",
+    "zhs": "金万德纪念馆",
+    "zht": "金萬德紀念館"
+   },
+   "text": {
+    "en": "A museum of her life and of the spirit of giving — Korea's first exhibition hall devoted to the culture of sharing. It covers her thrift, her trading, the famine relief and the journey to the capital and Geumgangsan, and invites you to take part in sharing programmes.",
+    "ko": "김만덕의 삶과 나눔 정신을 기리는 기념관이자 우리나라 최초의 나눔문화전시관입니다. 근검절약과 상인으로서의 도전, 흉년 구휼, 한양과 금강산 여정까지 그녀의 이야기를 보여 주고, 나눔을 직접 체험하는 프로그램도 운영합니다.",
+    "ja": "金万徳の生涯と分かち合いの精神をたたえる記念館で、韓国初の「分かち合い文化展示館」です。倹約と商人としての挑戦、飢饉の救済、漢陽と金剛山への旅まで彼女の物語を紹介し、分かち合いを体験するプログラムもあります。",
+    "zhs": "纪念金万德一生与分享精神的纪念馆，也是韩国第一座分享文化展示馆。展示她的勤俭、经商挑战、赈济饥荒以及前往汉阳和金刚山的旅程，还有亲身体验分享的活动。",
+    "zht": "紀念金萬德一生與分享精神的紀念館，也是韓國第一座分享文化展示館。展示她的勤儉、經商挑戰、賑濟饑荒以及前往漢陽和金剛山的旅程，還有親身體驗分享的活動。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 김만덕기념관",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B9%80%EB%A7%8C%EB%8D%95%EA%B8%B0%EB%85%90%EA%B4%80"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 제주의 여장부 김만덕을 따라 걷는 산책",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=제주의 여장부 김만덕을 따라 걷는 산책"
+    }
+   ]
+  },
+  {
+   "poi": "김만덕객주",
+   "lat": 33.516372,
+   "lng": 126.532118,
+   "snapM": 150,
+   "name": {
+    "en": "Kim Man-deok Inn (Gaekju)",
+    "ko": "김만덕 객주",
+    "ja": "金万徳客主",
+    "zhs": "金万德客主",
+    "zht": "金萬德客主"
+   },
+   "text": {
+    "en": "A re-creation of the kind of gaekju — a merchants' inn and wholesale house — that Kim Man-deok ran by the Sanjicheon port, where goods from the mainland and Jeju's own products changed hands. The thatched houses show how island trade worked in her time.",
+    "ko": "김만덕이 산지천 포구 가까이에서 운영했던 객주(상인들의 숙소 겸 도매상)를 재현한 곳입니다. 육지에서 온 물건과 제주 특산물이 거래되던 포구 상업의 모습을 초가들로 보여 줍니다.",
+    "ja": "金万徳が山地川の港近くで営んだ客主（商人の宿兼問屋）を再現した場所です。本土からの品物と済州の特産物が取引された港の商いの様子を、わらぶきの家で伝えます。",
+    "zhs": "重现金万德在山地川港口附近经营的客主（商人客栈兼批发行），用茅草屋展示当年内陆货物与济州特产在港口交易的景象。",
+    "zht": "重現金萬德在山地川港口附近經營的客主（商人客棧兼批發行），用茅草屋展示當年內陸貨物與濟州特產在港口交易的景象。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 김만덕기념관",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B9%80%EB%A7%8C%EB%8D%95%EA%B8%B0%EB%85%90%EA%B4%80"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 제주의 여장부 김만덕을 따라 걷는 산책",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=제주의 여장부 김만덕을 따라 걷는 산책"
+    }
+   ]
+  },
+  {
+   "poi": "모충사",
+   "lat": 33.516113,
+   "lng": 126.545509,
+   "name": {
+    "en": "Mochungsa Shrine",
+    "ko": "모충사",
+    "ja": "慕忠祠",
+    "zhs": "慕忠祠",
+    "zht": "慕忠祠"
+   },
+   "text": {
+    "en": "Built with donations from Jeju people at the foot of Sarabong to honour those who served the island: the memorial tower to the 1909 Jeju righteous army, the monument to independence fighter Jo Bong-ho, and a memorial to Kim Man-deok's relief work. 'Mochung' means 'longing for loyalty'.",
+    "ko": "사라봉 기슭에 제주 안팎 도민의 성금으로 세운 사당으로, '충절을 사모한다'는 뜻입니다. 1909년 제주 의병항쟁 기념탑, 독립운동가 조봉호 기념비, 그리고 나눔과 구휼을 실천한 김만덕을 기리는 시설이 함께 있습니다.",
+    "ja": "紗羅峰のふもとに済州内外の道民の寄付で建てた祠で、「忠節を慕う」という意味です。1909年の済州義兵抗争の記念塔、独立運動家・趙奉鎬の記念碑、そして分かち合いと救済を実践した金万徳をたたえる施設があります。",
+    "zhs": "位于纱罗峰脚下，由岛内外济州人捐款修建的祠堂，名字意为“仰慕忠节”。这里有1909年济州义兵抗争纪念塔、独立运动家赵奉镐纪念碑，以及纪念赈济乡民的金万德的设施。",
+    "zht": "位於紗羅峰腳下，由島內外濟州人捐款修建的祠堂，名字意為「仰慕忠節」。這裡有1909年濟州義兵抗爭紀念塔、獨立運動家趙奉鎬紀念碑，以及紀念賑濟鄉民的金萬德的設施。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 모충사",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%AA%A8%EC%B6%A9%EC%82%AC"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 제주의 여장부 김만덕을 따라 걷는 산책",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=제주의 여장부 김만덕을 따라 걷는 산책"
+    }
+   ]
+  },
+  {
+   "poi": "사라봉",
+   "lat": 33.517595,
+   "lng": 126.546139,
+   "name": {
+    "en": "Sarabong Peak",
+    "ko": "사라봉",
+    "ja": "紗羅峰",
+    "zhs": "纱罗峰",
+    "zht": "紗羅峰"
+   },
+   "text": {
+    "en": "A small volcanic cone of red scoria by the sea, the symbol of Jeju City. From the top you see the open sea to the north and Hallasan to the south. Its sunset over the water, 'Sabong Nakjo', is one of the Ten Scenic Views of Jeju — come at the end of the day if you can.",
+    "ko": "바닷가에 솟은 붉은 송이로 된 작은 오름으로, 제주시를 대표합니다. 정상에서는 북쪽으로 바다가, 남쪽으로 한라산이 펼쳐집니다. 바다를 붉게 물들이는 노을 '사봉낙조'는 영주십경의 하나이니, 할 수 있다면 해 질 무렵에 오르세요.",
+    "ja": "海辺にそびえる赤いスコリアでできた小さなオルム（寄生火山）で、済州市を代表します。頂上からは北に海、南に漢拏山が広がります。海を赤く染める夕日「紗峰落照」は瀛州十景の一つなので、できれば夕方に登ってください。",
+    "zhs": "海边由红色火山渣构成的小寄生火山（Oreum），是济州市的代表景观。山顶北望大海，南眺汉拿山。把海面染红的落日“纱峰落照”是瀛州十景之一，可以的话请傍晚登上来。",
+    "zht": "海邊由紅色火山渣構成的小寄生火山（Oreum），是濟州市的代表景觀。山頂北望大海，南眺漢拏山。把海面染紅的落日「紗峰落照」是瀛州十景之一，可以的話請傍晚登上來。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 사라봉",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%82%AC%EB%9D%BC%EB%B4%89"
+    },
+    {
+     "label": "한국관광공사 관광정보 — 사라봉공원",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%82%AC%EB%9D%BC%EB%B4%89%EA%B3%B5%EC%9B%90"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 제주의 여장부 김만덕을 따라 걷는 산책",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=제주의 여장부 김만덕을 따라 걷는 산책"
+    }
+   ]
+  },
+  {
+   "poi": "산지등대",
+   "lat": 33.520883,
+   "lng": 126.54565,
+   "year": "1916",
+   "name": {
+    "en": "Sanji Lighthouse",
+    "ko": "산지등대",
+    "ja": "山地灯台",
+    "zhs": "山地灯塔",
+    "zht": "山地燈塔"
+   },
+   "text": {
+    "en": "On the north slope of Sarabong, looking over Jeju port. First lit in 1916, it is more than a century old; a new tower was added in 1999 beside the old one. The name comes from 'Sanjichon', as the village was recorded on an 18th-century map. A fine end at sunset.",
+    "ko": "사라봉 북쪽 비탈에서 제주항을 내려다보는 등대입니다. 1916년 처음 불을 밝혀 100년이 넘었고, 1999년 옛 등탑 옆에 새 등탑을 세웠습니다. 이름은 18세기 '탐라순력도'에 이곳이 '산지촌'으로 기록된 데서 왔습니다. 해 질 녘에 마치기 좋은 곳입니다.",
+    "ja": "紗羅峰の北斜面から済州港を見下ろす灯台です。1916年に初めて灯がともり100年を超え、1999年に古い灯塔の横に新しい灯塔が建てられました。名前は18世紀の「耽羅巡歴図」にこの地が「山地村」と記されたことから。夕暮れに散策を締めくくるのにぴったりです。",
+    "zhs": "位于纱罗峰北坡、俯瞰济州港的灯塔。1916年首次点亮，已有一百多年历史，1999年在旧灯塔旁建了新塔。名字来自18世纪《耽罗巡历图》中对此地“山地村”的记载。黄昏时在这里结束路线最合适。",
+    "zht": "位於紗羅峰北坡、俯瞰濟州港的燈塔。1916年首次點亮，已有一百多年歷史，1999年在舊燈塔旁建了新塔。名字來自18世紀《耽羅巡歷圖》中對此地「山地村」的記載。黃昏時在這裡結束路線最合適。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 산지등대",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%82%B0%EC%A7%80%EB%93%B1%EB%8C%80"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 제주의 여장부 김만덕을 따라 걷는 산책",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=제주의 여장부 김만덕을 따라 걷는 산책"
+    }
+   ]
+  }
+ ]
+}

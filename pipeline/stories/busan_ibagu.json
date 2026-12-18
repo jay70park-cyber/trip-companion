@@ -1,0 +1,245 @@
+{
+ "id": "busan_ibagu",
+ "places": [
+  "1942566"
+ ],
+ "type": "story",
+ "preview": true,
+ "areas": [
+  "busan_nampo"
+ ],
+ "name": {
+  "en": "Busan Ibagu-gil Story Road",
+  "ko": "부산 이바구길",
+  "ja": "釜山 イバグキル（物語の道）",
+  "zhs": "釜山故事路（Ibagu-gil）",
+  "zht": "釜山故事路（Ibagu-gil）"
+ },
+ "start": {
+  "poi": "부산역",
+  "lat": 35.115203,
+  "lng": 129.04155,
+  "label": {
+   "en": "Busan Station",
+   "ko": "부산역",
+   "ja": "釜山駅",
+   "zhs": "釜山站",
+   "zht": "釜山站"
+  }
+ },
+ "intro": {
+  "en": "'Ibagu' is Busan dialect for 'story'. Right behind Busan Station, this lane climbs from the port to the mountainside road where refugees of the Korean War built shacks and stayed. Many Korean firsts happened here because the port was so close — the first private modern hospital, the first warehouse. Based on KTO's walking course; the 168 Steps are steep.",
+  "ko": "'이바구'는 '이야기'의 부산 사투리입니다. 부산역 바로 뒤, 항구에서 한국전쟁 피란민들이 판잣집을 짓고 버텨 낸 산복도로까지 오르는 길입니다. 항구가 가까워 최초의 근대식 개인종합병원, 최초의 창고처럼 '최초'가 많은 동네입니다. 한국관광공사 추천 도보코스를 바탕으로 했으며, 168계단은 가파릅니다.",
+  "ja": "「イバグ」は釜山の方言で「話」。釜山駅のすぐ裏、港から朝鮮戦争の避難民がバラックを建てて暮らした山腹道路まで上る道です。港が近く、初の近代的個人総合病院、初の倉庫など「初めて」が多い町です。韓国観光公社のおすすめ徒歩コースをもとにしています。168階段は急です。",
+  "zhs": "“Ibagu”是釜山方言的“故事”。就在釜山站后面，从港口一路爬到朝鲜战争难民搭棚屋落脚的山腰公路。因为靠近港口，这里有许多“第一”：第一家近代私人综合医院、第一座仓库。本路线依据韩国观光公社推荐步行路线，168阶梯很陡。",
+  "zht": "「Ibagu」是釜山方言的「故事」。就在釜山站後面，從港口一路爬到韓戰難民搭棚屋落腳的山腰公路。因為靠近港口，這裡有許多「第一」：第一家近代私人綜合醫院、第一座倉庫。本路線依據韓國觀光公社推薦步行路線，168階梯很陡。"
+ },
+ "stops": [
+  {
+   "poi": "부산 구 백제병원",
+   "lat": 35.116339,
+   "lng": 129.039142,
+   "year": "1927",
+   "name": {
+    "en": "Former Baekje Hospital",
+    "ko": "옛 백제병원",
+    "ja": "旧百済病院",
+    "zhs": "旧百济医院",
+    "zht": "舊百濟醫院"
+   },
+   "text": {
+    "en": "Busan's first modern private general hospital, built in 1927 in brick when most buildings were one or two storeys. After it closed it became a Chinese restaurant, quarters for Japanese officers, a police command, the temporary embassy of the Republic of China and a wedding hall. A 1972 fire took the top floor; the wooden stairs and odd-shaped rooms inside survive.",
+    "ko": "부산 최초의 근대식 개인종합병원으로, 대부분이 1~2층이던 시절 벽돌로 지은 건물입니다. 병원이 문을 닫은 뒤 중국 음식점, 일본군 장교 숙소, 부산치안사령부, 중화민국 임시 대사관, 예식장으로 쓰였습니다. 1972년 화재로 5층이 철거되어 지금은 4층이며, 목조 계단과 다양한 모양의 실내 공간이 남아 있습니다.",
+    "ja": "釜山初の近代的な個人総合病院で、ほとんどが1〜2階建てだった時代にれんがで建てられました。閉院後は中華料理店、日本軍将校の宿舎、釜山治安司令部、中華民国臨時大使館、結婚式場として使われました。1972年の火災で5階が撤去され今は4階建て。木の階段や多様な形の部屋が残っています。",
+    "zhs": "釜山第一家近代私人综合医院，在大多数建筑只有一两层的年代用砖建成。医院关闭后先后成为中餐馆、日军军官宿舍、釜山治安司令部、中华民国临时大使馆和婚礼礼堂。1972年火灾后拆除了第五层，现为四层，木楼梯和形状各异的房间仍保留着。",
+    "zht": "釜山第一家近代私人綜合醫院，在大多數建築只有一兩層的年代用磚建成。醫院關閉後先後成為中餐館、日軍軍官宿舍、釜山治安司令部、中華民國臨時大使館和婚禮禮堂。1972年火災後拆除了第五層，現為四層，木樓梯和形狀各異的房間仍保留著。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 부산 구 백제병원",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B6%80%EC%82%B0%20%EA%B5%AC%20%EB%B0%B1%EC%A0%9C%EB%B3%91%EC%9B%90"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 이바구길을 걷다",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=이바구길을 걷다"
+    }
+   ]
+  },
+  {
+   "poi": "남선창고터",
+   "lat": 35.116756,
+   "lng": 129.039483,
+   "year": "1900",
+   "name": {
+    "en": "Namseon Warehouse Site",
+    "ko": "남선창고터",
+    "ja": "南鮮倉庫跡",
+    "zhs": "南鲜仓库遗址",
+    "zht": "南鮮倉庫遺址"
+   },
+   "text": {
+    "en": "Busan's first modern warehouse, built in 1900 to store goods shipped down from Hamgyeong province before they went to Seoul by rail — mostly pollack, so people called it the pollack storehouse. Without refrigerators, channels in the floor drained the water and kept it cool. It was pulled down in 2009; only the red-brick wall remains.",
+    "ko": "1900년 함경도에서 배로 실어 온 물건을 경부선으로 서울에 보내기 전 보관하던 부산 최초의 근대 물류창고입니다. 주로 명태를 보관해 '명태고방'으로도 불렸습니다. 냉동고가 없던 시절 바닥에 수로를 내어 물기를 빼고 서늘하게 유지했습니다. 2009년 철거되어 지금은 붉은 벽돌 담장만 남았습니다.",
+    "ja": "1900年、咸鏡道から船で運んだ品物を京釜線でソウルへ送る前に保管した、釜山初の近代的物流倉庫です。主にスケトウダラを保管し「明太庫房」とも呼ばれました。冷凍庫のない時代、床に水路を設けて水気を抜き涼しく保ちました。2009年に撤去され、今は赤れんがの塀だけが残ります。",
+    "zhs": "1900年建成的釜山第一座近代物流仓库，用来存放从咸镜道海运来、准备经京釜线运往首尔的货物，主要是明太鱼，因此又叫“明太库房”。在没有冰柜的年代，地面开有水渠排水降温。2009年被拆除，如今只剩红砖墙。",
+    "zht": "1900年建成的釜山第一座近代物流倉庫，用來存放從咸鏡道海運來、準備經京釜線運往首爾的貨物，主要是明太魚，因此又叫「明太庫房」。在沒有冰櫃的年代，地面開有水渠排水降溫。2009年被拆除，如今只剩紅磚牆。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 남선창고터",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%82%A8%EC%84%A0%EC%B0%BD%EA%B3%A0%ED%84%B0"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 이바구길을 걷다",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=이바구길을 걷다"
+    }
+   ]
+  },
+  {
+   "poi": "초량교회",
+   "lat": 35.117103,
+   "lng": 129.036933,
+   "year": "1892",
+   "name": {
+    "en": "Choryang Church",
+    "ko": "초량교회",
+    "ja": "草梁教会",
+    "zhs": "草梁教会",
+    "zht": "草梁教會"
+   },
+   "text": {
+    "en": "Founded in 1892 by the missionary William Baird, it is Busan's first church and the first south of the Han River set up by missionaries. Under Japanese rule it was closely tied to the independence movement, led the refusal to bow at Shinto shrines, and served as a secret place of prayer for independence activists.",
+    "ko": "1892년 선교사 윌리엄 베어드가 세운 부산 최초의 교회이자, 선교사가 세운 한강 이남 최초의 교회입니다. 일제강점기에는 항일 독립운동과 깊이 연결되어 신사참배 반대운동에 앞장섰고, 독립운동가들의 비밀 기도처가 되었습니다.",
+    "ja": "1892年に宣教師ウィリアム・ベアードが建てた釜山初の教会で、宣教師が建てた漢江以南初の教会です。日本統治時代には抗日独立運動と深く結びつき、神社参拝反対運動の先頭に立ち、独立運動家の秘密の祈りの場となりました。",
+    "zhs": "1892年由传教士贝尔德（William Baird）创立，是釜山第一座教会，也是汉江以南第一座由传教士建立的教会。日据时期与抗日独立运动关系密切，带头反对参拜神社，也是独立运动人士秘密祈祷的地方。",
+    "zht": "1892年由傳教士貝爾德（William Baird）創立，是釜山第一座教會，也是漢江以南第一座由傳教士建立的教會。日據時期與抗日獨立運動關係密切，帶頭反對參拜神社，也是獨立運動人士秘密禱告的地方。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 초량교회",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%B4%88%EB%9F%89%EA%B5%90%ED%9A%8C"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 이바구길을 걷다",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=이바구길을 걷다"
+    }
+   ]
+  },
+  {
+   "poi": "168계단",
+   "lat": 35.117089,
+   "lng": 129.035336,
+   "name": {
+    "en": "The 168 Steps",
+    "ko": "168계단",
+    "ja": "168階段",
+    "zhs": "168阶梯",
+    "zht": "168階梯"
+   },
+   "text": {
+    "en": "The shortest way down from the mountainside road to the port: 168 steps, as high as a six-storey building. Three wells once stood at the bottom; one is left. In the days of water shortage people queued here with water jars and carrying poles — it was the neighbourhood's meeting place, and where every rumour started.",
+    "ko": "산복도로에서 부산항까지 가장 빨리 내려가는 지름길로, 지상 6층 높이에 계단이 168개입니다. 계단 아래에는 원래 우물이 세 개 있었고 지금은 하나만 남았습니다. 물이 귀하던 시절 물지게와 물항아리를 든 사람들이 길게 줄을 서던, 동네 만남의 장이자 소문의 진원지였습니다.",
+    "ja": "山腹道路から釜山港へ最も早く下りられる近道で、6階建てほどの高さに168段の階段があります。下には井戸が三つあり、今は一つだけ残ります。水が貴重だった頃、水桶を担いだ人々が列を作った町の出会いの場であり、うわさの発信地でした。",
+    "zhs": "从山腰公路到釜山港最快的捷径，168级台阶约有六层楼高。阶梯下原有三口井，如今只剩一口。缺水的年代，人们挑着水担、抱着水缸在这里排长队，这里是街坊碰面的地方，也是各种传言的源头。",
+    "zht": "從山腰公路到釜山港最快的捷徑，168級台階約有六層樓高。階梯下原有三口井，如今只剩一口。缺水的年代，人們挑著水擔、抱著水缸在這裡排長隊，這裡是街坊碰面的地方，也是各種傳言的源頭。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 168계단",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=168%EA%B3%84%EB%8B%A8"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 이바구길을 걷다",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=이바구길을 걷다"
+    }
+   ]
+  },
+  {
+   "poi": "김민부 전망대",
+   "lat": 35.117699,
+   "lng": 129.035345,
+   "name": {
+    "en": "Kim Min-bu Lookout",
+    "ko": "김민부 전망대",
+    "ja": "金敏夫展望台",
+    "zhs": "金敏夫观景台",
+    "zht": "金敏夫觀景台"
+   },
+   "text": {
+    "en": "Halfway up the steps, turn right for one of the best views over Busan port. The lookout honours the poet Kim Min-bu, born nearby, who wrote the words of the song 'Gidarineun Maeum' (A Waiting Heart), taught in Korean schools; the lyrics are on the wall. He was also a radio producer known for the show 'Jagalchi Ajimae'.",
+    "ko": "168계단 중간에서 오른쪽으로 빠지면 부산항을 한눈에 내려다보는 전망대가 나옵니다. 이 동네 수정동에서 태어난 시인 김민부를 기리는 곳으로, 음악 교과서에 실린 가곡 〈기다리는 마음〉을 그가 썼고 가사가 벽에 새겨져 있습니다. 라디오 '자갈치 아지매'의 PD로도 알려져 있습니다.",
+    "ja": "168階段の途中で右に入ると、釜山港を一望できる展望台があります。近くの水晶洞で生まれた詩人・金敏夫を記念する場所で、音楽の教科書に載る歌曲「待つ心」の作詞者です。歌詞が壁に刻まれています。ラジオ番組「チャガルチのおばさん」のプロデューサーとしても知られます。",
+    "zhs": "在168阶梯中段往右走，就是可俯瞰釜山港的观景台。这里纪念出生于附近水晶洞的诗人金敏夫，他写下了收入音乐课本的艺术歌曲《等待的心》，歌词刻在墙上。他也是广播节目《札嘎其大婶》的制作人。",
+    "zht": "在168階梯中段往右走，就是可俯瞰釜山港的觀景台。這裡紀念出生於附近水晶洞的詩人金敏夫，他寫下了收入音樂課本的藝術歌曲《等待的心》，歌詞刻在牆上。他也是廣播節目《札嘎其大嬸》的製作人。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 김민부 전망대",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B9%80%EB%AF%BC%EB%B6%80%20%EC%A0%84%EB%A7%9D%EB%8C%80"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 이바구길을 걷다",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=이바구길을 걷다"
+    }
+   ]
+  },
+  {
+   "poi": "당산",
+   "lat": 35.117089,
+   "lng": 129.03438,
+   "name": {
+    "en": "Dangsan Village Shrine",
+    "ko": "당산",
+    "ja": "堂山",
+    "zhs": "堂山",
+    "zht": "堂山"
+   },
+   "text": {
+    "en": "A shrine to the village guardian spirits, grandfather and grandmother Dangsan — a traditional Korean folk belief. Rites for the village's peace and plenty are held on the full moons of the third and ninth lunar months; before them the elected officiant cleans the sacred tree, ties a straw rope around it and lays red clay to keep bad luck away.",
+    "ko": "마을의 수호신인 당산할아버지와 당산할머니를 모시는 곳으로, 우리나라 전통 신앙입니다. 해마다 음력 3월과 9월 보름에 마을의 풍요와 평안을 비는 당제를 지냅니다. 제관으로 뽑힌 사람은 몸가짐을 삼가고, 제사가 다가오면 당산나무 주변을 깨끗이 한 뒤 금줄을 두르고 황토를 놓아 부정을 막습니다.",
+    "ja": "村の守護神・堂山のおじいさんとおばあさんを祀る場所で、韓国の伝統信仰です。毎年旧暦3月と9月の満月に、村の豊かさと平安を願う祭祀を行います。祭官に選ばれた人は身を慎み、祭りが近づくと御神木の周りを清め、注連縄を張り赤土を置いて厄を防ぎます。",
+    "zhs": "供奉村庄守护神堂山爷爷和堂山奶奶的地方，属于韩国传统信仰。每年农历三月和九月十五举行祈求村庄丰饶平安的堂祭。被选为祭官的人要谨言慎行，祭祀前会清扫神树周围，绑上禁绳并撒黄土以驱邪。",
+    "zht": "供奉村莊守護神堂山爺爺和堂山奶奶的地方，屬於韓國傳統信仰。每年農曆三月和九月十五舉行祈求村莊豐饒平安的堂祭。被選為祭官的人要謹言慎行，祭祀前會清掃神樹周圍，綁上禁繩並撒黃土以驅邪。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 당산",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%8B%B9%EC%82%B0"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 이바구길을 걷다",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=이바구길을 걷다"
+    }
+   ]
+  },
+  {
+   "poi": "이바구공작소",
+   "lat": 35.117127,
+   "lng": 129.033845,
+   "name": {
+    "en": "Ibagu Workshop",
+    "ko": "이바구공작소",
+    "ja": "イバグ工作所",
+    "zhs": "故事工作所",
+    "zht": "故事工作所"
+   },
+   "text": {
+    "en": "A small archive of life on the mountainside road, built during the area's regeneration. Photos and stories of residents tell how refugees settled these slopes after the Korean War and made a living. Try on a retro school uniform on the ground floor, then take in the view of the hillside town from the big windows upstairs.",
+    "ko": "산복도로 도시재생의 거점으로 만든 생활자료관입니다. 한국전쟁 피란민들이 이 비탈에 판자촌을 이루고 생계를 꾸려 온 이야기를 주민들의 사진과 기록으로 보여 줍니다. 1층에서는 레트로 교복을 빌려 입어 볼 수 있고, 2층 큰 창으로 산복도로 풍경을 내려다볼 수 있습니다.",
+    "ja": "山腹道路の都市再生の拠点としてつくられた生活資料館です。朝鮮戦争の避難民がこの斜面にバラック村をつくり暮らしを立ててきた話を、住民の写真と記録で紹介します。1階ではレトロな制服を借りて着られ、2階の大きな窓から山腹の町並みを眺められます。",
+    "zhs": "作为山腰公路都市再生据点而建的生活资料馆，用居民的照片和记录讲述朝鲜战争难民如何在这片山坡上搭起棚屋、谋生度日。一楼可以租借复古校服拍照，二楼的大窗可以眺望山腰街景。",
+    "zht": "作為山腰公路都市再生據點而建的生活資料館，用居民的照片和記錄講述韓戰難民如何在這片山坡上搭起棚屋、謀生度日。一樓可以租借復古校服拍照，二樓的大窗可以眺望山腰街景。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 이바구공작소",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%9D%B4%EB%B0%94%EA%B5%AC%EA%B3%B5%EC%9E%91%EC%86%8C"
+    },
+    {
+     "label": "한국관광공사 추천 도보코스 — 이바구길을 걷다",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=이바구길을 걷다"
+    }
+   ]
+  }
+ ]
+}

@@ -111,6 +111,8 @@ for (const { url, type } of files) {
   }
   const course = {
     id: src.id, type, areas: src.areas || [], updated: TODAY, ...(src.preview ? { preview: true } : {}),
+    // theme: "drama" (filming locations) changes the label in the app; places: KTO contentids whose page links to this walk
+    ...(src.theme ? { theme: src.theme } : {}), ...(src.places ? { places: src.places } : {}),
     name: src.name, start: { lat: start.lat, lng: start.lng, label: src.start.label }, intro: src.intro,
     // shopping takes longer per stop than reading a story
     distanceM: Math.round(walkM), durationMin: Math.round(walkS / 60 + stops.length * (shop ? (src.minutesPerStop || 30) : 12)),
@@ -124,7 +126,7 @@ for (const { url, type } of files) {
   for (const s of course.stops) for (const l of LANGS) if (!s.name[l] || !s.text[l] || (shop && !s.tag?.[l])) throw new Error(`${src.id} stop ${s.n}: missing ${l}`);
   fs.writeFileSync(path.join(DIR, `${src.id}.json`), JSON.stringify(course) + "\n");
   index.zones = index.zones.filter((z) => z.id !== src.id);
-  index.zones.push({ id: course.id, type, areas: course.areas, ...(src.preview ? { preview: true } : {}), name: course.name, start: course.start, stops: course.stops.length, distanceM: course.distanceM, durationMin: course.durationMin, updated: TODAY, ai: false });
+  index.zones.push({ id: course.id, type, areas: course.areas, ...(src.preview ? { preview: true } : {}), ...(src.theme ? { theme: src.theme } : {}), ...(src.places ? { places: src.places } : {}), name: course.name, start: course.start, stops: course.stops.length, distanceM: course.distanceM, durationMin: course.durationMin, updated: TODAY, ai: false });
   console.log(`  ✓ ${course.stops.length} stops, ${course.distanceM} m, ~${course.durationMin} min`);
 }
 fs.writeFileSync(indexPath, JSON.stringify(index, null, 1) + "\n");

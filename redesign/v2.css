@@ -232,3 +232,7 @@ ul.odii.sub{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.vheart{display:none}.votebox button.vpop{animation:none}}
 /* 12/17: arrival line — one line, no "see below" (the description is above it); a long name ends in "…" */
 .arrived>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* place page → walking course link (12/18) */
+.courselink{margin:10px 0;padding:10px 12px;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:12px}
+.courselink .eyebrow{margin-bottom:6px}
+.courselink button{display:block;width:100%;text-align:left;margin-top:6px;white-space:normal}
