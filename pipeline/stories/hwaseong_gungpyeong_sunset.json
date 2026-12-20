@@ -1,0 +1,187 @@
+{
+ "id": "hwaseong_gungpyeong_sunset",
+ "type": "story",
+ "theme": "local",
+ "preview": true,
+ "areas": [],
+ "places": [
+  "4059557",
+  "2733830"
+ ],
+ "name": {
+  "en": "Gungpyeong Sunset Walk (Golden Coast Trail, Section 3)",
+  "ko": "궁평 낙조 길 (황금해안길 3구간)",
+  "ja": "宮坪の夕日の道（黄金海岸の道 第3区間）",
+  "zhs": "宫坪落日之路（黄金海岸路 第3段）",
+  "zht": "宮坪落日之路（黃金海岸路 第3段）"
+ },
+ "start": {
+  "poi": "백미항",
+  "lat": 37.1453,
+  "lng": 126.6838,
+  "label": {
+   "en": "Baengmi Port",
+   "ko": "백미항",
+   "ja": "白美港",
+   "zhs": "白美港",
+   "zht": "白美港"
+  }
+ },
+ "intro": {
+  "en": "Hwaseong's new Golden Coast Trail runs 17 km along the Yellow Sea from Jebudo to Gungpyeong Port, in three sections. This is section 3, the 'Gungpyeong Tourism Road': 7.5 km and about 100 minutes from the fishing village of Baengmi to Gungpyeong Port, over tidal-flat decks and through an old pine wood, timed to end at one of Hwaseong's Eight Views — the Gungpyeong sunset. One way: village buses Hwanggeum-haean 01/02 loop back via Jeongok Port and Jebudo. Check the tide table before walking the coast. Featured in a KBS1 neighbourhood-walk episode on Hwaseong (19 Dec 2026). The walk uses public places only; facts are from the city, KTO and Gyeonggi tourism, with sources at each stop.",
+  "ko": "화성 황금해안길은 제부도에서 궁평항까지 서해를 따라 17 km, 세 구간으로 이어지는 새 해안길입니다. 이 코스는 3구간 '궁평관광길'로, 어촌 백미리에서 궁평항까지 7.5 km, 약 100분입니다. 갯벌 위 데크와 오래된 소나무 숲을 지나 화성 8경 '궁평낙조'에서 끝나도록 해 질 무렵에 맞춰 걸으세요. 한 방향 코스이며, 돌아올 때는 전곡항·제부도·궁평항을 도는 마을버스 '황금해안01·02'를 탈 수 있습니다. 해안을 걷기 전 물때를 확인하세요. KBS1 〈동네 한 바퀴〉 화성 편(2026년 12월 19일 방영)에 소개된 곳 가운데 공공 장소만으로 만든 코스입니다. 사실은 화성시·한국관광공사·경기관광공사 자료로 확인했고 각 지점에 출처를 표시했습니다.",
+  "ja": "華城の黄金海岸の道は、済扶島から宮坪港まで黄海沿いに17 km、3区間続く新しい海岸の道です。このコースは第3区間「宮坪観光の道」で、漁村・白美里から宮坪港まで7.5 km、約100分。干潟の上のデッキと古い松林を抜け、華城八景「宮坪の夕日」で終わるよう、日没に合わせて歩きましょう。片道コースで、帰りは全谷港・済扶島・宮坪港を回る村バス「黄金海岸01・02」が使えます。海岸を歩く前に潮位表を確認してください。 KBS1の町歩き番組の華城編（2026年12月19日放送）で紹介された場所のうち、公共の場所だけで作ったコースです。内容は華城市・韓国観光公社・京畿観光公社の資料で確認し、各地点に出典を示しています。",
+  "zhs": "华城黄金海岸路沿黄海从济扶岛延伸到宫坪港，全长17公里，分三段。本路线是第3段“宫坪观光路”：从渔村白美里到宫坪港7.5公里，约100分钟，走过滩涂上的木栈道和古老松林，最好在日落时分抵达华城八景之一“宫坪落日”。单程路线，回程可搭乘环绕全谷港、济扶岛和宫坪港的村巴“黄金海岸01·02”。沿海步行前请查看潮汐表。 选自KBS1社区漫步节目华城篇（2026年12月19日播出）介绍的地点，只收录公共场所。内容依据华城市、韩国观光公社和京畿观光公社资料核实，各站注明出处。",
+  "zht": "華城黃金海岸路沿黃海從濟扶島延伸到宮坪港，全長17公里，分三段。本路線是第3段「宮坪觀光路」：從漁村白美里到宮坪港7.5公里，約100分鐘，走過灘塗上的木棧道和古老松林，最好在日落時分抵達華城八景之一「宮坪落日」。單程路線，回程可搭乘環繞全谷港、濟扶島和宮坪港的村巴「黃金海岸01·02」。沿海步行前請查看潮汐表。 選自KBS1社區漫步節目華城篇（2026年12月19日播出）介紹的地點，只收錄公共場所。內容依據華城市、韓國觀光公社和京畿觀光公社資料核實，各站註明出處。"
+ },
+ "stops": [
+  {
+   "poi": "백미리어촌체험휴양마을",
+   "lat": 37.1424,
+   "lng": 126.6866,
+   "name": {
+    "en": "Baengmi-ri Fishing Village",
+    "ko": "백미리 어촌마을",
+    "ja": "白美里漁村",
+    "zhs": "白美里渔村",
+    "zht": "白美里漁村"
+   },
+   "text": {
+    "en": "The name is said to come from 'a hundred tastes' — so many kinds of seafood, all good. Clams fill the tidal flat in summer and oysters in winter, and visitors come to dig them. Once counted among the poorer fishing villages, residents built their own tidal-flat programmes and a village-run seafood restaurant; spring webfoot octopus, autumn prawns and clam noodle soup are the local favourites.",
+    "ko": "'해산물의 종류가 많고 그 맛이 백미'라는 데서 이름이 왔다고 합니다. 너른 갯벌에 바지락과 굴이 많아 여름엔 바지락 캐기, 겨울엔 굴 따기 체험객이 찾습니다. 한때 가난한 어촌으로 꼽혔지만 주민들이 직접 갯벌 체험과 어촌계 식당을 꾸려 왔습니다. 봄 주꾸미, 가을 대하, 바지락 칼국수가 이 마을의 별미입니다.",
+    "ja": "「海産物の種類が多く、その味が白眉（百味）」という意味から名づけられたといわれます。広い干潟にアサリやカキが多く、夏はアサリ掘り、冬はカキ採りの体験客が訪れます。かつては貧しい漁村といわれましたが、住民が干潟体験や漁村の食堂を自ら運営してきました。春のイイダコ、秋の大正エビ、アサリのカルグクスが名物です。",
+    "zhs": "据说村名来自“海产种类多、滋味为百味之首”。宽阔的滩涂盛产花蛤和牡蛎，夏天有人来挖花蛤，冬天来采牡蛎。这里曾是较贫困的渔村，村民自己办起了滩涂体验和渔村食堂。春季短蛸、秋季大虾和花蛤刀切面是这里的特色美食。",
+    "zht": "據說村名來自「海產種類多、滋味為百味之首」。寬闊的灘塗盛產花蛤和牡蠣，夏天有人來挖花蛤，冬天來採牡蠣。這裡曾是較貧困的漁村，村民自己辦起了灘塗體驗和漁村食堂。春季短蛸、秋季大蝦和花蛤刀切麵是這裡的特色美食。"
+   },
+   "sources": [
+    {
+     "label": "경기도 〈나의 경기도〉 갯벌 여행지 — 백미리 마을",
+     "url": "https://www.gg.go.kr/myggd/vol192/2_2.php"
+    },
+    {
+     "label": "한국관광공사 관광정보 — 백미리갯벌체험장",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B0%B1%EB%AF%B8%EB%A6%AC%EA%B0%AF%EB%B2%8C%EC%B2%B4%ED%97%98%EC%9E%A5"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 399회 '함께 나아가다 – 경기도 화성특례시' (2026-12-19 방영) 소개 기사",
+     "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=500068"
+    }
+   ]
+  },
+  {
+   "poi": "황금해안길 궁평관광길",
+   "lat": 37.131,
+   "lng": 126.675,
+   "year": "2026",
+   "name": {
+    "en": "Coastal Deck over the Tidal Flat",
+    "ko": "갯벌 위 해안 데크",
+    "ja": "干潟の上の海岸デッキ",
+    "zhs": "滩涂上的海岸木栈道",
+    "zht": "灘塗上的海岸木棧道"
+   },
+   "text": {
+    "en": "The trail was pieced together so you can walk the whole coast facing the sea: 4.4 km of it is deck built out over the water. In the afternoon you can watch the flat change as the tide turns — one moment you are above mud and crabs, the next above open sea. It opened on 26 June 2026 (temporary opening).",
+    "ko": "황금해안길은 끊겨 있던 해안을 이어 처음부터 끝까지 바다를 보며 걷도록 만든 길로, 그중 4.4 km가 바다 위 데크입니다. 오후에 걸으면 물때에 따라 갯벌이 드러났다 바다로 바뀌는 모습을 볼 수 있습니다. 2026년 6월 26일 임시 개통했습니다.",
+    "ja": "途切れていた海岸をつなぎ、最初から最後まで海を見ながら歩けるようにした道で、そのうち4.4 kmは海の上のデッキです。午後に歩くと、潮の満ち引きで干潟が現れたり海に変わったりする様子が見られます。2026年6月26日に仮開通しました。",
+    "zhs": "这条路把原本断开的海岸连接起来，让人全程面朝大海步行，其中4.4公里是架在海上的木栈道。下午来走，可以看到滩涂随潮水露出又被海水淹没。2026年6月26日临时开通。",
+    "zht": "這條路把原本斷開的海岸連接起來，讓人全程面朝大海步行，其中4.4公里是架在海上的木棧道。下午來走，可以看到灘塗隨潮水露出又被海水淹沒。2026年6月26日臨時開通。"
+   },
+   "sources": [
+    {
+     "label": "화성특례시 '화성 황금해안길' 임시 개통 (서울신문, 2026-06-24)",
+     "url": "https://m.go.seoul.co.kr/news/2026/06/24/20260624500214"
+    }
+   ]
+  },
+  {
+   "poi": "궁평해송군락지",
+   "lat": 37.118,
+   "lng": 126.679,
+   "year": "c. 1800",
+   "name": {
+    "en": "Gungpyeong Pine Wood",
+    "ko": "궁평 해송 숲",
+    "ja": "宮坪のクロマツ林",
+    "zhs": "宫坪黑松林",
+    "zht": "宮坪黑松林"
+   },
+   "text": {
+    "en": "More than a thousand black pines, planted around 1800 as a windbreak for the village, now stand so close they shade the sky. A 700 m path runs under them with the smell of pine and salt air together — the section most walkers call the highlight of the whole trail.",
+    "ko": "1800년 무렵 마을의 바람막이 숲으로 심은 해송 1천여 그루가 하늘을 가릴 만큼 빽빽하게 자랐습니다. 솔향과 바다 내음이 함께 나는 700 m 산책로가 숲 아래로 이어지며, 황금해안길에서 가장 아름다운 구간으로 꼽힙니다.",
+    "ja": "1800年ごろ村の防風林として植えられたクロマツ1千本余りが、空を覆うほど密に育っています。松の香りと潮の香りが混じる700 mの散策路が林の下に続き、黄金海岸の道でいちばん美しい区間といわれます。",
+    "zhs": "约1800年作为村庄防风林种下的一千多棵黑松，如今茂密得遮天蔽日。林下有700米步道，松香与海风交织，被认为是黄金海岸路最美的一段。",
+    "zht": "約1800年作為村莊防風林種下的一千多棵黑松，如今茂密得遮天蔽日。林下有700公尺步道，松香與海風交織，被認為是黃金海岸路最美的一段。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 궁평해송군락지",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B6%81%ED%8F%89%ED%95%B4%EC%86%A1%EA%B5%B0%EB%9D%BD%EC%A7%80"
+    },
+    {
+     "label": "경기관광공사 추천 '경기바다' (뉴시스, 2026-07-28)",
+     "url": "https://www.newsis.com/view/NISX20260728_0003726994"
+    }
+   ]
+  },
+  {
+   "poi": "궁평리해수욕장",
+   "lat": 37.116,
+   "lng": 126.677,
+   "name": {
+    "en": "Gungpyeong Beach",
+    "ko": "궁평리 해수욕장",
+    "ja": "宮坪里海水浴場",
+    "zhs": "宫坪里海水浴场",
+    "zht": "宮坪里海水浴場"
+   },
+   "text": {
+    "en": "At low tide about 2 km of tidal flat opens up in front of the pines and becomes an outdoor classroom; at high tide there are only about two hours for swimming. The sand has been wearing away for years, and the city is refilling the beach (work to 2029).",
+    "ko": "썰물 때면 소나무 숲 앞으로 약 2 km의 갯벌이 드러나 자연학습장이 되고, 밀물 때 하루 2시간 남짓만 해수욕을 할 수 있습니다. 해마다 모래가 깎여 나가 화성시가 2029년까지 백사장을 다시 채우는 공사를 하고 있습니다.",
+    "ja": "引き潮になると松林の前に約2 kmの干潟が現れて自然学習の場になり、満ち潮のときに1日2時間ほどだけ海水浴ができます。毎年砂が削られるため、華城市が2029年まで砂浜を補う工事をしています。",
+    "zhs": "退潮时，松林前露出约2公里滩涂，成为自然教室；涨潮时每天只有约两小时可以游泳。沙滩多年来不断被侵蚀，华城市正在补沙，工程至2029年。",
+    "zht": "退潮時，松林前露出約2公里灘塗，成為自然教室；漲潮時每天只有約兩小時可以游泳。沙灘多年來不斷被侵蝕，華城市正在補沙，工程至2029年。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 궁평해송군락지",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B6%81%ED%8F%89%ED%95%B4%EC%86%A1%EA%B5%B0%EB%9D%BD%EC%A7%80"
+    },
+    {
+     "label": "화성특례시 고렴산 출렁다리 방문객·해상공원 계획 (한국경제, 2026-12-09)",
+     "url": "https://www.hankyung.com/article/2026120900031"
+    }
+   ]
+  },
+  {
+   "poi": "궁평항",
+   "lat": 37.115,
+   "lng": 126.6745,
+   "year": "2008",
+   "name": {
+    "en": "Gungpyeong Port and Sunset",
+    "ko": "궁평항과 궁평낙조",
+    "ja": "宮坪港と宮坪の夕日",
+    "zhs": "宫坪港与宫坪落日",
+    "zht": "宮坪港與宮坪落日"
+   },
+   "text": {
+    "en": "A national fishing port since 2008, with a seafood market and food stalls by the car park. Walk out along the breakwater to the Gungpyeongnu pavilion for the sunset — 'Gungpyeong Nakjo' is No. 4 of Hwaseong's Eight Views. In mid-winter the sun sets around 17:30–17:45; arrive 30–60 minutes early.",
+    "ko": "2008년 국가어항으로 지정된 항구로, 수산물 직판장과 주차장 옆 먹거리 노점이 있습니다. 방파제 끝 정자 궁평루에서 보는 해넘이 '궁평낙조'는 화성 8경 중 제4경입니다. 한겨울에는 17시 30~45분 무렵 해가 지니 30분~1시간 일찍 도착하세요.",
+    "ja": "2008年に国家漁港に指定された港で、水産物直売所と駐車場横の屋台があります。防波堤の先のあずまや「宮坪楼」から見る夕日「宮坪落照」は華城八景の第4景です。真冬は17時30〜45分ごろ日が沈むので、30分〜1時間前に着きましょう。",
+    "zhs": "2008年被指定为国家渔港，有水产直销市场，停车场旁有小吃摊。走到防波堤尽头的宫坪楼看日落，“宫坪落照”是华城八景第四景。隆冬约17:30–17:45日落，请提前30分钟至1小时到达。",
+    "zht": "2008年被指定為國家漁港，有水產直銷市場，停車場旁有小吃攤。走到防波堤盡頭的宮坪樓看日落，「宮坪落照」是華城八景第四景。隆冬約17:30–17:45日落，請提前30分鐘至1小時到達。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 궁평항",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B6%81%ED%8F%89%ED%95%AD"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 399회 '함께 나아가다 – 경기도 화성특례시' (2026-12-19 방영) 소개 기사",
+     "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=500068"
+    }
+   ]
+  }
+ ]
+}

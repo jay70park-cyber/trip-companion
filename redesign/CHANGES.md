@@ -210,3 +210,9 @@
 - Fixes found by the first run: language and card buttons now ≥34–36 px tall (were 29); numbers and units joined everywhere incl. course/guide data text ("6 km" split); chips fall back to two columns when the aligned layout would cut a name (en 360 "Attractions"); Japanese 買い物 instead of ショッピング (did not fit at 270 px).
 - sw.js tc-shell-v51. Local run ko/en/ja (recorded data) and zhs/zht (no data): PASS.
 - Follow-up 303bca6: CI on live data found the Korean food list 378 px wide at 293 px (a long unbroken name); names/address/distance now wrap inside the card. R1 report names the widest element. sw v52. CI Layout check on dev: PASS (25 screens × 14 steps).
+
+## 2026-12-21 — "Local neighbours walk" theme, 2 sample courses (dev preview)
+- New course theme `local` (label 동네 이웃 산책 / Local neighbours walk, 5 languages; note: public places only, checked against city/tourism sources).
+- pipeline/stories/_mk_local.py → hwaseong_gungpyeong_sunset (황금해안길 3구간 백미항→궁평항, 7.5 km) and hwaseong_jeongok_bridge (전곡항·층상응회암 해상관찰로·고렴산 전망대·출렁다리·케이블카). preview: true.
+- Source: places featured in KBS1 〈동네 한 바퀴〉 399회 (2026-12-19), credited as text only; facts from 화성시·KTO·경기관광공사·news. Village restaurant / private workshop not used as stops.
+- sw.js tc-shell-v53.

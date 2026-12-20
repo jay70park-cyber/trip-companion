@@ -1,0 +1,181 @@
+{
+ "id": "hwaseong_jeongok_bridge",
+ "type": "story",
+ "theme": "local",
+ "preview": true,
+ "areas": [],
+ "places": [
+  "4059517"
+ ],
+ "name": {
+  "en": "Jeongok Port: Rock Cliffs and the New Suspension Bridge",
+  "ko": "전곡항 층상응회암과 고렴산 출렁다리",
+  "ja": "全谷港：層状凝灰岩と高簾山の吊り橋",
+  "zhs": "全谷港：层状凝灰岩与高帘山吊桥",
+  "zht": "全谷港：層狀凝灰岩與高簾山吊橋"
+ },
+ "start": {
+  "poi": "전곡항",
+  "lat": 37.1866,
+  "lng": 126.652,
+  "label": {
+   "en": "Jeongok Port",
+   "ko": "전곡항",
+   "ja": "全谷港",
+   "zhs": "全谷港",
+   "zht": "全谷港"
+  }
+ },
+ "intro": {
+  "en": "A short walk around Jeongok, Hwaseong's yacht harbour: a sea-level deck under 100-million-year-old rock, a wooded lookout, and a 250 m suspension bridge that opened in November 2026. Gorryeomsan was an island until the Sihwa seawall joined it to land. All free. The bridge is in a temporary opening — more of the sea park opens in January and April 2027, so details may change. Featured in a KBS1 neighbourhood-walk episode on Hwaseong (19 Dec 2026). The walk uses public places only; facts are from the city, KTO and Gyeonggi tourism, with sources at each stop.",
+  "ko": "화성의 요트 항구 전곡항을 한 바퀴 도는 짧은 산책입니다. 1억 년 된 바위 아래 바다 데크, 숲속 전망대, 2026년 11월 문을 연 250 m 출렁다리를 차례로 지납니다. 고렴산은 원래 섬이었지만 시화호 방조제가 생기며 육지와 이어졌습니다. 모두 무료입니다. 출렁다리는 임시 개통 중이며 2027년 1월·4월에 해상공원이 더 열릴 예정이라 이용 정보가 바뀔 수 있습니다. KBS1 〈동네 한 바퀴〉 화성 편(2026년 12월 19일 방영)에 소개된 곳 가운데 공공 장소만으로 만든 코스입니다. 사실은 화성시·한국관광공사·경기관광공사 자료로 확인했고 각 지점에 출처를 표시했습니다.",
+  "ja": "華城のヨット港・全谷港を一周する短い散歩です。1億年前の岩の下を通る海のデッキ、森の展望台、2026年11月に開いた250 mの吊り橋を順にめぐります。高簾山はもとは島でしたが、始華湖の防潮堤で陸とつながりました。すべて無料。吊り橋は仮開通中で、2027年1月・4月に海上公園がさらに開く予定のため、利用情報が変わることがあります。 KBS1の町歩き番組の華城編（2026年12月19日放送）で紹介された場所のうち、公共の場所だけで作ったコースです。内容は華城市・韓国観光公社・京畿観光公社の資料で確認し、各地点に出典を示しています。",
+  "zhs": "环绕华城游艇港全谷港的短程散步：经过1亿年岩壁下的海上木栈道、林间观景台，以及2026年11月开放的250米吊桥。高帘山原本是岛，始华湖防潮堤建成后与陆地相连。全部免费。吊桥目前临时开放，海上公园将于2027年1月和4月陆续开放，信息可能变动。 选自KBS1社区漫步节目华城篇（2026年12月19日播出）介绍的地点，只收录公共场所。内容依据华城市、韩国观光公社和京畿观光公社资料核实，各站注明出处。",
+  "zht": "環繞華城遊艇港全谷港的短程散步：經過1億年岩壁下的海上木棧道、林間觀景台，以及2026年11月開放的250公尺吊橋。高簾山原本是島，始華湖防潮堤建成後與陸地相連。全部免費。吊橋目前臨時開放，海上公園將於2027年1月和4月陸續開放，資訊可能變動。 選自KBS1社區漫步節目華城篇（2026年12月19日播出）介紹的地點，只收錄公共場所。內容依據華城市、韓國觀光公社和京畿觀光公社資料核實，各站註明出處。"
+ },
+ "stops": [
+  {
+   "poi": "전곡항",
+   "lat": 37.1866,
+   "lng": 126.652,
+   "name": {
+    "en": "Jeongok Marina",
+    "ko": "전곡항 마리나",
+    "ja": "全谷港マリーナ",
+    "zhs": "全谷港游艇码头",
+    "zht": "全谷港遊艇碼頭"
+   },
+   "text": {
+    "en": "Rows of yachts and motorboats make this one of Korea's main leisure harbours; the free lookout in the marina clubhouse shows the whole port. Sunset sailing trips leave from here, and in May the Hwaseong boat festival fills the quay.",
+    "ko": "요트와 모터보트가 줄지어 선 국내 대표 레저 항구로, 마리나 클럽하우스 전망대(무료)에 오르면 항구 전체가 한눈에 보입니다. 해 질 녘 요트 체험이 이곳에서 출발하고, 5월에는 화성 뱃놀이 축제가 열립니다.",
+    "ja": "ヨットやモーターボートが並ぶ韓国を代表するレジャー港で、マリーナのクラブハウス展望台（無料）に上ると港全体が見渡せます。夕暮れのヨット体験がここから出航し、5月には華城船遊び祭りが開かれます。",
+    "zhs": "游艇和摩托艇成排停泊，是韩国代表性的休闲港口。登上游艇会所观景台（免费）可俯瞰整个港口。傍晚游艇体验从这里出发，5月举行华城船游节。",
+    "zht": "遊艇和摩托艇成排停泊，是韓國代表性的休閒港口。登上遊艇會所觀景台（免費）可俯瞰整個港口。傍晚遊艇體驗從這裡出發，5月舉行華城船遊節。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 전곡항",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%A0%84%EA%B3%A1%ED%95%AD"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 399회 '함께 나아가다 – 경기도 화성특례시' (2026-12-19 방영) 소개 기사",
+     "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=500068"
+    }
+   ]
+  },
+  {
+   "poi": "전곡항 층상응회암",
+   "lat": 37.1888,
+   "lng": 126.6495,
+   "year": "2025",
+   "name": {
+    "en": "Layered Tuff Sea Deck",
+    "ko": "층상응회암 해상관찰로",
+    "ja": "層状凝灰岩の海上観察路",
+    "zhs": "层状凝灰岩海上观察步道",
+    "zht": "層狀凝灰岩海上觀察步道"
+   },
+   "text": {
+    "en": "A 531 m deck at the foot of the cliffs, opened in May 2025. The stripes in the rock are layers of volcanic ash laid down about 100 million years ago and then faulted — part of Hwaseong's national geopark. Waves reach the base of the cliff at high tide.",
+    "ko": "절벽 아래를 따라 2025년 5월 문을 연 531 m 데크길입니다. 바위의 줄무늬는 약 1억 년 전 화산재가 켜켜이 쌓였다가 단층으로 어긋난 흔적으로, 국가지질공원 명소입니다. 밀물 때는 파도가 절벽 바로 아래까지 들어옵니다.",
+    "ja": "崖の下に沿って2025年5月に開いた531 mのデッキの道です。岩の縞模様は約1億年前に火山灰が幾重にも積もり、断層でずれた跡で、国家ジオパークの見どころです。満ち潮のときは波が崖のすぐ下まで来ます。",
+    "zhs": "沿着悬崖脚下、2025年5月开放的531米木栈道。岩石上的条纹是约1亿年前火山灰层层堆积后被断层错开的痕迹，属国家地质公园景点。涨潮时海浪直抵崖下。",
+    "zht": "沿著懸崖腳下、2025年5月開放的531公尺木棧道。岩石上的條紋是約1億年前火山灰層層堆積後被斷層錯開的痕跡，屬國家地質公園景點。漲潮時海浪直抵崖下。"
+   },
+   "sources": [
+    {
+     "label": "전곡항 층상응회암 해상관찰로 (화성시청 공식 블로그 인용 기사, 2025-09-14)",
+     "url": "https://www.news-wa.com/amp/travel/tour-korea/2025/09/14/20250914500019"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 399회 '함께 나아가다 – 경기도 화성특례시' (2026-12-19 방영) 소개 기사",
+     "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=500068"
+    }
+   ]
+  },
+  {
+   "poi": "고렴산 수변공원",
+   "lat": 37.1897,
+   "lng": 126.648,
+   "name": {
+    "en": "Gorryeomsan Lookout",
+    "ko": "고렴산 수변공원 전망대",
+    "ja": "高簾山水辺公園の展望台",
+    "zhs": "高帘山水边公园观景台",
+    "zht": "高簾山水邊公園觀景台"
+   },
+   "text": {
+    "en": "Five minutes up a wooded path to a lookout about 20 m above the sea: yachts in the harbour below and the cable car crossing to Jebudo. A quiet place for the sunset.",
+    "ko": "숲길을 5분쯤 오르면 해발 약 20 m 산 정상 전망대에 닿습니다. 항구에 정박한 요트와 제부도로 건너가는 케이블카가 한눈에 보이고, 해 질 녘 조용히 노을을 보기 좋은 곳입니다.",
+    "ja": "森の道を5分ほど上ると、海抜約20 mの山頂展望台に着きます。港に停泊したヨットと済扶島へ渡るケーブルカーが一望でき、夕暮れに静かに夕日を眺めるのにぴったりです。",
+    "zhs": "沿林间小路上行约5分钟，到达海拔约20米的山顶观景台，可俯瞰港内游艇和驶向济扶岛的缆车，是安静看日落的好地方。",
+    "zht": "沿林間小路上行約5分鐘，到達海拔約20公尺的山頂觀景台，可俯瞰港內遊艇和駛向濟扶島的纜車，是安靜看日落的好地方。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 고렴산 수변공원",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B3%A0%EB%A0%B4%EC%82%B0%20%EC%88%98%EB%B3%80%EA%B3%B5%EC%9B%90"
+    }
+   ]
+  },
+  {
+   "poi": "고렴산 출렁다리",
+   "lat": 37.1905,
+   "lng": 126.6455,
+   "year": "2026",
+   "name": {
+    "en": "Gorryeomsan Suspension Bridge",
+    "ko": "고렴산 출렁다리",
+    "ja": "高簾山の吊り橋",
+    "zhs": "高帘山吊桥",
+    "zht": "高簾山吊橋"
+   },
+   "text": {
+    "en": "250 m long and 2 m wide, with the sea right below your feet. It opened on 2 November 2026 and had over 26,000 visitors in its first five weeks — weekends are busy. A second, 270 m bridge to Angoryeom Island is due in January 2027, and the whole sea park in April 2027.",
+    "ko": "길이 250 m, 폭 2 m로 발아래 바다를 내려다보며 건넙니다. 2026년 11월 2일 임시 개통해 5주 만에 2만 6천 명이 다녀갔을 만큼 주말에 붐빕니다. 2027년 1월 안고렴섬으로 이어지는 270 m 다리가 추가로 열리고, 4월 해상공원 전체가 정식 개장할 예정입니다.",
+    "ja": "長さ250 m、幅2 mで、足元の海を見下ろしながら渡ります。2026年11月2日に仮開通し、5週間で2万6千人が訪れたほど週末は混みます。2027年1月に安高簾島へ続く270 mの橋が加わり、4月に海上公園全体が正式オープンの予定です。",
+    "zhs": "长250米、宽2米，脚下就是大海。2026年11月2日临时开放，五周内游客超过2.6万人，周末人多。2027年1月将再开通通往安高帘岛的270米桥，4月海上公园全面开放。",
+    "zht": "長250公尺、寬2公尺，腳下就是大海。2026年11月2日臨時開放，五週內遊客超過2.6萬人，週末人多。2027年1月將再開通通往安高簾島的270公尺橋，4月海上公園全面開放。"
+   },
+   "sources": [
+    {
+     "label": "화성특례시 고렴산 출렁다리 방문객·해상공원 계획 (한국경제, 2026-12-09)",
+     "url": "https://www.hankyung.com/article/2026120900031"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 399회 '함께 나아가다 – 경기도 화성특례시' (2026-12-19 방영) 소개 기사",
+     "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=500068"
+    }
+   ]
+  },
+  {
+   "poi": "서해랑 케이블카 전곡정류장",
+   "lat": 37.1872,
+   "lng": 126.654,
+   "name": {
+    "en": "Seohaerang Cable Car (to Jebudo)",
+    "ko": "서해랑 제부도 해상케이블카",
+    "ja": "西海廊・済扶島海上ケーブルカー",
+    "zhs": "西海廊济扶岛海上缆车",
+    "zht": "西海廊濟扶島海上纜車"
+   },
+   "text": {
+    "en": "Back at the end of the harbour, the cable car crosses 2.12 km of sea to Jebudo in about ten minutes (paid). Or walk on along the Golden Coast Trail, section 1, which starts on Jebudo — check the tide table first.",
+    "ko": "항구 끝에서 출발하는 케이블카는 약 10분 동안 바다 위 2.12 km를 건너 제부도로 갑니다(유료). 제부도에서 시작하는 황금해안길 1구간으로 이어 걸을 수도 있지만, 먼저 물때를 확인하세요.",
+    "ja": "港の端から出るケーブルカーは約10分で海の上2.12 kmを渡り済扶島へ（有料）。済扶島から始まる黄金海岸の道・第1区間に続けて歩くこともできますが、まず潮位表を確認してください。",
+    "zhs": "从港口尽头出发的缆车约10分钟跨海2.12公里到达济扶岛（收费）。也可以接着走从济扶岛开始的黄金海岸路第1段，但请先查看潮汐表。",
+    "zht": "從港口盡頭出發的纜車約10分鐘跨海2.12公里到達濟扶島（收費）。也可以接著走從濟扶島開始的黃金海岸路第1段，但請先查看潮汐表。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 서해랑 제부도 해상케이블카",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9C%ED%95%B4%EB%9E%91%20%EC%A0%9C%EB%B6%80%EB%8F%84%20%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4"
+    },
+    {
+     "label": "화성특례시 '화성 황금해안길' 임시 개통 (서울신문, 2026-06-24)",
+     "url": "https://m.go.seoul.co.kr/news/2026/06/24/20260624500214"
+    }
+   ]
+  }
+ ]
+}
