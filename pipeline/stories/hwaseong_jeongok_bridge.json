@@ -103,6 +103,7 @@
    "poi": "고렴산 수변공원",
    "lat": 37.18344,
    "lng": 126.65094,
+   "snapM": 15,
    "name": {
     "en": "Gorryeomsan: Tuff Cliffs and Lookout",
     "ko": "고렴산 층상응회암과 전망대",
@@ -137,6 +138,7 @@
    "lat": 37.18284,
    "lng": 126.65256,
    "year": "2026",
+   "snapM": 15,
    "name": {
     "en": "Gorryeomsan Suspension Bridge",
     "ko": "고렴산 출렁다리",
