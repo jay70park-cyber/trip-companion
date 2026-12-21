@@ -219,3 +219,9 @@
 - 12/21 follow-up: Kakao Map coordinates for every stop (placeholders were up to ~1 km off); facts aligned with KTO overviews (beach: 2+ h swimming at high tide; Jeongok: first leisure fishing port, 3 m+ depth, festival late May–early June); tuff sea deck merged into the Gorryeomsan stop (no reliable point of its own); cable car moved to stop 2 (it sits at the harbour's south end). KTO ids added to `places` so those place pages link to the walks.
 - 12/21: CI layout check (live dev) caught ja/zhs/zht at 270–293 px dropping to 2 chip columns with a lone chip after the icon alignment (4-character 文化施設/文化设施). Chip names now 2 characters in ja (観光·登山·文化·食事·買物) and zh (文化), as in Korean. LAYOUT.md R7 updated. sw v54. Local check 5 languages × 5 widths: PASS.
 - 12/21: 2-column fallback now only when the aligned chip really cannot fit (margin 14 px, was 20) — ko/ja/zh stay 3 columns down to 270 px with nothing cut; R7 row grouping tolerates 3 px. sw v55.
+
+## 2026-12-21 — Course screen: getting to the start, next stop while walking (dev)
+- Jay: "I must be able to find my way to the walk." Course screens already showed my live dot, follow-me, numbered stops and per-stop arrival (40 m). Missing: how to reach the start, and how far the next stop is.
+- New "to the start" box (shown when I am >300 m from the start and no stop visited yet): "📍 내 위치에서 출발지(백미항)까지 33.4 km" + Naver / Kakao / Google hand-off to the start point (same buttons as place screens; foreign languages put Google first).
+- New "next stop" line under the map tools while walking: "다음 지점: 2 갯벌 위 해안 데크 · 1.2 km", updated on every GPS fix.
+- Strings in 5 languages; tests/layout_check.py gets a "coursefar" step (course whose start is far away). sw v56.

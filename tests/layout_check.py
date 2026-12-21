@@ -84,6 +84,7 @@ STEPS = [  # name, js, wait ms, scope
  ("close",  "()=>document.getElementById('mapClose')?.click()", 600, "explore"),
  ("walks",  "()=>window.__v2.setTab('courses')", 1500, "courses"),
  ("course", "()=>openCourse('hwaseong')", 4000, "course"),
+ ("coursefar","()=>openCourse('hwaseong_gungpyeong_sunset')", 4000, "course"),   # 12/21: start is far from the test position → "to the start" block
  ("coursefull","()=>window.__v2&&window.__v2.setSheet('full')", 800, "course"),
  ("close2", "()=>document.getElementById('mapClose')?.click()", 600, "courses"),
  ("hiking", "()=>window.__v2.setTab('hike')", 3000, "hike"),

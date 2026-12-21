@@ -261,3 +261,7 @@ ol.places>li>.acts>*:not(.savebtn){min-height:36px;display:inline-flex;align-ite
 /* 12/19 LAYOUT.md R1: a long name with no spaces (keep-all Korean) must wrap inside the card, never widen the page */
 ol.places>li>.info{min-width:0}
 ol.places>li .t,ol.places>li .a,ol.places>li .pm,ol.places>li .dl{overflow-wrap:anywhere}
+/* 12/21 course screen: how far to the start + map-app hand-off; next stop and its distance while walking */
+#guide .tostart{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--card2,#f3ede0)}
+#guide .tostart .row{margin-top:6px;flex-wrap:wrap}
+#guide .nextstop{margin:8px 0 0;font-weight:700;color:var(--accent-ink,#173f3a)}
