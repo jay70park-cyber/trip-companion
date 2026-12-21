@@ -697,8 +697,8 @@
     }
    },
    "stops": 5,
-   "distanceM": 4340,
-   "durationMin": 118,
+   "distanceM": 4464,
+   "durationMin": 119,
    "updated": "2026-12-21",
    "ai": false
   },
@@ -733,8 +733,8 @@
     }
    },
    "stops": 4,
-   "distanceM": 516,
-   "durationMin": 55,
+   "distanceM": 592,
+   "durationMin": 56,
    "updated": "2026-12-21",
    "ai": false
   },
