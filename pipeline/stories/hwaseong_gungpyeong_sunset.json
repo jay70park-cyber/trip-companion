@@ -6,7 +6,11 @@
  "areas": [],
  "places": [
   "4059557",
-  "2733830"
+  "2733830",
+  "2514454",
+  "2863634",
+  "1932009",
+  "129410"
  ],
  "name": {
   "en": "Gungpyeong Sunset Walk (Golden Coast Trail, Section 3)",
@@ -17,8 +21,8 @@
  },
  "start": {
   "poi": "백미항",
-  "lat": 37.1453,
-  "lng": 126.6838,
+  "lat": 37.1433,
+  "lng": 126.67899,
   "label": {
    "en": "Baengmi Port",
    "ko": "백미항",
@@ -37,8 +41,8 @@
  "stops": [
   {
    "poi": "백미리어촌체험휴양마을",
-   "lat": 37.1424,
-   "lng": 126.6866,
+   "lat": 37.14346,
+   "lng": 126.68014,
    "name": {
     "en": "Baengmi-ri Fishing Village",
     "ko": "백미리 어촌마을",
@@ -47,20 +51,20 @@
     "zht": "白美里漁村"
    },
    "text": {
-    "en": "The name is said to come from 'a hundred tastes' — so many kinds of seafood, all good. Clams fill the tidal flat in summer and oysters in winter, and visitors come to dig them. Once counted among the poorer fishing villages, residents built their own tidal-flat programmes and a village-run seafood restaurant; spring webfoot octopus, autumn prawns and clam noodle soup are the local favourites.",
-    "ko": "'해산물의 종류가 많고 그 맛이 백미'라는 데서 이름이 왔다고 합니다. 너른 갯벌에 바지락과 굴이 많아 여름엔 바지락 캐기, 겨울엔 굴 따기 체험객이 찾습니다. 한때 가난한 어촌으로 꼽혔지만 주민들이 직접 갯벌 체험과 어촌계 식당을 꾸려 왔습니다. 봄 주꾸미, 가을 대하, 바지락 칼국수가 이 마을의 별미입니다.",
-    "ja": "「海産物の種類が多く、その味が白眉（百味）」という意味から名づけられたといわれます。広い干潟にアサリやカキが多く、夏はアサリ掘り、冬はカキ採りの体験客が訪れます。かつては貧しい漁村といわれましたが、住民が干潟体験や漁村の食堂を自ら運営してきました。春のイイダコ、秋の大正エビ、アサリのカルグクスが名物です。",
-    "zhs": "据说村名来自“海产种类多、滋味为百味之首”。宽阔的滩涂盛产花蛤和牡蛎，夏天有人来挖花蛤，冬天来采牡蛎。这里曾是较贫困的渔村，村民自己办起了滩涂体验和渔村食堂。春季短蛸、秋季大虾和花蛤刀切面是这里的特色美食。",
-    "zht": "據說村名來自「海產種類多、滋味為百味之首」。寬闊的灘塗盛產花蛤和牡蠣，夏天有人來挖花蛤，冬天來採牡蠣。這裡曾是較貧困的漁村，村民自己辦起了灘塗體驗和漁村食堂。春季短蛸、秋季大蝦和花蛤刀切麵是這裡的特色美食。"
+    "en": "Nicknamed 'the village of a hundred tastes' for the many kinds of seafood landed here: webfoot octopus in spring, small octopus in summer, prawns in autumn. Families come to dig clams on the wide tidal flat. Residents run the experience programmes and a village seafood restaurant together — the story of turning hard times into a shared living is what the TV episode followed.",
+    "ko": "봄 주꾸미, 여름 밀국낙지, 가을 대하까지 해산물이 많고 맛도 다양해 '백 가지 맛이 있는 마을'로 불립니다. 너른 갯벌에서 바지락 캐기 체험을 할 수 있습니다. 주민들이 함께 체험 프로그램과 어촌계 식당을 꾸려 가며 위기를 기회로 바꾼 이야기가 방송에 소개됐습니다.",
+    "ja": "春のイイダコ、夏の手長ダコ、秋の大正エビと海産物が多く、味もさまざまなことから「百の味がある村」と呼ばれます。広い干潟でアサリ掘り体験ができます。住民が一緒に体験プログラムと漁村の食堂を運営し、危機を好機に変えた物語が番組で紹介されました。",
+    "zhs": "春季短蛸、夏季小章鱼、秋季大虾，海产丰富、滋味多样，被称为“百味之村”。可以在宽阔的滩涂体验挖花蛤。村民共同经营体验项目和渔村食堂，化危机为转机的故事在节目中有介绍。",
+    "zht": "春季短蛸、夏季小章魚、秋季大蝦，海產豐富、滋味多樣，被稱為「百味之村」。可以在寬闊的灘塗體驗挖花蛤。村民共同經營體驗項目和漁村食堂，化危機為轉機的故事在節目中有介紹。"
    },
    "sources": [
     {
-     "label": "경기도 〈나의 경기도〉 갯벌 여행지 — 백미리 마을",
-     "url": "https://www.gg.go.kr/myggd/vol192/2_2.php"
+     "label": "한국관광공사 관광정보 — 백미리어촌체험휴양마을",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B0%B1%EB%AF%B8%EB%A6%AC%EC%96%B4%EC%B4%8C%EC%B2%B4%ED%97%98%ED%9C%B4%EC%96%91%EB%A7%88%EC%9D%84"
     },
     {
-     "label": "한국관광공사 관광정보 — 백미리갯벌체험장",
-     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B0%B1%EB%AF%B8%EB%A6%AC%EA%B0%AF%EB%B2%8C%EC%B2%B4%ED%97%98%EC%9E%A5"
+     "label": "경기도 〈나의 경기도〉 갯벌 여행지 — 백미리 마을",
+     "url": "https://www.gg.go.kr/myggd/vol192/2_2.php"
     },
     {
      "label": "KBS1 〈동네 한 바퀴〉 399회 '함께 나아가다 – 경기도 화성특례시' (2026-12-19 방영) 소개 기사",
@@ -70,8 +74,8 @@
   },
   {
    "poi": "황금해안길 궁평관광길",
-   "lat": 37.131,
-   "lng": 126.675,
+   "lat": 37.14066,
+   "lng": 126.6795,
    "year": "2026",
    "name": {
     "en": "Coastal Deck over the Tidal Flat",
@@ -81,13 +85,17 @@
     "zht": "灘塗上的海岸木棧道"
    },
    "text": {
-    "en": "The trail was pieced together so you can walk the whole coast facing the sea: 4.4 km of it is deck built out over the water. In the afternoon you can watch the flat change as the tide turns — one moment you are above mud and crabs, the next above open sea. It opened on 26 June 2026 (temporary opening).",
-    "ko": "황금해안길은 끊겨 있던 해안을 이어 처음부터 끝까지 바다를 보며 걷도록 만든 길로, 그중 4.4 km가 바다 위 데크입니다. 오후에 걸으면 물때에 따라 갯벌이 드러났다 바다로 바뀌는 모습을 볼 수 있습니다. 2026년 6월 26일 임시 개통했습니다.",
-    "ja": "途切れていた海岸をつなぎ、最初から最後まで海を見ながら歩けるようにした道で、そのうち4.4 kmは海の上のデッキです。午後に歩くと、潮の満ち引きで干潟が現れたり海に変わったりする様子が見られます。2026年6月26日に仮開通しました。",
-    "zhs": "这条路把原本断开的海岸连接起来，让人全程面朝大海步行，其中4.4公里是架在海上的木栈道。下午来走，可以看到滩涂随潮水露出又被海水淹没。2026年6月26日临时开通。",
-    "zht": "這條路把原本斷開的海岸連接起來，讓人全程面朝大海步行，其中4.4公里是架在海上的木棧道。下午來走，可以看到灘塗隨潮水露出又被海水淹沒。2026年6月26日臨時開通。"
+    "en": "The trail links stretches of coast that used to be cut off, so you can walk with the sea beside you the whole way, much of it on decks built out over the water. In the afternoon you can watch the flat change as the tide turns. It opened (temporarily) in June 2026.",
+    "ko": "끊겨 있던 해안을 이어 처음부터 끝까지 바다를 곁에 두고 걷도록 만든 길로, 상당 부분이 바다 위 데크입니다. 오후에 걸으면 물때에 따라 갯벌이 드러났다 바다로 바뀌는 모습을 볼 수 있습니다. 2026년 6월 임시 개통했습니다.",
+    "ja": "途切れていた海岸をつなぎ、最初から最後まで海をそばに歩けるようにした道で、多くは海の上のデッキです。午後に歩くと、潮の満ち引きで干潟が現れたり海に変わったりする様子が見られます。2026年6月に仮開通しました。",
+    "zhs": "这条路把原本断开的海岸连起来，让人全程伴海而行，很多路段是架在海上的木栈道。下午来走，可以看到滩涂随潮水露出又被海水淹没。2026年6月临时开通。",
+    "zht": "這條路把原本斷開的海岸連起來，讓人全程伴海而行，很多路段是架在海上的木棧道。下午來走，可以看到灘塗隨潮水露出又被海水淹沒。2026年6月臨時開通。"
    },
    "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 화성 황금해안길",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%99%94%EC%84%B1%20%ED%99%A9%EA%B8%88%ED%95%B4%EC%95%88%EA%B8%B8"
+    },
     {
      "label": "화성특례시 '화성 황금해안길' 임시 개통 (서울신문, 2026-06-24)",
      "url": "https://m.go.seoul.co.kr/news/2026/06/24/20260624500214"
@@ -96,8 +104,8 @@
   },
   {
    "poi": "궁평해송군락지",
-   "lat": 37.118,
-   "lng": 126.679,
+   "lat": 37.12912,
+   "lng": 126.68237,
    "year": "c. 1800",
    "name": {
     "en": "Gungpyeong Pine Wood",
@@ -126,8 +134,8 @@
   },
   {
    "poi": "궁평리해수욕장",
-   "lat": 37.116,
-   "lng": 126.677,
+   "lat": 37.12098,
+   "lng": 126.68494,
    "name": {
     "en": "Gungpyeong Beach",
     "ko": "궁평리 해수욕장",
@@ -136,27 +144,23 @@
     "zht": "宮坪里海水浴場"
    },
    "text": {
-    "en": "At low tide about 2 km of tidal flat opens up in front of the pines and becomes an outdoor classroom; at high tide there are only about two hours for swimming. The sand has been wearing away for years, and the city is refilling the beach (work to 2029).",
-    "ko": "썰물 때면 소나무 숲 앞으로 약 2 km의 갯벌이 드러나 자연학습장이 되고, 밀물 때 하루 2시간 남짓만 해수욕을 할 수 있습니다. 해마다 모래가 깎여 나가 화성시가 2029년까지 백사장을 다시 채우는 공사를 하고 있습니다.",
-    "ja": "引き潮になると松林の前に約2 kmの干潟が現れて自然学習の場になり、満ち潮のときに1日2時間ほどだけ海水浴ができます。毎年砂が削られるため、華城市が2029年まで砂浜を補う工事をしています。",
-    "zhs": "退潮时，松林前露出约2公里滩涂，成为自然教室；涨潮时每天只有约两小时可以游泳。沙滩多年来不断被侵蚀，华城市正在补沙，工程至2029年。",
-    "zht": "退潮時，松林前露出約2公里灘塗，成為自然教室；漲潮時每天只有約兩小時可以游泳。沙灘多年來不斷被侵蝕，華城市正在補沙，工程至2029年。"
+    "en": "A 2 km sandy beach backed by the old pine wood. At low tide about 2 km of tidal flat opens up for mudflat walks and fishing; at high tide there are two hours or more for swimming. Paths run along the shore both to the port and back to the pines.",
+    "ko": "길이 2 km의 아담한 백사장 바로 뒤로 100년 넘은 곰솔 숲이 있습니다. 썰물 때는 약 2 km의 갯벌이 드러나 갯벌 체험과 낚시를 할 수 있고, 밀물 때는 하루 2시간 이상 해수욕을 할 수 있습니다. 해변을 따라 궁평항과 해송 숲 양쪽으로 산책로가 이어집니다.",
+    "ja": "長さ2 kmの砂浜のすぐ後ろに、樹齢100年を超えるクロマツの林があります。引き潮のときは約2 kmの干潟が現れて干潟体験や釣りができ、満ち潮のときは1日2時間以上海水浴ができます。浜に沿って宮坪港と松林の両方向に散策路が続きます。",
+    "zhs": "2公里长的沙滩紧靠百年以上的黑松林。退潮时露出约2公里滩涂，可体验赶海和钓鱼；涨潮时每天可游泳两小时以上。沿海滩有步道通往宫坪港和松林两侧。",
+    "zht": "2公里長的沙灘緊靠百年以上的黑松林。退潮時露出約2公里灘塗，可體驗趕海和釣魚；漲潮時每天可游泳兩小時以上。沿海灘有步道通往宮坪港和松林兩側。"
    },
    "sources": [
     {
-     "label": "한국관광공사 관광정보 — 궁평해송군락지",
-     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B6%81%ED%8F%89%ED%95%B4%EC%86%A1%EA%B5%B0%EB%9D%BD%EC%A7%80"
-    },
-    {
-     "label": "화성특례시 고렴산 출렁다리 방문객·해상공원 계획 (한국경제, 2026-12-09)",
-     "url": "https://www.hankyung.com/article/2026120900031"
+     "label": "한국관광공사 관광정보 — 궁평리 해수욕장",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B6%81%ED%8F%89%EB%A6%AC%20%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5"
     }
    ]
   },
   {
    "poi": "궁평항",
-   "lat": 37.115,
-   "lng": 126.6745,
+   "lat": 37.11541,
+   "lng": 126.68072,
    "year": "2008",
    "name": {
     "en": "Gungpyeong Port and Sunset",

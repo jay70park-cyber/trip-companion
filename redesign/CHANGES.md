@@ -216,3 +216,4 @@
 - pipeline/stories/_mk_local.py → hwaseong_gungpyeong_sunset (황금해안길 3구간 백미항→궁평항, 7.5 km) and hwaseong_jeongok_bridge (전곡항·층상응회암 해상관찰로·고렴산 전망대·출렁다리·케이블카). preview: true.
 - Source: places featured in KBS1 〈동네 한 바퀴〉 399회 (2026-12-19), credited as text only; facts from 화성시·KTO·경기관광공사·news. Village restaurant / private workshop not used as stops.
 - sw.js tc-shell-v53.
+- 12/21 follow-up: Kakao Map coordinates for every stop (placeholders were up to ~1 km off); facts aligned with KTO overviews (beach: 2+ h swimming at high tide; Jeongok: first leisure fishing port, 3 m+ depth, festival late May–early June); tuff sea deck merged into the Gorryeomsan stop (no reliable point of its own); cable car moved to stop 2 (it sits at the harbour's south end). KTO ids added to `places` so those place pages link to the walks.
