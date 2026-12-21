@@ -23,7 +23,12 @@ jobs:
           echo "dev site did not update in time"; exit 1
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install playwright==1.* && python -m playwright install --with-deps chromium
+      - name: Install Chromium
+        run: |
+          # 12/21: the runner's Microsoft apt source returned 403 and broke browser install — not needed here
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/*azure*.list || true
+          pip install "playwright==1.*"
+          python -m playwright install --with-deps chromium || (python -m playwright install chromium && sudo python -m playwright install-deps chromium)
       - name: Check layout
         env: { BASE: "https://dev--classy-puffpuff-3becd9.netlify.app", OUT: layout-out }
         run: sleep 20 && python tests/layout_check.py
