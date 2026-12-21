@@ -106,7 +106,7 @@ function fitChipsAlign(c,bs,inner){
     const maxIn=Math.max(0,...bs.map(inner));
     const colW=Math.min(...bs.map(b=>b.getBoundingClientRect().width));
     // same start for all needs the widest icon+text plus both edges to fit; if not, use two columns (LAYOUT.md rule 7)
-    if(colW-maxIn<20&&!c.classList.contains("two")){c.classList.add("two");return requestAnimationFrame(()=>fitChipsAlign(c,bs,inner));}
+    if(colW-maxIn<14&&!c.classList.contains("two")){c.classList.add("two");return requestAnimationFrame(()=>fitChipsAlign(c,bs,inner));}
     const pad=Math.max(6,Math.floor((colW-maxIn)/2)-2);   // a chip spanning the last row keeps the column's left edge
     for(const b of bs){
       b.style.justifyContent="flex-start";b.style.paddingLeft=pad+"px";b.style.paddingRight="4px";}

@@ -54,10 +54,10 @@ RULES = r"""(scope)=>{
    for(const b of bs){const r=b.getBoundingClientRect(),s=b.querySelector('svg');const tn=[...b.childNodes].find(n=>n.nodeType===3);
      if(s)ix.add(Math.round(s.getBoundingClientRect().left-r.left));
      if(tn){const g=document.createRange();g.selectNodeContents(tn);const q=g.getBoundingClientRect();tx.add(Math.round(q.left-r.left));if(q.right>r.right-2)out.push('R7 chip text cut: '+name(b));}
-     const k=Math.round(r.top);rows[k]=(rows[k]||0)+1;}
+     const k=Object.keys(rows).find(y=>Math.abs(y-r.top)<4)||Math.round(r.top);rows[k]=(rows[k]||0)+1;}
    if(ix.size>1)out.push('R7 chip icons start at different x: '+[...ix]);
    if(tx.size>1)out.push('R7 chip text starts at different x: '+[...tx]);
-   const counts=Object.values(rows);if(counts.length>1&&counts.slice(0,-1).some(c=>c!==counts[0]))out.push('R7 uneven chip rows: '+counts);}
+   const counts=Object.keys(rows).sort((a,b)=>a-b).map(k=>rows[k]);if(counts.length>1&&counts.slice(0,-1).some(c=>c!==counts[0]))out.push('R7 uneven chip rows: '+counts);}
  // R8 a number and its unit never split across lines ("71" / "m") (12/19)
  const root=document.querySelector('.sheet:not([hidden])')||document.querySelector('main')||document.body;
  const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
