@@ -672,7 +672,11 @@
    "theme": "local",
    "places": [
     "4059557",
-    "2733830"
+    "2733830",
+    "2514454",
+    "2863634",
+    "1932009",
+    "129410"
    ],
    "name": {
     "en": "Gungpyeong Sunset Walk (Golden Coast Trail, Section 3)",
@@ -682,8 +686,8 @@
     "zht": "宮坪落日之路（黃金海岸路 第3段）"
    },
    "start": {
-    "lat": 37.1453,
-    "lng": 126.6838,
+    "lat": 37.1433,
+    "lng": 126.67899,
     "label": {
      "en": "Baengmi Port",
      "ko": "백미항",
@@ -693,8 +697,8 @@
     }
    },
    "stops": 5,
-   "distanceM": 6937,
-   "durationMin": 148,
+   "distanceM": 4340,
+   "durationMin": 118,
    "updated": "2026-12-21",
    "ai": false
   },
@@ -705,7 +709,10 @@
    "preview": true,
    "theme": "local",
    "places": [
-    "4059517"
+    "4059517",
+    "2514428",
+    "4152188",
+    "2945376"
    ],
    "name": {
     "en": "Jeongok Port: Rock Cliffs and the New Suspension Bridge",
@@ -715,8 +722,8 @@
     "zht": "全谷港：層狀凝灰岩與高簾山吊橋"
    },
    "start": {
-    "lat": 37.1866,
-    "lng": 126.652,
+    "lat": 37.18547,
+    "lng": 126.65109,
     "label": {
      "en": "Jeongok Port",
      "ko": "전곡항",
@@ -725,9 +732,9 @@
      "zht": "全谷港"
     }
    },
-   "stops": 5,
-   "distanceM": 4752,
-   "durationMin": 120,
+   "stops": 4,
+   "distanceM": 516,
+   "durationMin": 55,
    "updated": "2026-12-21",
    "ai": false
   },
