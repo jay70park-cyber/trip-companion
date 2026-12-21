@@ -217,3 +217,4 @@
 - Source: places featured in KBS1 〈동네 한 바퀴〉 399회 (2026-12-19), credited as text only; facts from 화성시·KTO·경기관광공사·news. Village restaurant / private workshop not used as stops.
 - sw.js tc-shell-v53.
 - 12/21 follow-up: Kakao Map coordinates for every stop (placeholders were up to ~1 km off); facts aligned with KTO overviews (beach: 2+ h swimming at high tide; Jeongok: first leisure fishing port, 3 m+ depth, festival late May–early June); tuff sea deck merged into the Gorryeomsan stop (no reliable point of its own); cable car moved to stop 2 (it sits at the harbour's south end). KTO ids added to `places` so those place pages link to the walks.
+- 12/21: CI layout check (live dev) caught ja/zhs/zht at 270–293 px dropping to 2 chip columns with a lone chip after the icon alignment (4-character 文化施設/文化设施). Chip names now 2 characters in ja (観光·登山·文化·食事·買物) and zh (文化), as in Korean. LAYOUT.md R7 updated. sw v54. Local check 5 languages × 5 widths: PASS.
