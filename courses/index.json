@@ -535,7 +535,7 @@
    "stops": 7,
    "distanceM": 1203,
    "durationMin": 102,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -568,7 +568,7 @@
    "stops": 5,
    "distanceM": 3162,
    "durationMin": 102,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -599,7 +599,7 @@
    "stops": 5,
    "distanceM": 3302,
    "durationMin": 104,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -630,7 +630,7 @@
    "stops": 6,
    "distanceM": 3857,
    "durationMin": 125,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -661,7 +661,74 @@
    "stops": 4,
    "distanceM": 1944,
    "durationMin": 77,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
+   "ai": false
+  },
+  {
+   "id": "hwaseong_gungpyeong_sunset",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "theme": "local",
+   "places": [
+    "4059557",
+    "2733830"
+   ],
+   "name": {
+    "en": "Gungpyeong Sunset Walk (Golden Coast Trail, Section 3)",
+    "ko": "궁평 낙조 길 (황금해안길 3구간)",
+    "ja": "宮坪の夕日の道（黄金海岸の道 第3区間）",
+    "zhs": "宫坪落日之路（黄金海岸路 第3段）",
+    "zht": "宮坪落日之路（黃金海岸路 第3段）"
+   },
+   "start": {
+    "lat": 37.1453,
+    "lng": 126.6838,
+    "label": {
+     "en": "Baengmi Port",
+     "ko": "백미항",
+     "ja": "白美港",
+     "zhs": "白美港",
+     "zht": "白美港"
+    }
+   },
+   "stops": 5,
+   "distanceM": 6937,
+   "durationMin": 148,
+   "updated": "2026-12-21",
+   "ai": false
+  },
+  {
+   "id": "hwaseong_jeongok_bridge",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "theme": "local",
+   "places": [
+    "4059517"
+   ],
+   "name": {
+    "en": "Jeongok Port: Rock Cliffs and the New Suspension Bridge",
+    "ko": "전곡항 층상응회암과 고렴산 출렁다리",
+    "ja": "全谷港：層状凝灰岩と高簾山の吊り橋",
+    "zhs": "全谷港：层状凝灰岩与高帘山吊桥",
+    "zht": "全谷港：層狀凝灰岩與高簾山吊橋"
+   },
+   "start": {
+    "lat": 37.1866,
+    "lng": 126.652,
+    "label": {
+     "en": "Jeongok Port",
+     "ko": "전곡항",
+     "ja": "全谷港",
+     "zhs": "全谷港",
+     "zht": "全谷港"
+    }
+   },
+   "stops": 5,
+   "distanceM": 4752,
+   "durationMin": 120,
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -694,7 +761,7 @@
    "stops": 5,
    "distanceM": 3668,
    "durationMin": 110,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -727,7 +794,7 @@
    "stops": 6,
    "distanceM": 3080,
    "durationMin": 116,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -761,7 +828,7 @@
    "stops": 5,
    "distanceM": 2677,
    "durationMin": 96,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -794,7 +861,7 @@
    "stops": 4,
    "distanceM": 1410,
    "durationMin": 66,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -825,7 +892,7 @@
    "stops": 5,
    "distanceM": 3589,
    "durationMin": 109,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -858,7 +925,7 @@
    "stops": 7,
    "distanceM": 1988,
    "durationMin": 112,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -891,7 +958,7 @@
    "stops": 7,
    "distanceM": 1941,
    "durationMin": 109,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -925,7 +992,7 @@
    "stops": 8,
    "distanceM": 2009,
    "durationMin": 123,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -958,7 +1025,7 @@
    "stops": 8,
    "distanceM": 5630,
    "durationMin": 174,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -988,7 +1055,7 @@
    "stops": 4,
    "distanceM": 1743,
    "durationMin": 143,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -1018,7 +1085,7 @@
    "stops": 3,
    "distanceM": 786,
    "durationMin": 100,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -1048,7 +1115,7 @@
    "stops": 3,
    "distanceM": 574,
    "durationMin": 98,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   },
   {
@@ -1078,7 +1145,7 @@
    "stops": 3,
    "distanceM": 1441,
    "durationMin": 125,
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "ai": false
   }
  ],
