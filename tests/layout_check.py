@@ -49,7 +49,12 @@ RULES = r"""(scope)=>{
  if(ch&&vis(ch)){const bs=[...ch.querySelectorAll('button:not(.allchip)')].filter(vis);
    const all=ch.querySelector('.allchip');
    if(all){for(const im of all.querySelectorAll('img'))if(!(im.complete&&im.naturalWidth))out.push('R7 All chip picture missing');
-     const ims=[...all.querySelectorAll('img')].map(i=>Math.round(i.getBoundingClientRect().width));if(new Set(ims).size>1)out.push('R7 All chip circles differ: '+ims);}
+     const ims=[...all.querySelectorAll('img')].map(i=>Math.round(i.getBoundingClientRect().width));if(new Set(ims).size>1)out.push('R7 All chip circles differ: '+ims);
+     // 12/22: photo and flag sit the same distance from their edge and at the same height (photo was 28-33 px in, flag 5 px)
+     const A=all.getBoundingClientRect(),av=all.querySelector('.chipav'),fl=all.querySelector('.chipflag');
+     if(av&&fl){const a=av.getBoundingClientRect(),f=fl.getBoundingClientRect();
+       if(Math.abs((a.left-A.left)-(A.right-f.right))>2)out.push('R7 All chip photo/flag edge gap differs: '+Math.round(a.left-A.left)+' vs '+Math.round(A.right-f.right));
+       if(Math.abs(a.top-f.top)>2)out.push('R7 All chip photo/flag height differs');}}
    const ix=new Set(),tx=new Set(),rows={};
    for(const b of bs){const r=b.getBoundingClientRect(),s=b.querySelector('svg');const tn=[...b.childNodes].find(n=>n.nodeType===3);
      if(s)ix.add(Math.round(s.getBoundingClientRect().left-r.left));

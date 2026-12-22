@@ -225,3 +225,7 @@
 - New "to the start" box (shown when I am >300 m from the start and no stop visited yet): "📍 내 위치에서 출발지(백미항)까지 33.4 km" + Naver / Kakao / Google hand-off to the start point (same buttons as place screens; foreign languages put Google first).
 - New "next stop" line under the map tools while walking: "다음 지점: 2 갯벌 위 해안 데크 · 1.2 km", updated on every GPS fix.
 - Strings in 5 languages; tests/layout_check.py gets a "coursefar" step (course whose start is far away). sw v56.
+
+## 2026-12-22 — All chip: photo and flag the same distance from the edges (dev)
+- Cause: the 12/19 chip-alignment code ran before the first chip got its .allchip class, so the All chip also got 28–33 px left padding (photo pushed inward, flag 5 px from the edge). Now skipped by position; both circles 6 px from their edges at 270–411 px.
+- LAYOUT.md R7 + tests/layout_check.py: photo/flag edge gap and height must match (±2 px). sw v57.

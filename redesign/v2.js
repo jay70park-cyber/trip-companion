@@ -97,7 +97,8 @@ function saveBtn(type,x){const b=el("button","ghost small savebtn");b.type="butt
 // widest chip is centred; every other chip uses that same left edge. Runs after fitChips picks 3 or 2 columns.
 const _fitChips=fitChips;
 fitChips=function(){const c=$("chips");if(!c)return _fitChips.apply(this,arguments);
-  const bs=[...c.querySelectorAll("button:not(.allchip)")];bs.forEach(b=>{b.style.paddingLeft="";b.style.paddingRight="";b.style.justifyContent="";});
+  // the first chip is "All" (photo | text | flag): it may not have its .allchip class yet when this runs, so skip it by position
+  const bs=[...c.querySelectorAll("button:not(:first-child):not(.allchip)")];c.querySelectorAll("button").forEach(b=>{b.style.paddingLeft="";b.style.paddingRight="";b.style.justifyContent="";});
   _fitChips.apply(this,arguments);
   const inner=b=>{const sv=b.querySelector("svg"),tn=[...b.childNodes].find(n=>n.nodeType===3);if(!tn)return 0;const r=document.createRange();r.selectNodeContents(tn);
       return (sv?sv.getBoundingClientRect().width+(parseFloat(getComputedStyle(b).columnGap)||0):0)+r.getBoundingClientRect().width;};
