@@ -242,3 +242,6 @@
 - pipeline/stories/_year_of.json: meaning for all 64 year badges (built / opened / opening / roadopen / designated / aired / planted / born / founded / event / throne / stay / excavated / first lit / lived / demolished / March 1st Movement), keyed by course id + stop name; build-stories adds `yearOf`; files starting with "_" are skipped as courses.
 - App: badge shows "2008 · 지정", "1396 · 건립", "2022 · 방송" (5 languages); calm sand/green colour instead of red. sw v59.
 - Stops without a year no longer show an empty badge box.
+
+## 2026-12-23 — Local walks label shows the broadcast as a fact (dev)
+- Jay wanted "KBS 동네한바퀴 코스" as a hook. Kept our own theme name and added the broadcast as a factual tag, not a KBS-owned course name: "동네 이웃 산책 · KBS1 〈동네 한 바퀴〉 방영지" / "Local neighbours walk · As seen on KBS1" / ja "KBS1で放送" / zh "KBS1播出地". No KBS logo, screens or programme artwork; not in store listing text. sw v60.
