@@ -280,3 +280,8 @@ ol.places>li .t,ol.places>li .a,ol.places>li .pm,ol.places>li .dl{overflow-wrap:
 #coursecard .morelist .eyebrow{font-size:.75em}
 /* 12/22: stops without a year get no empty badge */
 ol.stops .kind.year:empty{display:none}
+/* 12/23: list items inside the dark course card are quiet rows, not red action buttons (red + amber text was hard to read) */
+#coursecard .morelist button{background:rgba(255,250,240,.08);border:1px solid rgba(233,169,43,.45);color:#fffaf0;font-weight:500}
+#coursecard .morelist button b{color:#fffaf0}
+#coursecard .morelist button .meta{color:#cfc4ad}
+#coursecard .morewalks summary{color:#f6f0e4}

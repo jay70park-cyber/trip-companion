@@ -245,3 +245,4 @@
 
 ## 2026-12-23 — Local walks label shows the broadcast as a fact (dev)
 - Jay wanted "KBS 동네한바퀴 코스" as a hook. Kept our own theme name and added the broadcast as a factual tag, not a KBS-owned course name: "동네 이웃 산책 · KBS1 〈동네 한 바퀴〉 방영지" / "Local neighbours walk · As seen on KBS1" / ja "KBS1で放送" / zh "KBS1播出地". No KBS logo, screens or programme artwork; not in store listing text. sw v60.
+- Walks-in-other-areas rows inside the dark course card: quiet translucent rows (were solid red buttons with amber text, hard to read). sw v61.
