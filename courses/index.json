@@ -535,7 +535,42 @@
    "stops": 7,
    "distanceM": 1203,
    "durationMin": 102,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
+   "ai": false
+  },
+  {
+   "id": "busan_nampo_spring",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "theme": "local",
+   "places": [
+    "126121",
+    "132190",
+    "1607655"
+   ],
+   "name": {
+    "en": "Busan: Hillside Lanes to the Fish Auction",
+    "ko": "부산 산복도로에서 어시장까지",
+    "ja": "釜山・山腹道路から魚市場へ",
+    "zhs": "釜山：从山腹道路到鱼市",
+    "zht": "釜山：從山腹道路到魚市"
+   },
+   "start": {
+    "lat": 35.109391,
+    "lng": 129.031862,
+    "label": {
+     "en": "Yeongju-dong hillside monorail",
+     "ko": "영주동 오름길 모노레일",
+     "ja": "瀛州洞オルムギル・モノレール",
+     "zhs": "瀛州洞上坡路单轨车",
+     "zht": "瀛州洞上坡路單軌車"
+    }
+   },
+   "stops": 5,
+   "distanceM": 4213,
+   "durationMin": 116,
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -568,7 +603,7 @@
    "stops": 5,
    "distanceM": 3162,
    "durationMin": 102,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -599,7 +634,7 @@
    "stops": 5,
    "distanceM": 3302,
    "durationMin": 104,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -630,7 +665,7 @@
    "stops": 6,
    "distanceM": 3857,
    "durationMin": 125,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -661,7 +696,7 @@
    "stops": 4,
    "distanceM": 1944,
    "durationMin": 77,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -699,7 +734,7 @@
    "stops": 5,
    "distanceM": 4464,
    "durationMin": 119,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -735,7 +770,7 @@
    "stops": 4,
    "distanceM": 592,
    "durationMin": 56,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -768,7 +803,7 @@
    "stops": 5,
    "distanceM": 3668,
    "durationMin": 110,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -801,7 +836,7 @@
    "stops": 6,
    "distanceM": 3080,
    "durationMin": 116,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -835,7 +870,44 @@
    "stops": 5,
    "distanceM": 2677,
    "durationMin": 96,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
+   "ai": false
+  },
+  {
+   "id": "seoul_hoehyeon_jungnim",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "theme": "local",
+   "places": [
+    "132180",
+    "128162",
+    "3107059",
+    "250330",
+    "2765202"
+   ],
+   "name": {
+    "en": "Old and New: Namdaemun to Jungnim-dong",
+    "ko": "오래되고 새롭다: 남대문에서 중림동까지",
+    "ja": "古くて新しい：南大門から中林洞へ",
+    "zhs": "又旧又新：从南大门到中林洞",
+    "zht": "又舊又新：從南大門到中林洞"
+   },
+   "start": {
+    "lat": 37.558761,
+    "lng": 126.978437,
+    "label": {
+     "en": "Hoehyeon Station (Line 4)",
+     "ko": "회현역 (4호선)",
+     "ja": "会賢駅（4号線）",
+     "zhs": "会贤站（4号线）",
+     "zht": "會賢站（4號線）"
+    }
+   },
+   "stops": 5,
+   "distanceM": 2553,
+   "durationMin": 98,
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -868,7 +940,7 @@
    "stops": 4,
    "distanceM": 1410,
    "durationMin": 66,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -899,7 +971,42 @@
    "stops": 5,
    "distanceM": 3589,
    "durationMin": 109,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
+   "ai": false
+  },
+  {
+   "id": "seoul_songpa_baekje",
+   "type": "story",
+   "areas": [],
+   "preview": true,
+   "theme": "local",
+   "places": [
+    "127466",
+    "2994877",
+    "754052"
+   ],
+   "name": {
+    "en": "Baekje Tombs to Songridan-gil",
+    "ko": "백제 고분에서 송리단길까지",
+    "ja": "百済の古墳からソンリダンギルへ",
+    "zhs": "从百济古坟到松里团路",
+    "zht": "從百濟古墳到松里團路"
+   },
+   "start": {
+    "lat": 37.505414,
+    "lng": 127.107004,
+    "label": {
+     "en": "Seokchon Station (Lines 8 & 9)",
+     "ko": "석촌역 (8·9호선)",
+     "ja": "石村駅（8・9号線）",
+     "zhs": "石村站（8·9号线）",
+     "zht": "石村站（8·9號線）"
+    }
+   },
+   "stops": 3,
+   "distanceM": 2548,
+   "durationMin": 71,
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -932,7 +1039,7 @@
    "stops": 7,
    "distanceM": 1988,
    "durationMin": 112,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -965,7 +1072,7 @@
    "stops": 7,
    "distanceM": 1941,
    "durationMin": 109,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -999,7 +1106,7 @@
    "stops": 8,
    "distanceM": 2009,
    "durationMin": 123,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -1032,7 +1139,7 @@
    "stops": 8,
    "distanceM": 5630,
    "durationMin": 174,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -1062,7 +1169,7 @@
    "stops": 4,
    "distanceM": 1743,
    "durationMin": 143,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -1092,7 +1199,7 @@
    "stops": 3,
    "distanceM": 786,
    "durationMin": 100,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -1122,7 +1229,7 @@
    "stops": 3,
    "distanceM": 574,
    "durationMin": 98,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   },
   {
@@ -1152,7 +1259,7 @@
    "stops": 3,
    "distanceM": 1441,
    "durationMin": 125,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "ai": false
   }
  ],
