@@ -1,0 +1,103 @@
+{
+ "_note": "12/22: what each stop's year badge means (badge shows '1396 · built'). course id → stop name (ko) → key; labels live in index.html (yearOf).",
+ "busan_ibagu": {
+  "옛 백제병원": "built",
+  "남선창고터": "built",
+  "초량교회": "founded"
+ },
+ "busan_nampo_spring": {
+  "부산공동어시장": "opening"
+ },
+ "busan_yeongdo": {
+  "영도대교": "roadopen",
+  "남항시장": "opening",
+  "삼진어묵 체험·역사관": "founded"
+ },
+ "gimhae_gaya": {
+  "국립김해박물관": "opened",
+  "수로왕릉": "throne",
+  "봉황동 유적": "excavated"
+ },
+ "gojong": {
+  "경복궁 영추문": "event",
+  "구 러시아공사관": "stay",
+  "고종의 길": "event",
+  "덕수궁 대한문": "event",
+  "환구단": "throne",
+  "덕수궁 중명전": "event"
+ },
+ "gwangju_yangnim": {
+  "오웬기념각": "built",
+  "이장우 가옥": "built",
+  "우일선 선교사 사택": "built"
+ },
+ "hwaseong_gungpyeong_sunset": {
+  "갯벌 위 해안 데크": "roadopen",
+  "궁평 해송 숲": "planted",
+  "궁평항과 궁평낙조": "designated"
+ },
+ "hwaseong_jeongok_bridge": {
+  "고렴산 출렁다리": "roadopen"
+ },
+ "jeju_mandeok": {
+  "김만덕기념관": "born",
+  "산지등대": "lit"
+ },
+ "seoul_buam": {
+  "창의문(자하문)": "built",
+  "세검정": "event"
+ },
+ "seoul_donuimun": {
+  "경희궁": "built",
+  "경교장": "event",
+  "돈의문박물관마을": "demolished",
+  "덕수궁": "event"
+ },
+ "seoul_hoehyeon_jungnim": {
+  "숭례문": "built",
+  "서울로7017": "opening",
+  "약현성당": "built",
+  "서소문성지 역사박물관": "opened"
+ },
+ "seoul_samil": {
+  "천도교중앙대교당": "built",
+  "승동교회": "march1",
+  "태화관 터": "march1",
+  "탑골공원": "march1"
+ },
+ "seoul_seongbuk": {
+  "최순우 옛집": "lived",
+  "수연산방 (상허 이태준 가옥)": "lived",
+  "길상사": "founded",
+  "심우장 (만해 한용운 집)": "lived"
+ },
+ "suwon_alley_crossroads": {
+  "수원사": "founded",
+  "팔달문(남문)": "built"
+ },
+ "suwon_alley_people": {
+  "화서문·서북공심돈": "built",
+  "장안문(북문)": "built",
+  "수원전통문화관": "opened",
+  "나혜석 생가터": "born",
+  "화령전": "built"
+ },
+ "suwon_kdrama": {
+  "〈이상한 변호사 우영우〉 촬영지": "aired",
+  "〈법대로 사랑하라〉 촬영지": "aired",
+  "〈그해 우리는〉 최웅의 집": "aired",
+  "〈선재 업고 튀어〉 2008년의 골목": "aired",
+  "〈선재 업고 튀어〉 솔이네 집 (몽테드)": "aired",
+  "화홍문과 고백의 다리": "built",
+  "용연과 방화수류정": "built"
+ },
+ "suwon_wall": {
+  "서장대(팔달산)": "event",
+  "화서문·서북공심돈": "built",
+  "장안문(북문)": "built",
+  "화홍문·방화수류정": "built",
+  "동장대(연무대)": "built",
+  "창룡문(동문)": "built",
+  "봉돈": "built"
+ }
+}

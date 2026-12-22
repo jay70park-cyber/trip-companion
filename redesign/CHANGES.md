@@ -236,3 +236,8 @@
 - New preview walks (KTO/city facts, Kakao points): seoul_hoehyeon_jungnim (363회: 남대문시장·숭례문 파수의식·서울로7017·약현성당·서소문성지역사박물관), seoul_songpa_baekje (371회: 석촌동 고분군·송리단길·석촌호수), busan_nampo_spring (364회: 영주동 산복도로·용두산공원·고갈비골목·자갈치·공동어시장).
 - Walks tab: folded "다른 지역 도보코스 N개 (가까운 순)" list under the area's walks (open by default when the area has none), so walks outside the 2 km / area rule can be found.
 - layout_check: steps for the folded list and the neighbours section. sw v58.
+
+## 2026-12-22 — Year badges say what the year means (dev)
+- Jay: "what does the red 2008 mean?" Story stops showed a bare year on red (read like a warning, meaning unclear).
+- pipeline/stories/_year_of.json: meaning for all 64 year badges (built / opened / opening / roadopen / designated / aired / planted / born / founded / event / throne / stay / excavated / first lit / lived / demolished / March 1st Movement), keyed by course id + stop name; build-stories adds `yearOf`; files starting with "_" are skipped as courses.
+- App: badge shows "2008 · 지정", "1396 · 건립", "2022 · 방송" (5 languages); calm sand/green colour instead of red. sw v59.

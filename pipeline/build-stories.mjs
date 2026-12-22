@@ -87,7 +87,10 @@ const indexPath = path.join(DIR, "index.json");
 const index = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, "utf8")) : { updated: TODAY, zones: [] };
 
 const LANGS = ["en", "ko", "ja", "zhs", "zht"];
-const files = SOURCES.flatMap(({ dir, type }) => fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".json")).map((f) => ({ url: new URL(f, dir), type })) : []);
+// files starting with "_" are helper tables, not courses (12/22: _year_of.json)
+const files = SOURCES.flatMap(({ dir, type }) => fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".json") && !x.startsWith("_")).map((f) => ({ url: new URL(f, dir), type })) : []);
+// what each story stop's year means ("built", "opened", "aired"…), keyed by course id → stop name (ko); the app labels the badge with it
+const YEAR_OF = (() => { try { return JSON.parse(fs.readFileSync(new URL("./stories/_year_of.json", import.meta.url), "utf8")); } catch (e) { return {}; } })();
 for (const { url, type } of files) {
   const src = JSON.parse(fs.readFileSync(url, "utf8"));
   const shop = type === "shop";
@@ -121,7 +124,7 @@ for (const { url, type } of files) {
     generator: { ai: false, model: null, editor: shop ? "hand-written, store facts checked " + (src.checked || TODAY) : "hand-written, sources checked" },
     stops: stops.map((s, i) => shop
       ? { n: i + 1, kind: "shop", tag: s.tag, address: s.address, hours: s.hours || "", lat: s.lat, lng: s.lng, name: s.name, text: s.text, sources: s.sources || [], image: s.image || "", legM: s.legM }
-      : { n: i + 1, kind: "story", year: s.year, lat: s.lat, lng: s.lng, name: s.name, text: s.text, sources: s.sources || [], image: s.image || "", legM: s.legM }),
+      : { n: i + 1, kind: "story", year: s.year, ...(s.year && YEAR_OF[src.id]?.[s.name?.ko] ? { yearOf: YEAR_OF[src.id][s.name.ko] } : {}), lat: s.lat, lng: s.lng, name: s.name, text: s.text, sources: s.sources || [], image: s.image || "", legM: s.legM }),
     path: path_,
   };
   for (const l of LANGS) if (!course.name[l] || !course.intro[l] || !course.start.label[l]) throw new Error(`${src.id}: missing ${l} in name, intro or start label`);
