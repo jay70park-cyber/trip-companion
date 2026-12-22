@@ -88,8 +88,10 @@ STEPS = [  # name, js, wait ms, scope
  ("guidefull","()=>window.__v2&&window.__v2.setSheet('full')", 800, "guide"),
  ("close",  "()=>document.getElementById('mapClose')?.click()", 600, "explore"),
  ("walks",  "()=>window.__v2.setTab('courses')", 1500, "courses"),
+ ("walksmore","()=>{const d=document.querySelector('#coursecard details.morewalks');if(d)d.open=true}", 800, "courses"),   # 12/22 walks in other areas
  ("course", "()=>openCourse('hwaseong')", 4000, "course"),
- ("coursefar","()=>openCourse('hwaseong_gungpyeong_sunset')", 4000, "course"),   # 12/21: start is far from the test position → "to the start" block
+ ("coursefar","()=>openCourse('hwaseong_gungpyeong_sunset')", 4000, "course"),
+ ("neighbours","()=>document.querySelector('#guide .neighbours')?.scrollIntoView()", 600, "course"),   # 12/22 episode neighbours   # 12/21: start is far from the test position → "to the start" block
  ("coursefull","()=>window.__v2&&window.__v2.setSheet('full')", 800, "course"),
  ("close2", "()=>document.getElementById('mapClose')?.click()", 600, "courses"),
  ("hiking", "()=>window.__v2.setTab('hike')", 3000, "hike"),

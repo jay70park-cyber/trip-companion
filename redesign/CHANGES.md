@@ -229,3 +229,10 @@
 ## 2026-12-22 — All chip: photo and flag the same distance from the edges (dev)
 - Cause: the 12/19 chip-alignment code ran before the first chip got its .allchip class, so the All chip also got 28–33 px left padding (photo pushed inward, flag 5 px from the edge). Now skipped by position; both circles 6 px from their edges at 270–411 px.
 - LAYOUT.md R7 + tests/layout_check.py: photo/flag edge gap and height must match (±2 px). sw v57.
+
+## 2026-12-22 — "Local neighbours" batch: episode neighbours, 3 more episode walks, walks in other areas (dev)
+- Course screen: new "방송에 나온 이웃 / Neighbours from the episode" section (shops and people, not routed stops): kind, story, distance from me, Kakao Map link, sources. build-stories passes `neighbours` through.
+- Hwaseong (399회) neighbours: 백미리 어촌계 식당(사계절), 한옥 카페 감뜰, 엘리스의정원(앤티크 경양식), 임성애 명인(개인 작업장 — 위치 없음), 한국전통마상무예단(→ 수원 화성행궁 무예24기 공연 안내). Shop names come from blogs, labelled as such in sources; positions from Kakao Map.
+- New preview walks (KTO/city facts, Kakao points): seoul_hoehyeon_jungnim (363회: 남대문시장·숭례문 파수의식·서울로7017·약현성당·서소문성지역사박물관), seoul_songpa_baekje (371회: 석촌동 고분군·송리단길·석촌호수), busan_nampo_spring (364회: 영주동 산복도로·용두산공원·고갈비골목·자갈치·공동어시장).
+- Walks tab: folded "다른 지역 도보코스 N개 (가까운 순)" list under the area's walks (open by default when the area has none), so walks outside the 2 km / area rule can be found.
+- layout_check: steps for the folded list and the neighbours section. sw v58.

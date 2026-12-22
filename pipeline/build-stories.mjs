@@ -113,6 +113,8 @@ for (const { url, type } of files) {
     id: src.id, type, areas: src.areas || [], updated: TODAY, ...(src.preview ? { preview: true } : {}),
     // theme: "drama" (filming locations) changes the label in the app; places: KTO contentids whose page links to this walk
     ...(src.theme ? { theme: src.theme } : {}), ...(src.places ? { places: src.places } : {}),
+    // neighbours: shops/people from a TV episode shown under the walk (not routed stops)
+    ...(Array.isArray(src.neighbours) && src.neighbours.length ? { neighbours: src.neighbours } : {}),
     name: src.name, start: { lat: start.lat, lng: start.lng, label: src.start.label }, intro: src.intro,
     // shopping takes longer per stop than reading a story
     distanceM: Math.round(walkM), durationMin: Math.round(walkS / 60 + stops.length * (shop ? (src.minutesPerStop || 30) : 12)),

@@ -1,0 +1,170 @@
+{
+ "id": "busan_nampo_spring",
+ "type": "story",
+ "theme": "local",
+ "preview": true,
+ "areas": [],
+ "places": [
+  "126121",
+  "132190",
+  "1607655"
+ ],
+ "name": {
+  "en": "Busan: Hillside Lanes to the Fish Auction",
+  "ko": "부산 산복도로에서 어시장까지",
+  "ja": "釜山・山腹道路から魚市場へ",
+  "zhs": "釜山：从山腹道路到鱼市",
+  "zht": "釜山：從山腹道路到魚市"
+ },
+ "start": {
+  "poi": "영주동오름길 모노레일",
+  "lat": 35.109391,
+  "lng": 129.031862,
+  "label": {
+   "en": "Yeongju-dong hillside monorail",
+   "ko": "영주동 오름길 모노레일",
+   "ja": "瀛州洞オルムギル・モノレール",
+   "zhs": "瀛州洞上坡路单轨车",
+   "zht": "瀛州洞上坡路單軌車"
+  }
+ },
+ "intro": {
+  "en": "Down from a hillside village to the harbour: the stair-lanes of Yeongju-dong, Yongdusan Park above Nampo-dong, the old grilled-mackerel alley, Jagalchi, and Korea's biggest fish auction. About 2.5 km, mostly downhill. The auction is busiest before dawn; the markets are best in the morning. Featured in KBS1's neighbourhood-walk show (ep. 364, Busan, 4 Apr 2026). The walk uses public places only; facts are from official and tourism sources, listed at each stop.",
+  "ko": "산비탈 마을에서 항구까지 내려가는 길입니다. 영주동 산복도로 계단길, 남포동 위 용두산공원, 옛 고갈비 골목, 자갈치시장, 국내 최대 수산물 경매장까지 걷습니다. 약 2.5 km, 대부분 내리막입니다. 경매는 새벽에 가장 활발하고 시장은 아침이 좋습니다. KBS1 〈동네 한 바퀴〉 364회 부산 편(2026년 4월 4일 방영)에 소개된 곳 가운데 공공 장소만으로 만든 코스입니다. 사실은 공식·관광 자료로 확인했고 각 지점에 출처를 표시했습니다.",
+  "ja": "山の斜面の町から港へ下る道です。瀛州洞の山腹道路の階段路地、南浦洞の上の龍頭山公園、昔のコガルビ（焼きサバ）横丁、チャガルチ市場、韓国最大の水産物競り場まで歩きます。約2.5 km、ほぼ下り坂。競りは夜明け前が最も活発で、市場は朝がおすすめです。 KBS1の町歩き番組（第364回・釜山編、2026年4月4日放送）で紹介された場所のうち、公共の場所だけで作ったコースです。内容は公式・観光資料で確認し、各地点に出典を示しています。",
+  "zhs": "从山坡村落走到港口：瀛州洞山腹道路的阶梯小巷、南浦洞上方的龙头山公园、昔日的烤鲭鱼小巷、札嘎其市场，以及韩国最大的水产拍卖场。约2.5公里，大多下坡。拍卖在黎明前最热闹，市场早上去最好。 选自KBS1社区漫步节目第364期（釜山篇，2026年4月4日播出）介绍的地点，只收录公共场所。内容依据官方与旅游资料核实，各站注明出处。",
+  "zht": "從山坡村落走到港口：瀛州洞山腹道路的階梯小巷、南浦洞上方的龍頭山公園、昔日的烤鯖魚小巷、札嘎其市場，以及韓國最大的水產拍賣場。約2.5公里，大多下坡。拍賣在黎明前最熱鬧，市場早上去最好。 選自KBS1社區漫步節目第364集（釜山篇，2026年4月4日播出）介紹的地點，只收錄公共場所。內容依據官方與旅遊資料核實，各站註明出處。"
+ },
+ "stops": [
+  {
+   "poi": "영주동오름길 모노레일",
+   "lat": 35.109391,
+   "lng": 129.031862,
+   "name": {
+    "en": "Yeongju-dong Hillside Lanes",
+    "ko": "영주동 산복도로 마을",
+    "ja": "瀛州洞の山腹道路の町",
+    "zhs": "瀛州洞山腹道路村",
+    "zht": "瀛州洞山腹道路村"
+   },
+   "text": {
+    "en": "Houses crowd the slope, stair upon stair. A monorail now carries residents up and down, but the climb is still part of daily life — and the top looks over the whole port. The episode followed an elderly couple who made their home here after a long, hard road.",
+    "ko": "집들이 비탈에 옹기종기 모여 계단 위에 계단이 이어집니다. 이제는 모노레일이 생겨 오르내리기 수월해졌고, 위에서는 부산항이 한눈에 내려다보입니다. 방송은 굴곡진 삶 끝에 이곳에 자리 잡은 노부부의 이야기를 담았습니다.",
+    "ja": "家々が斜面に寄り集まり、階段の上にまた階段が続きます。今はモノレールができて上り下りが楽になり、上からは釜山港が一望できます。番組では、波乱の人生の末にここに落ち着いた老夫婦を紹介しました。",
+    "zhs": "房屋簇拥在山坡上，台阶连着台阶。如今有了单轨车，上下方便多了，从高处可俯瞰整个釜山港。节目讲述了一对历经坎坷后在此安家的老夫妇的故事。",
+    "zht": "房屋簇擁在山坡上，台階連著台階。如今有了單軌車，上下方便多了，從高處可俯瞰整個釜山港。節目講述了一對歷經坎坷後在此安家的老夫婦的故事。"
+   },
+   "sources": [
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 364회 '인생은 봄날이다 – 부산광역시' 소개 기사 (스포츠경향, 2026-04-04)",
+     "url": "https://sports.khan.co.kr/article/202604041855003"
+    }
+   ]
+  },
+  {
+   "poi": "용두산공원",
+   "lat": 35.100931,
+   "lng": 129.032443,
+   "name": {
+    "en": "Yongdusan Park",
+    "ko": "용두산공원",
+    "ja": "龍頭山公園",
+    "zhs": "龙头山公园",
+    "zht": "龍頭山公園"
+   },
+   "text": {
+    "en": "One of Busan's three famous hills, named for its dragon-head shape said to swallow raiders from the sea. Busan Tower observatory, a statue of Admiral Yi Sun-sin and a flower clock are at the top; escalators run down to Nampo-dong.",
+    "ko": "부산의 3대 명산 가운데 하나로, 산세가 바다에서 오는 왜구를 삼킬 용의 머리 같다 하여 용두산이라 불렸습니다. 정상에 부산타워 전망대, 이순신 장군 동상, 꽃시계가 있고 남포동까지 에스컬레이터로 내려갈 수 있습니다.",
+    "ja": "釜山の三大名山の一つで、山の形が海から来る倭寇を呑み込む竜の頭のようだとして龍頭山と呼ばれました。頂上に釜山タワー展望台、李舜臣将軍の銅像、花時計があり、南浦洞までエスカレーターで下りられます。",
+    "zhs": "釜山三大名山之一，因山势像能吞下海上来犯倭寇的龙头而得名。山顶有釜山塔观景台、李舜臣将军铜像和花钟，可乘自动扶梯下到南浦洞。",
+    "zht": "釜山三大名山之一，因山勢像能吞下海上來犯倭寇的龍頭而得名。山頂有釜山塔觀景台、李舜臣將軍銅像和花鐘，可乘手扶梯下到南浦洞。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 용두산공원",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%9A%A9%EB%91%90%EC%82%B0%EA%B3%B5%EC%9B%90"
+    }
+   ]
+  },
+  {
+   "poi": "고갈비골목",
+   "lat": 35.099373,
+   "lng": 129.032032,
+   "name": {
+    "en": "Grilled Mackerel Alley",
+    "ko": "남포동 고갈비 골목",
+    "ja": "南浦洞コガルビ横丁",
+    "zhs": "南浦洞烤鲭鱼小巷",
+    "zht": "南浦洞烤鯖魚小巷"
+   },
+   "text": {
+    "en": "Mackerel smoke once filled this whole lane, the cheap feast of the young. Only a few shops remain, one of them over 50 years old — the taste of a generation's youth.",
+    "ko": "고등어 굽는 연기와 냄새가 골목을 가득 채우던, 그 시절 청춘들의 값싼 잔칫상이었습니다. 지금은 몇 집만 남았고, 그중 50년 넘게 자리를 지킨 가게가 있습니다.",
+    "ja": "サバを焼く煙と匂いが路地いっぱいに広がった、あの頃の若者たちの安いごちそうでした。今は数軒だけが残り、その中に50年以上続く店があります。",
+    "zhs": "烤鲭鱼的烟和香味曾弥漫整条小巷，是那个年代年轻人的平价盛宴。如今只剩几家，其中一家已经营50多年。",
+    "zht": "烤鯖魚的煙和香味曾瀰漫整條小巷，是那個年代年輕人的平價盛宴。如今只剩幾家，其中一家已經營50多年。"
+   },
+   "sources": [
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 364회 '인생은 봄날이다 – 부산광역시' 소개 기사 (스포츠경향, 2026-04-04)",
+     "url": "https://sports.khan.co.kr/article/202604041855003"
+    }
+   ]
+  },
+  {
+   "poi": "자갈치시장",
+   "lat": 35.09662,
+   "lng": 129.03058,
+   "name": {
+    "en": "Jagalchi Market",
+    "ko": "자갈치시장",
+    "ja": "チャガルチ市場",
+    "zhs": "札嘎其市场",
+    "zht": "札嘎其市場"
+   },
+   "text": {
+    "en": "With Gukje and Bupyeong Kkangtong markets, Busan's signature market: a lively open-air quay and a modern indoor hall. Pick fish downstairs and have it served as sashimi, grilled or in a spicy stew upstairs, with the harbour in view.",
+    "ko": "국제시장, 부평깡통시장과 함께 부산을 대표하는 전통시장으로, 활기찬 야외 시장과 깔끔한 실내 시장으로 나뉩니다. 아래층에서 생선을 고르면 위층에서 회, 생선구이, 매운탕으로 차려 주고, 창밖으로 바다가 보입니다.",
+    "ja": "国際市場、富平カントン市場と並ぶ釜山を代表する伝統市場で、活気ある屋外市場ときれいな屋内市場に分かれます。下の階で魚を選ぶと上の階で刺身や焼き魚、メウンタンにしてくれ、窓の外に海が見えます。",
+    "zhs": "与国际市场、富平罐头市场并称釜山代表性的传统市场，分为热闹的露天市场和整洁的室内市场。在楼下选好鱼，楼上可做成生鱼片、烤鱼或辣鱼汤，窗外就是大海。",
+    "zht": "與國際市場、富平罐頭市場並稱釜山代表性的傳統市場，分為熱鬧的露天市場和整潔的室內市場。在樓下選好魚，樓上可做成生魚片、烤魚或辣魚湯，窗外就是大海。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 부산 자갈치시장",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B6%80%EC%82%B0%20%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5"
+    }
+   ]
+  },
+  {
+   "poi": "부산공동어시장",
+   "lat": 35.088641,
+   "lng": 129.025209,
+   "year": "1963",
+   "name": {
+    "en": "Busan Cooperative Fish Market",
+    "ko": "부산공동어시장",
+    "ja": "釜山共同魚市場",
+    "zhs": "釜山共同鱼市场",
+    "zht": "釜山共同魚市場"
+   },
+   "text": {
+    "en": "Opened in 1963, it auctions about 30% of all fish landed in Korea — mackerel, hairtail, squid and some 100 other kinds. The auction floor is busiest before dawn. It is a working market: watch from the edges and keep clear of forklifts and crates.",
+    "ko": "1963년 문을 연 산지 경매시장으로 국내 수산물 위판의 약 30%를 맡고 있으며, 고등어·갈치·오징어 등 100여 종을 다룹니다. 경매는 새벽에 가장 활발합니다. 일하는 시장이니 가장자리에서 보고 지게차와 상자를 피하세요.",
+    "ja": "1963年に開場した産地の競り市場で、韓国の水産物の水揚げの約30%を担い、サバ・タチウオ・イカなど100種余りを扱います。競りは夜明け前が最も活発です。働く市場なので、端から見学し、フォークリフトや箱に気をつけてください。",
+    "zhs": "1963年开业的产地拍卖市场，承担韩国约30%的水产品拍卖，经营鲭鱼、带鱼、鱿鱼等约100种。拍卖在黎明前最热闹。这里是工作中的市场，请在边上观看，注意避让叉车和货箱。",
+    "zht": "1963年開業的產地拍賣市場，承擔韓國約30%的水產品拍賣，經營鯖魚、帶魚、魷魚等約100種。拍賣在黎明前最熱鬧。這裡是工作中的市場，請在邊上觀看，注意避讓堆高機和貨箱。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 부산공동어시장",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B6%80%EC%82%B0%EA%B3%B5%EB%8F%99%EC%96%B4%EC%8B%9C%EC%9E%A5"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 364회 '인생은 봄날이다 – 부산광역시' 소개 기사 (스포츠경향, 2026-04-04)",
+     "url": "https://sports.khan.co.kr/article/202604041855003"
+    }
+   ]
+  }
+ ]
+}

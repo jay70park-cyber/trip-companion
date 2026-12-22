@@ -157,3 +157,83 @@ write({
            [BRIDGE, EP], year="2026", snapM=15),
     ],
 })
+
+
+# ============================================================== 12/22: episode neighbours + more episodes
+def ep_note(n, area, date):
+    """One-line text credit for an episode (no show logo, no images)."""
+    return T(
+        f"Featured in KBS1's neighbourhood-walk show (ep. {n}, {area['en']}, {date['en']}). The walk uses public places only; facts are from official and tourism sources, listed at each stop.",
+        f"KBS1 〈동네 한 바퀴〉 {n}회 {area['ko']} 편({date['ko']} 방영)에 소개된 곳 가운데 공공 장소만으로 만든 코스입니다. 사실은 공식·관광 자료로 확인했고 각 지점에 출처를 표시했습니다.",
+        f"KBS1の町歩き番組（第{n}回・{area['ja']}編、{date['ja']}放送）で紹介された場所のうち、公共の場所だけで作ったコースです。内容は公式・観光資料で確認し、各地点に出典を示しています。",
+        f"选自KBS1社区漫步节目第{n}期（{area['zhs']}篇，{date['zh']}播出）介绍的地点，只收录公共场所。内容依据官方与旅游资料核实，各站注明出处。",
+        f"選自KBS1社區漫步節目第{n}集（{area['zht']}篇，{date['zh']}播出）介紹的地點，只收錄公共場所。內容依據官方與旅遊資料核實，各站註明出處。")
+
+
+def with_note(intro, note):
+    return {l: intro[l] + " " + note[l] for l in intro}
+
+
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def add_neighbours(cid, nbs):
+    """Re-open a course JSON written above and attach the episode neighbours."""
+    p = os.path.join(HERE, cid + ".json")
+    d = json.load(open(p, encoding="utf-8"))
+    d["neighbours"] = nbs
+    open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+
+
+BLOG_HS = {"label": "방송 매장 정리 (블로그, 2026-12-20) — 상호는 방송 공식 자료가 아닌 블로그 기준",
+           "url": "https://todays-korea.com/%EB%8F%99%EB%84%A4%ED%95%9C%EB%B0%94%ED%80%B4-%ED%99%94%EC%84%B1-%EB%8F%88%EA%B9%8C%EC%8A%A4-%ED%95%9C%EC%98%A5%EC%B9%B4%ED%8E%98-%EB%B0%B1%EB%AF%B8%EB%A6%AC-%EC%8B%9D%EB%8B%B9/"}
+NEWS_HS = {"label": "399회 방송 소개 (뉴스버즈, 2026-12-19)", "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=28030"}
+NEWS_HS2 = {"label": "399회 방송 소개 — 백미리·발효 명인 (뉴스버즈, 2026-12-19)", "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=28015"}
+MUYE = {"label": "수원시 '무예24기 시범 공연' (화요일~일요일 11:00, 화성행궁)",
+        "url": "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-01/sw-visitsuwon-01-01-03.jsp"}
+
+HS_NEIGH = [
+    {"name": T("Baengmi-ri village restaurant (Sagyejeol)", "백미리 어촌계 식당 (사계절)", "白美里の漁村食堂（サゲジョル）", "白美里渔村食堂（四季）", "白美里漁村食堂（四季）"),
+     "kind": T("Seafood · run by the village women's association", "해산물 밥상 · 부녀회 운영", "海鮮定食・婦人会が運営", "海鲜套餐·村妇女会经营", "海鮮套餐·村婦女會經營"),
+     "text": T("Clams, gobies and octopus that the villagers gather themselves, cooked by the village women's association.",
+               "주민들이 직접 캔 바지락과 망둥어, 낙지 같은 제철 해산물을 부녀회원들이 차려 냅니다.",
+               "住民が自ら採ったアサリやハゼ、タコなど旬の海産物を、婦人会のメンバーが料理して出します。",
+               "村民亲手采集的花蛤、虾虎鱼、章鱼等时令海鲜，由村妇女会成员烹制。",
+               "村民親手採集的花蛤、蝦虎魚、章魚等時令海鮮，由村婦女會成員烹製。"),
+     "lat": 37.143457, "lng": 126.680143, "kakao": None, "sources": [NEWS_HS2, BLOG_HS]},
+    {"name": T("Hanok café Gamtteul", "한옥 카페 감뜰", "韓屋カフェ・カムトゥル", "韩屋咖啡馆 柿园", "韓屋咖啡館 柿園"),
+     "kind": T("Café in a family hanok · near the Jebudo road", "옛집을 고친 한옥 카페 · 제부도 가는 길", "実家の韓屋を改装したカフェ・済扶島への道沿い", "由老宅改建的韩屋咖啡馆·通往济扶岛的路上", "由老宅改建的韓屋咖啡館·通往濟扶島的路上"),
+     "text": T("A father's childhood home turned café by the whole family; a persimmon tree over 120 years old stands in the yard, and the persimmon drink and mugwort brownies come from it.",
+               "아버지가 나고 자란 옛집을 온 가족이 함께 고친 카페입니다. 마당의 120년 넘은 감나무에서 착안한 홍시 음료와 쑥·고구마 브라우니를 냅니다.",
+               "父親が生まれ育った家を家族みんなで改装したカフェ。庭の樹齢120年を超える柿の木にちなんだ熟柿ドリンクや、ヨモギ・サツマイモのブラウニーがあります。",
+               "父亲出生长大的老宅由全家人改建成咖啡馆。院中有一棵树龄120多年的柿子树，由此推出熟柿饮品和艾草、红薯布朗尼。",
+               "父親出生長大的老宅由全家人改建成咖啡館。院中有一棵樹齡120多年的柿子樹，由此推出熟柿飲品和艾草、紅薯布朗尼。"),
+     "lat": 37.174335, "lng": 126.679883, "kakao": None, "sources": [NEWS_HS, BLOG_HS]},
+    {"name": T("Antique pork-cutlet restaurant (Alice's Garden)", "앤티크 경양식 돈가스집 (엘리스의정원)", "アンティークの洋食とんかつ店（アリスの庭）", "古董西餐炸猪排店（爱丽丝花园）", "古董西餐炸豬排店（愛麗絲花園）"),
+     "kind": T("Korean-style Western food · Mado-myeon, about 10 km inland", "경양식 · 마도면 (해안에서 약 10 km)", "洋食・麻道面（海岸から約10 km）", "西餐·麻道面（距海岸约10公里）", "西餐·麻道面（距海岸約10公里）"),
+     "text": T("A museum-like room of antiques, run for nine years by a mother with her chef son and her daughter.",
+               "박물관처럼 앤티크 소품이 가득한 경양식집으로, 9년째 가게를 지켜 온 어머니를 셰프 아들과 딸이 함께 돕습니다.",
+               "博物館のようにアンティークが並ぶ洋食店で、9年間店を守ってきた母を、シェフの息子と娘が手伝っています。",
+               "店内摆满古董，像一座博物馆。母亲经营了九年，厨师儿子和女儿一起帮忙。",
+               "店內擺滿古董，像一座博物館。母親經營了九年，廚師兒子和女兒一起幫忙。"),
+     "lat": 37.186057, "lng": 126.760052, "kakao": None, "sources": [NEWS_HS, BLOG_HS]},
+    {"name": T("Master of traditional sauces Lim Seong-ae", "전통장 발효 명인 임성애", "伝統醤の発酵名人 林成愛", "传统酱发酵名人 林成爱", "傳統醬發酵名人 林成愛"),
+     "kind": T("Private workshop — no visiting information published", "개인 작업장 · 공개된 방문 정보 없음", "個人の作業場・公開された訪問情報なし", "私人作坊·无公开参观信息", "私人作坊·無公開參觀資訊"),
+     "text": T("At 72, she boils local beans in a cauldron, pounds them and hangs the blocks on rice straw, as she learned from her mother and mother-in-law; named a master of traditional fermented sauces last year.",
+               "화성에서 기른 콩을 가마솥에 삶아 절구로 빻고 볏짚에 메주를 띄웁니다. 친정어머니와 시어머니께 배운 방식 그대로이며, 지난해 전통장 발효 명인으로 선정됐습니다(72세).",
+               "華城産の大豆を釜で煮て臼でつき、稲わらで味噌玉麹を発酵させます。実母と姑から教わったやり方のままで、昨年、伝統醤の発酵名人に選ばれました（72歳）。",
+               "用华城本地大豆以大锅煮熟、石臼捣碎，再用稻草发酵酱块，沿用从母亲和婆婆那里学来的方法，去年被评为传统酱发酵名人（72岁）。",
+               "用華城本地大豆以大鍋煮熟、石臼搗碎，再用稻草發酵醬塊，沿用從母親和婆婆那裡學來的方法，去年被評為傳統醬發酵名人（72歲）。"),
+     "sources": [NEWS_HS2, EP]},
+    {"name": T("Korea Traditional Horseback Martial Arts Troupe", "한국전통마상무예단", "韓国伝統馬上武芸団", "韩国传统马上武艺团", "韓國傳統馬上武藝團"),
+     "kind": T("Trains at a riding ground in Hwaseong · see it in Suwon", "화성의 승마장에서 수련 · 수원에서 관람 가능", "華城の乗馬場で修練・水原で観覧可", "在华城马场训练·可在水原观看", "在華城馬場訓練·可在水原觀看"),
+     "text": T("Teacher and student revive mounted archery and spear arts recorded in the Muyedobotongji (1790), the martial-arts manual compiled under King Jeongjo. To see these arts in person, the free Muye 24-gi show runs at Hwaseong Haenggung in Suwon, Tuesday–Sunday at 11:00.",
+               "32년째 수련한 스승과 10년을 함께한 제자가 정조 때 편찬한 『무예도보통지』(1790)의 마상무예를 복원합니다. 직접 보려면 수원 화성행궁의 '무예24기 시범 공연'(화~일 11:00, 무료)을 찾아가세요.",
+               "32年修練を続ける師匠と10年共に歩んだ弟子が、正祖の時代に編まれた『武芸図譜通志』（1790年）の馬上武芸を復元しています。実際に見るなら、水原・華城行宮の「武芸24技 示範公演」（火〜日11:00、無料）へ。",
+               "修炼32年的师父和相伴10年的弟子，复原正祖时期编纂的《武艺图谱通志》（1790年）中的马上武艺。想亲眼观看，可前往水原华城行宫的“武艺24技示范表演”（周二至周日11:00，免费）。",
+               "修煉32年的師父和相伴10年的弟子，復原正祖時期編纂的《武藝圖譜通志》（1790年）中的馬上武藝。想親眼觀看，可前往水原華城行宮的「武藝24技示範表演」（週二至週日11:00，免費）。"),
+     "sources": [NEWS_HS, MUYE]},
+]
+add_neighbours("hwaseong_gungpyeong_sunset", HS_NEIGH)
+add_neighbours("hwaseong_jeongok_bridge", HS_NEIGH)

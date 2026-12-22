@@ -1,0 +1,131 @@
+{
+ "id": "seoul_songpa_baekje",
+ "type": "story",
+ "theme": "local",
+ "preview": true,
+ "areas": [],
+ "places": [
+  "127466",
+  "2994877",
+  "754052"
+ ],
+ "name": {
+  "en": "Baekje Tombs to Songridan-gil",
+  "ko": "백제 고분에서 송리단길까지",
+  "ja": "百済の古墳からソンリダンギルへ",
+  "zhs": "从百济古坟到松里团路",
+  "zht": "從百濟古墳到松里團路"
+ },
+ "start": {
+  "poi": "석촌역 8호선",
+  "lat": 37.505414,
+  "lng": 127.107004,
+  "label": {
+   "en": "Seokchon Station (Lines 8 & 9)",
+   "ko": "석촌역 (8·9호선)",
+   "ja": "石村駅（8・9号線）",
+   "zhs": "石村站（8·9号线）",
+   "zht": "石村站（8·9號線）"
+  }
+ },
+ "intro": {
+  "en": "Two thousand years ago Songpa was the first capital of Baekje. Today its royal stone tombs sit in a quiet park between flats and the Lotte World Tower, a short walk from a lane of converted houses full of cafés and from Seokchon Lake. About 2 km, flat. Featured in KBS1's neighbourhood-walk show (ep. 371, Songpa-gu, Seoul, 23 May 2026). The walk uses public places only; facts are from official and tourism sources, listed at each stop.",
+  "ko": "2천 년 전 송파 일대는 백제의 첫 도읍이었습니다. 왕들의 돌무지무덤이 아파트와 롯데월드타워 사이 조용한 공원으로 남아 있고, 가정집을 고친 카페 골목 송리단길과 석촌호수가 가까이 있습니다. 약 2 km, 평지입니다. KBS1 〈동네 한 바퀴〉 371회 서울 송파구 편(2026년 5월 23일 방영)에 소개된 곳 가운데 공공 장소만으로 만든 코스입니다. 사실은 공식·관광 자료로 확인했고 각 지점에 출처를 표시했습니다.",
+  "ja": "2千年前、松坡一帯は百済の最初の都でした。王たちの積石塚がマンションとロッテワールドタワーの間の静かな公園に残り、民家を改装したカフェ通りソンリダンギルと石村湖がすぐ近くです。約2 km、平坦です。 KBS1の町歩き番組（第371回・ソウル松坡区編、2026年5月23日放送）で紹介された場所のうち、公共の場所だけで作ったコースです。内容は公式・観光資料で確認し、各地点に出典を示しています。",
+  "zhs": "两千年前，松坡一带是百济的第一座都城。王陵积石冢如今是公寓与乐天世界塔之间的安静公园，附近就是由民宅改建的咖啡街松里团路和石村湖。约2公里，平坦。 选自KBS1社区漫步节目第371期（首尔松坡区篇，2026年5月23日播出）介绍的地点，只收录公共场所。内容依据官方与旅游资料核实，各站注明出处。",
+  "zht": "兩千年前，松坡一帶是百濟的第一座都城。王陵積石塚如今是公寓與樂天世界塔之間的安靜公園，附近就是由民宅改建的咖啡街松里團路和石村湖。約2公里，平坦。 選自KBS1社區漫步節目第371集（首爾松坡區篇，2026年5月23日播出）介紹的地點，只收錄公共場所。內容依據官方與旅遊資料核實，各站註明出處。"
+ },
+ "stops": [
+  {
+   "poi": "서울석촌동고분군",
+   "lat": 37.502323,
+   "lng": 127.102191,
+   "name": {
+    "en": "Seokchon-dong Baekje Tombs",
+    "ko": "석촌동 고분군",
+    "ja": "石村洞古墳群",
+    "zhs": "石村洞古坟群",
+    "zht": "石村洞古墳群"
+   },
+   "text": {
+    "en": "Tombs of Baekje kings and nobles from the Hanseong period. Around 300 once stood here; only the western part survives. The largest, No. 3 — 50.8 m wide and 4.5 m high in three stepped tiers — is thought to be King Geunchogo's. 'Seokchon', stone village, is named after these stone mounds.",
+    "ko": "백제 한성기 왕과 귀족의 무덤입니다. 한때 300여 기가 있었지만 지금은 서쪽 일부만 남았습니다. 가장 큰 3호분은 너비 50.8 m, 높이 4.5 m의 3단 돌무지무덤으로 근초고왕의 무덤으로 추정됩니다. '석촌(돌마을)'이라는 이름도 이 돌무지무덤에서 나왔습니다.",
+    "ja": "百済・漢城期の王と貴族の墓です。かつて300基余りありましたが、今は西側の一部だけが残ります。最大の3号墳は幅50.8 m、高さ4.5 mの3段の積石塚で、近肖古王の墓と推定されます。「石村」という地名もこの積石塚に由来します。",
+    "zhs": "百济汉城时期王族和贵族的墓葬。曾有约300座，如今只剩西侧一部分。最大的3号坟宽50.8米、高4.5米，为三层阶梯式积石冢，推测是近肖古王之墓。“石村”之名也来自这些积石冢。",
+    "zht": "百濟漢城時期王族和貴族的墓葬。曾有約300座，如今只剩西側一部分。最大的3號墳寬50.8公尺、高4.5公尺，為三層階梯式積石塚，推測是近肖古王之墓。「石村」之名也來自這些積石塚。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 서울 석촌동 고분군",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9C%EC%9A%B8%20%EC%84%9D%EC%B4%8C%EB%8F%99%20%EA%B3%A0%EB%B6%84%EA%B5%B0"
+    },
+    {
+     "label": "서울 미디어허브 — 석촌동 고분군·송리단길",
+     "url": "https://mediahub.seoul.go.kr/archives/1194774"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 371회 '세월 갈수록 눈부시다 – 서울 송파구' 소개 기사 (iMBC연예)",
+     "url": "https://enews.imbc.com/News/ViewAmp/505727"
+    }
+   ]
+  },
+  {
+   "poi": "송리단길",
+   "lat": 37.509325,
+   "lng": 127.110416,
+   "name": {
+    "en": "Songridan-gil",
+    "ko": "송리단길",
+    "ja": "ソンリダンギル",
+    "zhs": "松里团路",
+    "zht": "松里團路"
+   },
+   "text": {
+    "en": "Old house lanes between Seokchon Lake and Songpanaru Station, now cafés in converted homes, small design shops and places where you can make your own keycaps or pens. Lotte World Tower rises over the rooftops.",
+    "ko": "석촌호수 동호에서 송파나루역까지 이어지는 옛 주택가 골목으로, 가정집을 고친 카페와 소품 가게, 키캡·볼펜을 직접 꾸미는 체험 가게가 모여 있습니다. 지붕 너머로 롯데월드타워가 보입니다.",
+    "ja": "石村湖の東湖から松坡ナル駅まで続く昔の住宅街の路地で、民家を改装したカフェや雑貨店、キーキャップやボールペンを自分で飾れる体験店が集まっています。屋根の向こうにロッテワールドタワーが見えます。",
+    "zhs": "从石村湖东湖延伸到松坡渡口站的老住宅区小巷，聚集着民宅改建的咖啡馆、杂货店，以及可以自己装饰键帽和圆珠笔的体验店。屋顶后方耸立着乐天世界塔。",
+    "zht": "從石村湖東湖延伸到松坡渡口站的老住宅區小巷，聚集著民宅改建的咖啡館、雜貨店，以及可以自己裝飾鍵帽和原子筆的體驗店。屋頂後方聳立著樂天世界塔。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 송리단길",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%86%A1%EB%A6%AC%EB%8B%A8%EA%B8%B8"
+    },
+    {
+     "label": "KBS1 〈동네 한 바퀴〉 371회 '세월 갈수록 눈부시다 – 서울 송파구' 소개 기사 (iMBC연예)",
+     "url": "https://enews.imbc.com/News/ViewAmp/505727"
+    }
+   ]
+  },
+  {
+   "poi": "석촌호수",
+   "lat": 37.512296,
+   "lng": 127.107618,
+   "name": {
+    "en": "Seokchon Lake (East Lake)",
+    "ko": "석촌호수 동호",
+    "ja": "石村湖（東湖）",
+    "zhs": "石村湖（东湖）",
+    "zht": "石村湖（東湖）"
+   },
+   "text": {
+    "en": "A leftover piece of an old Han River channel: the river was filled in from 1969 and part was kept as a lake, made into a park in the 1980s. A path circles both lakes; on winter evenings the shore is lit as one of Seoul's light spots.",
+    "ko": "옛 한강 샛강(송파강)이 1969년부터 매립될 때 일부를 호수로 남긴 곳으로, 1980년대 공원이 되었습니다. 두 호수를 도는 산책로가 있고, 겨울 저녁에는 '서울별빛명소'로 호숫가에 불빛이 켜집니다.",
+    "ja": "かつての漢江の支流（松坡江）が1969年から埋め立てられた際、一部を湖として残した場所で、1980年代に公園になりました。二つの湖を巡る散策路があり、冬の夜は「ソウルの光の名所」として湖畔が彩られます。",
+    "zhs": "1969年起填埋汉江支流（松坡江）时保留下来的一段，1980年代改建为公园。有环绕东西两湖的步道，冬季傍晚湖畔会亮起灯光，成为“首尔星光名所”。",
+    "zht": "1969年起填埋漢江支流（松坡江）時保留下來的一段，1980年代改建為公園。有環繞東西兩湖的步道，冬季傍晚湖畔會亮起燈光，成為「首爾星光名所」。"
+   },
+   "sources": [
+    {
+     "label": "한국관광공사 관광정보 — 석촌호수",
+     "url": "https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98"
+    },
+    {
+     "label": "서울 미디어허브 — 석촌호수·송리단길 '서울별빛명소' (2026-11-24)",
+     "url": "https://mediahub.seoul.go.kr/archives/2020121"
+    }
+   ]
+  }
+ ]
+}

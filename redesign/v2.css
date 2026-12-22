@@ -265,3 +265,16 @@ ol.places>li .t,ol.places>li .a,ol.places>li .pm,ol.places>li .dl{overflow-wrap:
 #guide .tostart{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--card2,#f3ede0)}
 #guide .tostart .row{margin-top:6px;flex-wrap:wrap}
 #guide .nextstop{margin:8px 0 0;font-weight:700;color:var(--accent-ink,#173f3a)}
+/* 12/22 course screen: neighbours from the episode (not stops) */
+#guide .neighbours{margin:18px 0 6px}
+#guide .neighbours h3{margin:0 0 4px;font-size:1.05em}
+#guide .nblist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+#guide .nblist>li{padding:10px 12px;border-radius:14px;background:var(--card2,#f3ede0);overflow-wrap:anywhere}
+#guide .nblist p{margin:6px 0}
+#guide .nblist .row{margin-top:6px}
+/* 12/22 walks tab: folded list of walks in other areas, nearest first */
+#coursecard .morewalks{margin-top:14px}
+#coursecard .morewalks summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:36px}
+#coursecard .morelist{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+#coursecard .morelist button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;white-space:normal;padding:10px 12px;min-height:44px;overflow-wrap:anywhere}
+#coursecard .morelist .eyebrow{font-size:.75em}
