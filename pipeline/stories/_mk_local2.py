@@ -98,11 +98,11 @@ write({
     "start": {"poi": "석촌역 8호선", "lat": 37.505414, "lng": 127.107004,
               "label": T("Seokchon Station (Lines 8 & 9)", "석촌역 (8·9호선)", "石村駅（8・9号線）", "石村站（8·9号线）", "石村站（8·9號線）")},
     "intro": with_note(T(
-        "Two thousand years ago Songpa was the first capital of Baekje. Today its royal stone tombs sit in a quiet park between flats and the Lotte World Tower, a short walk from a lane of converted houses full of cafés and from Seokchon Lake. About 2 km, flat.",
-        "2천 년 전 송파 일대는 백제의 첫 도읍이었습니다. 왕들의 돌무지무덤이 아파트와 롯데월드타워 사이 조용한 공원으로 남아 있고, 가정집을 고친 카페 골목 송리단길과 석촌호수가 가까이 있습니다. 약 2 km, 평지입니다.",
-        "2千年前、松坡一帯は百済の最初の都でした。王たちの積石塚がマンションとロッテワールドタワーの間の静かな公園に残り、民家を改装したカフェ通りソンリダンギルと石村湖がすぐ近くです。約2 km、平坦です。",
-        "两千年前，松坡一带是百济的第一座都城。王陵积石冢如今是公寓与乐天世界塔之间的安静公园，附近就是由民宅改建的咖啡街松里团路和石村湖。约2公里，平坦。",
-        "兩千年前，松坡一帶是百濟的第一座都城。王陵積石塚如今是公寓與樂天世界塔之間的安靜公園，附近就是由民宅改建的咖啡街松里團路和石村湖。約2公里，平坦。"), N371),
+        "Two thousand years ago Songpa was the first capital of Baekje. Today its royal stone tombs sit in a quiet park between flats and the Lotte World Tower, a short walk from a lane of converted houses full of cafés and from Seokchon Lake. About 2.5 km, flat.",
+        "2천 년 전 송파 일대는 백제의 첫 도읍이었습니다. 왕들의 돌무지무덤이 아파트와 롯데월드타워 사이 조용한 공원으로 남아 있고, 가정집을 고친 카페 골목 송리단길과 석촌호수가 가까이 있습니다. 약 2.5 km, 평지입니다.",
+        "2千年前、松坡一帯は百済の最初の都でした。王たちの積石塚がマンションとロッテワールドタワーの間の静かな公園に残り、民家を改装したカフェ通りソンリダンギルと石村湖がすぐ近くです。約2.5 km、平坦です。",
+        "两千年前，松坡一带是百济的第一座都城。王陵积石冢如今是公寓与乐天世界塔之间的安静公园，附近就是由民宅改建的咖啡街松里团路和石村湖。约2.5公里，平坦。",
+        "兩千年前，松坡一帶是百濟的第一座都城。王陵積石塚如今是公寓與樂天世界塔之間的安靜公園，附近就是由民宅改建的咖啡街松里團路和石村湖。約2.5公里，平坦。"), N371),
     "stops": [
         at("서울석촌동고분군", 37.502323, 127.102191,
            T("Seokchon-dong Baekje Tombs", "석촌동 고분군", "石村洞古墳群", "石村洞古坟群", "石村洞古墳群"),
@@ -119,7 +119,7 @@ write({
              "石村湖の東湖から松坡ナル駅まで続く昔の住宅街の路地で、民家を改装したカフェや雑貨店、キーキャップやボールペンを自分で飾れる体験店が集まっています。屋根の向こうにロッテワールドタワーが見えます。",
              "从石村湖东湖延伸到松坡渡口站的老住宅区小巷，聚集着民宅改建的咖啡馆、杂货店，以及可以自己装饰键帽和圆珠笔的体验店。屋顶后方耸立着乐天世界塔。",
              "從石村湖東湖延伸到松坡渡口站的老住宅區小巷，聚集著民宅改建的咖啡館、雜貨店，以及可以自己裝飾鍵帽和原子筆的體驗店。屋頂後方聳立著樂天世界塔。"),
-           [kto("송리단길"), EP371]),
+           [kto("송리단길"), EP371], snapM=15),
         at("석촌호수", 37.512296, 127.107618,
            T("Seokchon Lake (East Lake)", "석촌호수 동호", "石村湖（東湖）", "石村湖（东湖）", "石村湖（東湖）"),
            T("A leftover piece of an old Han River channel: the river was filled in from 1969 and part was kept as a lake, made into a park in the 1980s. A path circles both lakes; on winter evenings the shore is lit as one of Seoul's light spots.",
@@ -127,7 +127,7 @@ write({
              "かつての漢江の支流（松坡江）が1969年から埋め立てられた際、一部を湖として残した場所で、1980年代に公園になりました。二つの湖を巡る散策路があり、冬の夜は「ソウルの光の名所」として湖畔が彩られます。",
              "1969年起填埋汉江支流（松坡江）时保留下来的一段，1980年代改建为公园。有环绕东西两湖的步道，冬季傍晚湖畔会亮起灯光，成为“首尔星光名所”。",
              "1969年起填埋漢江支流（松坡江）時保留下來的一段，1980年代改建為公園。有環繞東西兩湖的步道，冬季傍晚湖畔會亮起燈光，成為「首爾星光名所」。"),
-           [kto("석촌호수"), LIGHTS]),
+           [kto("석촌호수"), LIGHTS], snapM=20),
     ],
 })
 
@@ -142,11 +142,11 @@ write({
     "start": {"poi": "영주동오름길 모노레일", "lat": 35.109391, "lng": 129.031862,
               "label": T("Yeongju-dong hillside monorail", "영주동 오름길 모노레일", "瀛州洞オルムギル・モノレール", "瀛州洞上坡路单轨车", "瀛州洞上坡路單軌車")},
     "intro": with_note(T(
-        "Down from a hillside village to the harbour: the stair-lanes of Yeongju-dong, Yongdusan Park above Nampo-dong, the old grilled-mackerel alley, Jagalchi, and Korea's biggest fish auction. About 2.5 km, mostly downhill. The auction is busiest before dawn; the markets are best in the morning.",
-        "산비탈 마을에서 항구까지 내려가는 길입니다. 영주동 산복도로 계단길, 남포동 위 용두산공원, 옛 고갈비 골목, 자갈치시장, 국내 최대 수산물 경매장까지 걷습니다. 약 2.5 km, 대부분 내리막입니다. 경매는 새벽에 가장 활발하고 시장은 아침이 좋습니다.",
-        "山の斜面の町から港へ下る道です。瀛州洞の山腹道路の階段路地、南浦洞の上の龍頭山公園、昔のコガルビ（焼きサバ）横丁、チャガルチ市場、韓国最大の水産物競り場まで歩きます。約2.5 km、ほぼ下り坂。競りは夜明け前が最も活発で、市場は朝がおすすめです。",
-        "从山坡村落走到港口：瀛州洞山腹道路的阶梯小巷、南浦洞上方的龙头山公园、昔日的烤鲭鱼小巷、札嘎其市场，以及韩国最大的水产拍卖场。约2.5公里，大多下坡。拍卖在黎明前最热闹，市场早上去最好。",
-        "從山坡村落走到港口：瀛州洞山腹道路的階梯小巷、南浦洞上方的龍頭山公園、昔日的烤鯖魚小巷、札嘎其市場，以及韓國最大的水產拍賣場。約2.5公里，大多下坡。拍賣在黎明前最熱鬧，市場早上去最好。"), N364),
+        "Down from a hillside village to the harbour: the stair-lanes of Yeongju-dong, Yongdusan Park above Nampo-dong, the old grilled-mackerel alley, Jagalchi, and Korea's biggest fish auction. About 4 km, mostly downhill. The auction is busiest before dawn; the markets are best in the morning.",
+        "산비탈 마을에서 항구까지 내려가는 길입니다. 영주동 산복도로 계단길, 남포동 위 용두산공원, 옛 고갈비 골목, 자갈치시장, 국내 최대 수산물 경매장까지 걷습니다. 약 4 km, 대부분 내리막입니다. 경매는 새벽에 가장 활발하고 시장은 아침이 좋습니다.",
+        "山の斜面の町から港へ下る道です。瀛州洞の山腹道路の階段路地、南浦洞の上の龍頭山公園、昔のコガルビ（焼きサバ）横丁、チャガルチ市場、韓国最大の水産物競り場まで歩きます。約4 km、ほぼ下り坂。競りは夜明け前が最も活発で、市場は朝がおすすめです。",
+        "从山坡村落走到港口：瀛州洞山腹道路的阶梯小巷、南浦洞上方的龙头山公园、昔日的烤鲭鱼小巷、札嘎其市场，以及韩国最大的水产拍卖场。约4公里，大多下坡。拍卖在黎明前最热闹，市场早上去最好。",
+        "從山坡村落走到港口：瀛州洞山腹道路的階梯小巷、南浦洞上方的龍頭山公園、昔日的烤鯖魚小巷、札嘎其市場，以及韓國最大的水產拍賣場。約4公里，大多下坡。拍賣在黎明前最熱鬧，市場早上去最好。"), N364),
     "stops": [
         at("영주동오름길 모노레일", 35.109391, 129.031862,
            T("Yeongju-dong Hillside Lanes", "영주동 산복도로 마을", "瀛州洞の山腹道路の町", "瀛州洞山腹道路村", "瀛州洞山腹道路村"),

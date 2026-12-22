@@ -29,11 +29,11 @@
   }
  },
  "intro": {
-  "en": "Two thousand years ago Songpa was the first capital of Baekje. Today its royal stone tombs sit in a quiet park between flats and the Lotte World Tower, a short walk from a lane of converted houses full of cafés and from Seokchon Lake. About 2 km, flat. Featured in KBS1's neighbourhood-walk show (ep. 371, Songpa-gu, Seoul, 23 May 2026). The walk uses public places only; facts are from official and tourism sources, listed at each stop.",
-  "ko": "2천 년 전 송파 일대는 백제의 첫 도읍이었습니다. 왕들의 돌무지무덤이 아파트와 롯데월드타워 사이 조용한 공원으로 남아 있고, 가정집을 고친 카페 골목 송리단길과 석촌호수가 가까이 있습니다. 약 2 km, 평지입니다. KBS1 〈동네 한 바퀴〉 371회 서울 송파구 편(2026년 5월 23일 방영)에 소개된 곳 가운데 공공 장소만으로 만든 코스입니다. 사실은 공식·관광 자료로 확인했고 각 지점에 출처를 표시했습니다.",
-  "ja": "2千年前、松坡一帯は百済の最初の都でした。王たちの積石塚がマンションとロッテワールドタワーの間の静かな公園に残り、民家を改装したカフェ通りソンリダンギルと石村湖がすぐ近くです。約2 km、平坦です。 KBS1の町歩き番組（第371回・ソウル松坡区編、2026年5月23日放送）で紹介された場所のうち、公共の場所だけで作ったコースです。内容は公式・観光資料で確認し、各地点に出典を示しています。",
-  "zhs": "两千年前，松坡一带是百济的第一座都城。王陵积石冢如今是公寓与乐天世界塔之间的安静公园，附近就是由民宅改建的咖啡街松里团路和石村湖。约2公里，平坦。 选自KBS1社区漫步节目第371期（首尔松坡区篇，2026年5月23日播出）介绍的地点，只收录公共场所。内容依据官方与旅游资料核实，各站注明出处。",
-  "zht": "兩千年前，松坡一帶是百濟的第一座都城。王陵積石塚如今是公寓與樂天世界塔之間的安靜公園，附近就是由民宅改建的咖啡街松里團路和石村湖。約2公里，平坦。 選自KBS1社區漫步節目第371集（首爾松坡區篇，2026年5月23日播出）介紹的地點，只收錄公共場所。內容依據官方與旅遊資料核實，各站註明出處。"
+  "en": "Two thousand years ago Songpa was the first capital of Baekje. Today its royal stone tombs sit in a quiet park between flats and the Lotte World Tower, a short walk from a lane of converted houses full of cafés and from Seokchon Lake. About 2.5 km, flat. Featured in KBS1's neighbourhood-walk show (ep. 371, Songpa-gu, Seoul, 23 May 2026). The walk uses public places only; facts are from official and tourism sources, listed at each stop.",
+  "ko": "2천 년 전 송파 일대는 백제의 첫 도읍이었습니다. 왕들의 돌무지무덤이 아파트와 롯데월드타워 사이 조용한 공원으로 남아 있고, 가정집을 고친 카페 골목 송리단길과 석촌호수가 가까이 있습니다. 약 2.5 km, 평지입니다. KBS1 〈동네 한 바퀴〉 371회 서울 송파구 편(2026년 5월 23일 방영)에 소개된 곳 가운데 공공 장소만으로 만든 코스입니다. 사실은 공식·관광 자료로 확인했고 각 지점에 출처를 표시했습니다.",
+  "ja": "2千年前、松坡一帯は百済の最初の都でした。王たちの積石塚がマンションとロッテワールドタワーの間の静かな公園に残り、民家を改装したカフェ通りソンリダンギルと石村湖がすぐ近くです。約2.5 km、平坦です。 KBS1の町歩き番組（第371回・ソウル松坡区編、2026年5月23日放送）で紹介された場所のうち、公共の場所だけで作ったコースです。内容は公式・観光資料で確認し、各地点に出典を示しています。",
+  "zhs": "两千年前，松坡一带是百济的第一座都城。王陵积石冢如今是公寓与乐天世界塔之间的安静公园，附近就是由民宅改建的咖啡街松里团路和石村湖。约2.5公里，平坦。 选自KBS1社区漫步节目第371期（首尔松坡区篇，2026年5月23日播出）介绍的地点，只收录公共场所。内容依据官方与旅游资料核实，各站注明出处。",
+  "zht": "兩千年前，松坡一帶是百濟的第一座都城。王陵積石塚如今是公寓與樂天世界塔之間的安靜公園，附近就是由民宅改建的咖啡街松里團路和石村湖。約2.5公里，平坦。 選自KBS1社區漫步節目第371集（首爾松坡區篇，2026年5月23日播出）介紹的地點，只收錄公共場所。內容依據官方與旅遊資料核實，各站註明出處。"
  },
  "stops": [
   {
@@ -73,6 +73,7 @@
    "poi": "송리단길",
    "lat": 37.509325,
    "lng": 127.110416,
+   "snapM": 15,
    "name": {
     "en": "Songridan-gil",
     "ko": "송리단길",
@@ -102,6 +103,7 @@
    "poi": "석촌호수",
    "lat": 37.512296,
    "lng": 127.107618,
+   "snapM": 20,
    "name": {
     "en": "Seokchon Lake (East Lake)",
     "ko": "석촌호수 동호",
