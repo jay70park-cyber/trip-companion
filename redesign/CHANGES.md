@@ -241,3 +241,4 @@
 - Jay: "what does the red 2008 mean?" Story stops showed a bare year on red (read like a warning, meaning unclear).
 - pipeline/stories/_year_of.json: meaning for all 64 year badges (built / opened / opening / roadopen / designated / aired / planted / born / founded / event / throne / stay / excavated / first lit / lived / demolished / March 1st Movement), keyed by course id + stop name; build-stories adds `yearOf`; files starting with "_" are skipped as courses.
 - App: badge shows "2008 · 지정", "1396 · 건립", "2022 · 방송" (5 languages); calm sand/green colour instead of red. sw v59.
+- Stops without a year no longer show an empty badge box.
