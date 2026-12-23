@@ -5,6 +5,10 @@ on:
     branches: [dev]
     paths: ["tests/smoke_places.py", ".github/workflows/smoke.yml"]
   workflow_dispatch:
+    inputs:
+      base: { description: 'Site to open', default: 'https://dev--classy-puffpuff-3becd9.netlify.app' }
+env:
+  BASE: ${{ inputs.base || 'https://dev--classy-puffpuff-3becd9.netlify.app' }}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,7 +19,7 @@ jobs:
         run: |
           want=$(grep -o 'tc-shell-v[0-9]*' sw.js | head -1)
           for i in $(seq 1 40); do
-            got=$(curl -fsSL "https://dev--classy-puffpuff-3becd9.netlify.app/sw.js?t=$(date +%s)" | grep -o 'tc-shell-v[0-9]*' | head -1 || true)
+            got=$(curl -fsSL "$BASE/sw.js?t=$(date +%s)" | grep -o 'tc-shell-v[0-9]*' | head -1 || true)
             echo "want $want got $got"; [ "$got" = "$want" ] && exit 0; sleep 15
           done
           echo "dev site did not update in time"; exit 1
