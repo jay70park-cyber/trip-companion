@@ -1,12 +1,30 @@
-// One-off: restaurants near popular places — foreign-language KTO lists vs the Korean list the app now uses
+// one-off (12/23): test the app's photo borrowing (borrowImage) on places whose KTO entry has no photo
+import dns from "node:dns"; dns.setDefaultResultOrder("ipv4first");
 const KEY = process.env.TOURAPI_KEY;
-async function n(sv, lat, lng, r, ct) {
-  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "1", pageNo: "1", arrange: "E", mapX: String(lng), mapY: String(lat), radius: String(r), contentTypeId: ct });
-  for (let i = 0; i < 3; i++) { try { const j = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/locationBasedList2?${qs}`)).json(); return +j?.response?.body?.totalCount || 0; } catch (e) { await new Promise((x) => setTimeout(x, 2000)); } }
-  return -1;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function dataGo(svc, op, p) { const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
+  for (let i = 0; i < 4; i++) { try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(12000) })).json())?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } } return []; }
+function meters(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+// ---- same as index.html
+const BORROW_T=new Set(["12","14","15","28","76","78","85","75"]);
+async function borrowImage(it){
+  if(!BORROW_T.has(String(it.contenttypeid||"")))return "";
+  const la=+it.mapy,lo=+it.mapx;if(!isFinite(la)||!isFinite(lo)||!la)return "";
+  const r=await dataGo("KorService2","locationBasedList2",{mapX:String(lo),mapY:String(la),radius:"250",arrange:"S",numOfRows:"20",pageNo:"1"});
+  const n=x=>String(x||"").replace(/[\s()（）\[\]·.,-]/g,"").toLowerCase();
+  const hg=(String(it.title||"").match(/[가-힣][가-힣\s]+/g)||[]).map(n).filter(x=>x.length>=2).sort((a,b)=>b.length-a.length)[0]||"";
+  const withImg=(r||[]).filter(x=>x.firstimage&&String(x.contentid)!==String(it.contentid));
+  const byName=hg&&withImg.find(x=>{const t=n(x.title);return t.includes(hg)||hg.includes(t);});
+  const near=withImg.find(x=>["12","14","15","28"].includes(String(x.contenttypeid))&&meters(la,lo,+x.mapy,+x.mapx)<=120);
+  const pick=byName||near;return pick?`${byName?"name":"near"} → ${pick.title} #${pick.contentid} ${pick.firstimage}`:"(none)";
 }
-const spots = [["경복궁", 37.5760, 126.9769], ["명동", 37.5636, 126.9850], ["홍대", 37.5563, 126.9236], ["수원 화성행궁", 37.2819, 127.0144], ["전주 한옥마을", 35.8150, 127.1530], ["경주 황리단길", 35.8380, 129.2100], ["부산 해운대", 35.1587, 129.1604], ["강릉 안목해변", 37.7710, 128.9470], ["여수 이순신광장", 34.7440, 127.7370], ["제주시", 33.5120, 126.5290], ["안성시장", 37.0080, 127.2690], ["동탄역", 37.2005, 127.0957]];
-for (const r of [1000, 3000]) for (const [label, lat, lng] of spots) {
-  const ko = await n("KorService2", lat, lng, r, "39"), en = await n("EngService2", lat, lng, r, "82"), ja = await n("JpnService2", lat, lng, r, "82"), zh = await n("ChsService2", lat, lng, r, "82");
-  console.log(`ROW ${r} ${label} ko=${ko} en=${en} ja=${ja} zhs=${zh}`);
+// ----
+const SV = { ko: "KorService2", en: "EngService2" };
+for (const [l, id] of [["en","264550"],["ko","127548"],["ko","264512"],["en","264513"],["en","1266074"],["en","264212"],["ko","2495006"],["en","1266656"],["en","264176"],["en","2944407"],["ko","2661408"]]) {
+  const d = (await dataGo(SV[l], "detailCommon2", { contentId: id }))[0];
+  if (!d) { console.log(`B ${l} ${id} detail failed`); continue; }
+  console.log(`B ${l} ${d.title} (type ${d.contenttypeid}) → ${await borrowImage(d)}`);
 }
+// a bare pin: Bukchon in Japanese has no KTO entry; the pin carries the Korean name
+console.log(`B pin 북촌 한옥마을 → ${await borrowImage({ title: "북촌 한옥마을", mapx: "126.9836", mapy: "37.5826", contenttypeid: "76" })}`);
+console.log(`B pin 가평 레일파크 → ${await borrowImage({ title: "가평레일파크", mapx: "127.5100", mapy: "37.8300", contenttypeid: "76" })}`);
