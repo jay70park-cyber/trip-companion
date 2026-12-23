@@ -20,6 +20,8 @@ async function borrowImage(it){
 }
 // ----
 const SV = { ko: "KorService2", en: "EngService2" };
+{ const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", contentId: "126498" });
+  try { const r = await fetch(`https://apis.data.go.kr/B551011/KorService2/detailCommon2?${qs}`, { signal: AbortSignal.timeout(15000) }); console.log("B RAW", r.status, (await r.text()).slice(0, 300)); } catch (e) { console.log("B RAW error", String(e)); } }
 for (const [l, id] of [["en","264550"],["ko","127548"],["ko","264512"],["en","264513"],["en","1266074"],["en","264212"],["ko","2495006"],["en","1266656"],["en","264176"],["en","2944407"],["ko","2661408"]]) {
   const d = (await dataGo(SV[l], "detailCommon2", { contentId: id }))[0];
   if (!d) { console.log(`B ${l} ${id} detail failed`); continue; }
