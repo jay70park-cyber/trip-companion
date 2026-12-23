@@ -12,11 +12,16 @@ async function borrowImage(it){
   const la=+it.mapy,lo=+it.mapx;if(!isFinite(la)||!isFinite(lo)||!la)return "";
   const r=await dataGo("KorService2","locationBasedList2",{mapX:String(lo),mapY:String(la),radius:"250",arrange:"S",numOfRows:"20",pageNo:"1"});
   const n=x=>String(x||"").replace(/[\s()（）\[\]·.,-]/g,"").toLowerCase();
-  const hg=(String(it.title||"").match(/[가-힣][가-힣\s]+/g)||[]).map(n).filter(x=>x.length>=2).sort((a,b)=>b.length-a.length)[0]||"";
+  // the Korean name, whole and word by word (generic words like 마을·공원 alone never match) — no name, no photo:
+  // a neighbour's photo (a museum next to Chinatown) would mislead
+  const runs=(String(it.title||"").match(/[가-힣][가-힣\s]*/g)||[]).map(x=>x.trim()).filter(Boolean);
+  const GEN=new Set(["한옥마을","마을","공원","관광지","시장","거리","해수욕장","전망대","박물관","테마파크","파크"]);
+  const whole=runs.map(n).filter(x=>x.length>=2).sort((a,b)=>b.length-a.length)[0]||"";
+  const words=[...new Set(runs.flatMap(r=>r.split(/\s+/)).map(n).filter(w=>w.length>=2&&!GEN.has(w)))];
   const withImg=(r||[]).filter(x=>x.firstimage&&String(x.contentid)!==String(it.contentid));
-  const byName=hg&&withImg.find(x=>{const t=n(x.title);return t.includes(hg)||hg.includes(t);});
-  const near=withImg.find(x=>["12","14","15","28"].includes(String(x.contenttypeid))&&meters(la,lo,+x.mapy,+x.mapx)<=120);
-  const pick=byName||near;return pick?`${byName?"name":"near"} → ${pick.title} #${pick.contentid} ${pick.firstimage}`:"(none)";
+  const pick=(whole&&withImg.find(x=>{const t=n(x.title);return t.includes(whole)||(t.length>=2&&whole.includes(t));}))
+    ||withImg.find(x=>words.some(w=>n(x.title).includes(w)));
+  return pick?`→ ${pick.title} #${pick.contentid} ${pick.firstimage}`:"(none)";
 }
 // ----
 const SV = { ko: "KorService2", en: "EngService2" };
