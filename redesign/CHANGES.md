@@ -261,3 +261,6 @@
 - `pipeline/notify.mjs`: Telegram sender (secrets `TELEGRAM_BOT_TOKEN`, optional `TELEGRAM_CHAT_ID` — else the chat that sent /start). Never fails the job.
 - GitHub only runs `schedule` from the default branch (main), so the weekly/monthly timers start with the next production release; until then they run on dev when their files change, or by hand.
 - sw v63.
+
+## 2026-12-23 — New-episode search uses NAVER API HUB keys (dev)
+- Jay: Naver Developers showed an end-of-service notice. New search API keys are now issued by NAVER API HUB (Naver Cloud; header `X-NCP-APIGW-API-KEY-ID` / `X-NCP-APIGW-API-KEY`, `GET https://naverapihub.apigw.ntruss.com/search/v1/news`). `monitor.mjs` tries API HUB first, then the old endpoint (old keys work until 2027-06-30). Same secrets `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET`.

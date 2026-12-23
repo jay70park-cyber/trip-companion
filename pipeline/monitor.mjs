@@ -10,7 +10,7 @@
 //   ② KTO        — contentids the walks point at: gone from KTO, or the KTO description changed.
 //   ①② Kakao     — neighbours (shops from the episode) still on Kakao Map near their point.
 //   ② recheck    — "recheck" dates written into a course/stop (a bridge still being built, a park opening…).
-//   ③ candidates — new episodes of the local TV show (Naver news search; needs NAVER_CLIENT_ID/SECRET)
+//   ③ candidates — new episodes of the local TV show (Naver news search; needs NAVER_CLIENT_ID/SECRET — NAVER API HUB Client ID/Secret, or old Developers keys)
 //                   and new KTO travel courses (contentTypeId 25).
 // Output: <data>/monitor/report.md, report.json, state.json, closed.json + a Telegram notice.
 import fs from "node:fs";
@@ -199,7 +199,14 @@ else {
   for (const q of CONF.showQueries || ["동네 한 바퀴"]) {
     const qs = new URLSearchParams({ query: q, display: "50", sort: "date" });
     let items = [];
-    try { const r = await fetchT(`https://openapi.naver.com/v1/search/news.json?${qs}`, { headers: { "X-Naver-Client-Id": NAVER_ID, "X-Naver-Client-Secret": NAVER_SECRET } }); items = r.ok ? (await r.json()).items || [] : []; if (!r.ok) console.log("⚠ Naver", r.status); } catch {}
+    // 12/23: new search keys come from NAVER API HUB (Naver Cloud); old Developers-center keys work until 2027-06-30.
+    // Same secret names for both: try API HUB first, then the old endpoint.
+    for (const [url, hd] of [
+      [`https://naverapihub.apigw.ntruss.com/search/v1/news?${qs}`, { "X-NCP-APIGW-API-KEY-ID": NAVER_ID, "X-NCP-APIGW-API-KEY": NAVER_SECRET }],
+      [`https://openapi.naver.com/v1/search/news.json?${qs}`, { "X-Naver-Client-Id": NAVER_ID, "X-Naver-Client-Secret": NAVER_SECRET }],
+    ]) {
+      try { const r = await fetchT(url, { headers: hd }); if (r.ok) { items = (await r.json()).items || []; break; } console.log("⚠ Naver", new URL(url).host, r.status); } catch {}
+    }
     for (const it of items) {
       const title = String(it.title || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#39;/g, "'");
       if (!/동네\s*한\s*바퀴/.test(title + it.description)) continue;
