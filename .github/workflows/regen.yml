@@ -44,7 +44,7 @@ jobs:
           node pipeline/build-islands.mjs out || { echo "::warning::islands rebuild failed, old file kept"; git -C out checkout -- islands; }
       - name: Safety check
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.KTRIP_BOT || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node pipeline/guard.mjs out
       - name: Publish to the data branch
