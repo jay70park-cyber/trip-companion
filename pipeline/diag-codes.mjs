@@ -5,13 +5,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function api(svc, op, p) { const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "40", pageNo: "1", ...p });
   for (let i = 0; i < 4; i++) { try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(12000) })).json())?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } } return []; }
 const SV = { ko: "KorService2", en: "EngService2", ja: "JpnService2", zhs: "ChsService2", zht: "ChtService2" };
-const Q = [
- ["jamsil", "ko", ["롯데월드 어드벤처", "롯데월드"]], ["jamsil", "en", ["Lotte World Adventure", "Lotte World"]],
- ["bukchon", "ja", ["北村", "Bukchon"]], ["bukchon", "zhs", ["北村", "Bukchon"]],
- ["kintex", "ko", ["킨텍스"]], ["kintex", "ja", ["KINTEX", "キンテックス"]], ["kintex", "zhs", ["KINTEX"]], ["kintex", "zht", ["KINTEX"]],
- ["railpark", "ko", ["가평레일파크", "레일파크"]], ["railpark", "ja", ["レールパーク", "Rail Park"]], ["railpark", "zhs", ["Rail Park", "铁路公园"]], ["railpark", "zht", ["Rail Park", "鐵道公園"]],
- ["icn", "en", ["Incheon International Airport"]], ["aquaplanet", "ja", ["アクアプラネット", "Aqua Planet"]], ["aquaplanet", "zhs", ["Aqua Planet", "海洋世界"]],
-];
+const Q = [];
+for (const [id, l, lat, lng] of [["jamsil","ko",37.5111,127.0980],["jamsil","en",37.5111,127.0980],["kintex","ko",37.6688,126.7453],["railpark","ko",37.8300,127.5100]])
+  for (const ct of l === "ko" ? ["12","14","28"] : ["76","78","75"]) {
+    const r = await api(SV[l], "locationBasedList2", { mapX: String(lng), mapY: String(lat), radius: "1500", arrange: "E", contentTypeId: ct });
+    console.log(`P ${id} ${l} ${ct} | ${r.slice(0, 6).map((x) => `${x.contentid}:${x.title}:${x.dist ? Math.round(x.dist) : ""}m:${x.firstimage ? "img" : "-"}`).join(" | ")}`);
+  }
 for (const [id, l, qs] of Q) { const rows = [], seen = new Set();
   for (const q of qs) for (const x of await api(SV[l], "searchKeyword2", { keyword: q, arrange: "O" })) {
     if (seen.has(x.contentid) || ["79", "38", "64", "39", "82", "32", "80"].includes(String(x.contenttypeid))) continue; seen.add(x.contentid);
