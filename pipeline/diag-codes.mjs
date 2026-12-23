@@ -2,8 +2,8 @@
 import dns from "node:dns"; dns.setDefaultResultOrder("ipv4first");
 const KEY = process.env.TOURAPI_KEY;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function dataGo(svc, op, p) { const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...p });
-  for (let i = 0; i < 4; i++) { try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(12000) })).json())?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } } return []; }
+async function dataGo(svc, op, p) { const qs = new URLSearchParams({ MobileOS: "ETC", MobileApp: "TripCompanion", _type: "json", ...p });
+  for (let i = 0; i < 3; i++) { try { const j = await (await fetch(`https://dev--classy-puffpuff-3becd9.netlify.app/api/tour/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(20000) })).json(); const b = j?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } } return []; }
 function meters(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
 // ---- same as index.html
 const BORROW_T=new Set(["12","14","15","28","76","78","85","75"]);
@@ -20,8 +20,7 @@ async function borrowImage(it){
 }
 // ----
 const SV = { ko: "KorService2", en: "EngService2" };
-{ const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", contentId: "126498" });
-  try { const r = await fetch(`https://apis.data.go.kr/B551011/KorService2/detailCommon2?${qs}`, { signal: AbortSignal.timeout(15000) }); console.log("B RAW", r.status, (await r.text()).slice(0, 300)); } catch (e) { console.log("B RAW error", String(e)); } }
+
 for (const [l, id] of [["en","264550"],["ko","127548"],["ko","264512"],["en","264513"],["en","1266074"],["en","264212"],["ko","2495006"],["en","1266656"],["en","264176"],["en","2944407"],["ko","2661408"]]) {
   const d = (await dataGo(SV[l], "detailCommon2", { contentId: id }))[0];
   if (!d) { console.log(`B ${l} ${id} detail failed`); continue; }
