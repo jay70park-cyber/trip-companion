@@ -36,6 +36,8 @@ jobs:
         env:
           TMAP_KEY: ${{ secrets.TMAP_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
         run: |
           node pipeline/build-stories.mjs out
           node pipeline/build-hikes.mjs out || { echo "::warning::hikes rebuild failed, old file kept"; git -C out checkout -- hikes; }
