@@ -1,12 +1,9 @@
-// One-off: restaurants near popular places — foreign-language KTO lists vs the Korean list the app now uses
+// one-off (12/23): food category code names (old cat3 and new lclsSystm)
 const KEY = process.env.TOURAPI_KEY;
-async function n(sv, lat, lng, r, ct) {
-  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "1", pageNo: "1", arrange: "E", mapX: String(lng), mapY: String(lat), radius: String(r), contentTypeId: ct });
-  for (let i = 0; i < 3; i++) { try { const j = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/locationBasedList2?${qs}`)).json(); return +j?.response?.body?.totalCount || 0; } catch (e) { await new Promise((x) => setTimeout(x, 2000)); } }
-  return -1;
-}
-const spots = [["경복궁", 37.5760, 126.9769], ["명동", 37.5636, 126.9850], ["홍대", 37.5563, 126.9236], ["수원 화성행궁", 37.2819, 127.0144], ["전주 한옥마을", 35.8150, 127.1530], ["경주 황리단길", 35.8380, 129.2100], ["부산 해운대", 35.1587, 129.1604], ["강릉 안목해변", 37.7710, 128.9470], ["여수 이순신광장", 34.7440, 127.7370], ["제주시", 33.5120, 126.5290], ["안성시장", 37.0080, 127.2690], ["동탄역", 37.2005, 127.0957]];
-for (const r of [1000, 3000]) for (const [label, lat, lng] of spots) {
-  const ko = await n("KorService2", lat, lng, r, "39"), en = await n("EngService2", lat, lng, r, "82"), ja = await n("JpnService2", lat, lng, r, "82"), zh = await n("ChsService2", lat, lng, r, "82");
-  console.log(`ROW ${r} ${label} ko=${ko} en=${en} ja=${ja} zhs=${zh}`);
-}
+async function get(op, p) { const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "100", pageNo: "1", ...p });
+  for (let i = 0; i < 4; i++) { try { const j = await (await fetch(`https://apis.data.go.kr/B551011/KorService2/${op}?${qs}`, { signal: AbortSignal.timeout(20000) })).json(); let it = j?.response?.body?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await new Promise((r) => setTimeout(r, 2000)); } } return []; }
+for (const it of await get("categoryCode2", { contentTypeId: "39", cat1: "A05", cat2: "A0502" })) console.log("CAT3", it.code, it.name);
+for (const it of await get("lclsSystmCode2", { lclsSystm1: "FD" })) console.log("LCLS2", it.code || it.lclsSystm2Cd, it.name || it.lclsSystm2Nm, JSON.stringify(it).slice(0, 160));
+for (const l2 of ["FD01", "FD02", "FD03", "FD04", "FD05"]) for (const it of await get("lclsSystmCode2", { lclsSystm1: "FD", lclsSystm2: l2 })) console.log("LCLS3", JSON.stringify(it).slice(0, 200));
+// what a real list item carries
+for (const it of (await get("locationBasedList2", { mapX: "127.0140", mapY: "37.2818", radius: "800", contentTypeId: "39", numOfRows: "8" }))) console.log("ITEM", it.title, it.cat3, it.lclsSystm2, it.lclsSystm3);
