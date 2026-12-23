@@ -73,6 +73,13 @@ RULES = r"""(scope)=>{
  // R9 a status badge before a name sits on its own line, so the name is not broken around it (12/19 festival)
  for(const b of document.querySelectorAll('#list .t>.badge.ev')){if(!vis(b))continue;const t=b.parentElement;const tn=[...t.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());
    if(!tn)continue;const g=document.createRange();g.selectNodeContents(tn);const q=g.getClientRects()[0];if(q&&q.top<b.getBoundingClientRect().bottom-2)out.push('R9 badge shares the name line: '+name(t));}
+ // R11 restaurant rows: name line + info line; distance with walking time on the right of the name line;
+ //     a badge never stands alone without saying what it means (12/23 "백년가게 삼우정 / 한식")
+ for(const li of document.querySelectorAll('ul.food>li')){if(!vis(li))continue;const nm=name(li.querySelector('a')||li);
+   const d=li.querySelector('.dist');if(!d||!d.querySelector('small'))out.push('R11 no walking time: '+nm);
+   else{const a=li.querySelector('a');if(a&&Math.abs(d.getBoundingClientRect().top-a.getBoundingClientRect().top)>6)out.push('R11 distance not on the name line: '+nm);
+     if(d.getBoundingClientRect().right>li.getBoundingClientRect().right+1)out.push('R11 distance outside the row: '+nm);}
+   if(li.querySelector('.badge')&&!li.querySelector('.pm'))out.push('R11 badge without an info line: '+nm);}
  // R10 Korean/CJK words are not broken in the middle; no justified text
  for(const e of document.querySelectorAll('.t,.dl,.a,.pm,h2,h3,p,.meta')){if(!vis(e))continue;const cs=getComputedStyle(e);
    if(cs.textAlign==='justify')out.push('R10 justified text: '+name(e));}
@@ -86,6 +93,7 @@ STEPS = [  # name, js, wait ms, scope
  ("food",   "()=>{const c=t('cats');const k=Object.keys(c).find(k=>k==='39'||k==='82');if(k){cat=k;renderChips();search();}}", 6000, "explore"),
  ("guide",  "()=>{cat='';renderChips();const i=(lastItems||[]).find(x=>/Haenggung|행궁|行宮/.test(x.title))||(lastItems||[])[0];i&&openGuide(i)}", 5000, "guide"),
  ("guidefull","()=>window.__v2&&window.__v2.setSheet('full')", 800, "guide"),
+ ("guidefood","()=>{const f=document.querySelector('#guide ul.food');f&&f.scrollIntoView({block:'center'})}", 2500, "guide"),   # 12/23 restaurant rows (R11)
  ("close",  "()=>document.getElementById('mapClose')?.click()", 600, "explore"),
  ("walks",  "()=>window.__v2.setTab('courses')", 1500, "courses"),
  ("walksmore","()=>{const d=document.querySelector('#coursecard details.morewalks');if(d)d.open=true}", 800, "courses"),   # 12/22 walks in other areas

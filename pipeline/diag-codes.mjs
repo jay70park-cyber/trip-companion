@@ -1,18 +1,12 @@
-// one-off (12/23): the remaining KTO ids for famous places
-import dns from "node:dns"; dns.setDefaultResultOrder("ipv4first");
+// One-off: restaurants near popular places — foreign-language KTO lists vs the Korean list the app now uses
 const KEY = process.env.TOURAPI_KEY;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function api(svc, op, p) { const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "40", pageNo: "1", ...p });
-  for (let i = 0; i < 4; i++) { try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(12000) })).json())?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } } return []; }
-const SV = { ko: "KorService2", en: "EngService2", ja: "JpnService2", zhs: "ChsService2", zht: "ChtService2" };
-const Q = [];
-for (const [id, l, lat, lng] of [["jamsil","ko",37.5111,127.0980],["jamsil","en",37.5111,127.0980],["kintex","ko",37.6688,126.7453],["railpark","ko",37.8300,127.5100]])
-  for (const ct of l === "ko" ? ["12","14","28"] : ["76","78","75"]) {
-    const r = await api(SV[l], "locationBasedList2", { mapX: String(lng), mapY: String(lat), radius: "1500", arrange: "E", contentTypeId: ct });
-    console.log(`P ${id} ${l} ${ct} | ${r.slice(0, 6).map((x) => `${x.contentid}:${x.title}:${x.dist ? Math.round(x.dist) : ""}m:${x.firstimage ? "img" : "-"}`).join(" | ")}`);
-  }
-for (const [id, l, qs] of Q) { const rows = [], seen = new Set();
-  for (const q of qs) for (const x of await api(SV[l], "searchKeyword2", { keyword: q, arrange: "O" })) {
-    if (seen.has(x.contentid) || ["79", "38", "64", "39", "82", "32", "80"].includes(String(x.contenttypeid))) continue; seen.add(x.contentid);
-    rows.push(`${x.contentid}:${x.title}:${(+x.mapy).toFixed(4)},${(+x.mapx).toFixed(4)}:${x.firstimage ? "img" : "-"}:${x.contenttypeid}`); }
-  console.log(`P ${id} ${l} | ${rows.slice(0, 6).join(" | ")}`); }
+async function n(sv, lat, lng, r, ct) {
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "1", pageNo: "1", arrange: "E", mapX: String(lng), mapY: String(lat), radius: String(r), contentTypeId: ct });
+  for (let i = 0; i < 3; i++) { try { const j = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/locationBasedList2?${qs}`)).json(); return +j?.response?.body?.totalCount || 0; } catch (e) { await new Promise((x) => setTimeout(x, 2000)); } }
+  return -1;
+}
+const spots = [["경복궁", 37.5760, 126.9769], ["명동", 37.5636, 126.9850], ["홍대", 37.5563, 126.9236], ["수원 화성행궁", 37.2819, 127.0144], ["전주 한옥마을", 35.8150, 127.1530], ["경주 황리단길", 35.8380, 129.2100], ["부산 해운대", 35.1587, 129.1604], ["강릉 안목해변", 37.7710, 128.9470], ["여수 이순신광장", 34.7440, 127.7370], ["제주시", 33.5120, 126.5290], ["안성시장", 37.0080, 127.2690], ["동탄역", 37.2005, 127.0957]];
+for (const r of [1000, 3000]) for (const [label, lat, lng] of spots) {
+  const ko = await n("KorService2", lat, lng, r, "39"), en = await n("EngService2", lat, lng, r, "82"), ja = await n("JpnService2", lat, lng, r, "82"), zh = await n("ChsService2", lat, lng, r, "82");
+  console.log(`ROW ${r} ${label} ko=${ko} en=${en} ja=${ja} zhs=${zh}`);
+}

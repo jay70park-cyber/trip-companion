@@ -6,6 +6,9 @@ const KEY = process.env.TOURAPI_KEY;
 const html = fs.readFileSync("index.html", "utf8");
 const src = html.slice(html.indexOf("/* FEATURE-MATCH-START"), html.indexOf("/* FEATURE-MATCH-END"));
 const featureMatch = new Function(src + "\nreturn featureMatch;")();
+// 12/23: places pinned to a KTO entry per language in the app (KTO_PIN) count as matched
+const pinSrc = html.slice(html.indexOf("const KTO_PIN="), html.indexOf("};", html.indexOf("const KTO_PIN=")) + 2);
+const KTO_PIN = new Function(pinSrc.replace(/\/\/[^\n]*/g, "") + "\nreturn KTO_PIN;")();
 const areas = [...html.matchAll(/\{g:"([a-z]+)",id:"([^"]+)",([^}]*?)lat:([\d.]+),lng:([\d.]+)\}/g)].map((m) => {
   const o = { g: m[1], id: m[2], lat: +m[4], lng: +m[5] };
   for (const f of m[3].matchAll(/(\w+):"([^"]*)"/g)) o[f[1]] = f[2];
@@ -40,7 +43,10 @@ for (const a of [...areas, ...popular]) {
       const f = (await list("KorService2", a, { contentTypeId: "39" })) || [], s = (await list("KorService2", a, { contentTypeId: "32" })) || [];
       items = items.filter((x) => !["82", "80"].includes(String(x.contenttypeid))).concat(f, s).sort((x, y) => (+x.dist || 0) - (+y.dist || 0)).slice(0, 30);
     }
-    const keys = keysFor(a, lang), i = featureMatch(a, items, keys, norm);
+    const keys = keysFor(a, lang);
+    const pin = (KTO_PIN[a.id] || {})[lang];
+    if (pin) { out.push(`${a.g}\t${a.id}\t${lang}\tok\t${a[lang] || a.en || a.ko} → pinned KTO #${pin}`); continue; }
+    const i = featureMatch(a, items, keys, norm);
     const name = a[lang] || a.en || a.ko;
     if (i < 0 && ["insadong","myeongdong","hongdae","seongsu","gangnam","gangneung","sokcho","daejeon","buyeo","yeosu","busan_haeundae","busan_nampo","daegu","jeju_city","seogwipo"].includes(a.id)) { out.push(`${a.g}\t${a.id}\t${lang}\tok\t${name} → area pin (neighbourhood/city)`); continue; }
     if (i < 0) {
