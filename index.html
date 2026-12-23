@@ -567,7 +567,7 @@ function featureArea(items,pseudo=true){
   let f;
   if(best>=0){f=items.splice(best,1)[0];}
   else if(!pseudo)return items;
-  else f={title:areaName(),mapx:String(a.lng),mapy:String(a.lat),contenttypeid:lang==="ko"?"12":"76",addr1:""};
+  else f={title:areaName(),mapx:String(a.lng),mapy:String(a.lat),contenttypeid:lang==="ko"?"12":"76",addr1:"",__pinKey:"area:"+a.id,__ko:a.ko||""}; // 12/23: a pin still borrows a photo
   f.__featured=true;return [f].concat(items);}
 function meters(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
 function fmtD(m){return m<1000?Math.round(m)+"\u00a0m":(m/1000).toFixed(1)+"\u00a0km";}   // 12/19: number and unit never split
@@ -946,16 +946,41 @@ const TYPE_OF={12:"sight",76:"sight",25:"sight",14:"culture",78:"culture",15:"fe
 function typeIcon(it){const k=(it.pick||it.bn)?"food":(it.__guide||isIsland(it))?"island":(it.lclsSystm3==="NA010100"||it.cat3==="A01010400")?"mountain":(TYPE_OF[it.contenttypeid]||"pin");return '<svg viewBox="0 0 24 24" aria-hidden="true">'+TYPE_IC[k]+'</svg>';}
 const extraImg={};
 function moreImage(it){
-  const id=String(it.contentid||"");if(!id||/^(pick|bn):/.test(id))return Promise.resolve("");
+  const id=String(it.contentid||it.__pinKey||"");if(!id||/^(pick|bn):/.test(id))return Promise.resolve("");
   const k=lang+":"+id;
   if(!(k in extraImg)){let c=null;try{c=sessionStorage.getItem("xi:"+k);}catch(e){}
-    extraImg[k]=c!==null?Promise.resolve(c):tour("detailImage2",{contentId:id,imageYN:"Y",numOfRows:"3",pageNo:"1"})
-      .then(r=>{const u=(r[0]&&(r[0].smallimageurl||r[0].originimgurl))||"";try{sessionStorage.setItem("xi:"+k,u);}catch(e){}return u;},()=>"");}
+    extraImg[k]=c!==null?Promise.resolve(c):(it.__pinKey&&!it.contentid?Promise.resolve(""):tour("detailImage2",{contentId:id,imageYN:"Y",numOfRows:"3",pageNo:"1"}))
+      .then(r=>(r[0]&&(r[0].smallimageurl||r[0].originimgurl))||"",()=>"")
+      .then(u=>u||borrowImage(it.__ko?{...it,title:it.__ko}:it).catch(()=>""))
+      .then(u=>{try{sessionStorage.setItem("xi:"+k,u);}catch(e){}return u;});}
   return extraImg[k];
+}
+/* 12/23 (Jay: "사진을 빌려 쓰든지 해서 보이도록"): a sight whose KTO entry has no photo in this language (e.g. N Seoul Tower in
+   English, 임진각 in Korean) borrows the photo of the same place from KTO's Korean list — the Korean entries have far more photos.
+   Same publisher (KTO), so the same terms as every other photo here. Only sights, culture, festivals and leisure — never a
+   restaurant, stay or shop (a neighbour's photo would mislead). Match: the Korean name in the title when there is one
+   ("華城行宮（화성행궁）" → 화성행궁), whole or word by word; no Korean name match → no borrowed photo. */
+const BORROW_T=new Set(["12","14","15","28","76","78","85","75"]);
+async function borrowImage(it){
+  if(!BORROW_T.has(String(it.contenttypeid||"")))return "";
+  const la=+it.mapy,lo=+it.mapx;if(!isFinite(la)||!isFinite(lo)||!la)return "";
+  const r=await dataGo("KorService2","locationBasedList2",{mapX:String(lo),mapY:String(la),radius:"250",arrange:"S",numOfRows:"20",pageNo:"1"});
+  const n=x=>String(x||"").replace(/[\s()（）\[\]·.,-]/g,"").toLowerCase();
+  // the Korean name, whole and word by word (generic words like 마을·공원 alone never match) — no name, no photo:
+  // a neighbour's photo (a museum next to Chinatown) would mislead
+  const runs=(String(it.title||"").match(/[가-힣][가-힣\s]*/g)||[]).map(x=>x.trim()).filter(Boolean);
+  const GEN=new Set(["한옥마을","마을","공원","관광지","시장","거리","해수욕장","전망대","박물관","테마파크","파크"]);
+  const whole=runs.map(n).filter(x=>x.length>=2).sort((a,b)=>b.length-a.length)[0]||"";
+  // word by word, without the leading place name ("인천 차이나타운" → 차이나타운; "인천" alone matched a museum)
+  const words=[...new Set(runs.flatMap(r=>{const w=r.split(/\s+/);return w.length>1?w.slice(1):w;}).map(n).filter(w=>w.length>=2&&!GEN.has(w)))];
+  const withImg=(r||[]).filter(x=>x.firstimage&&String(x.contentid)!==String(it.contentid));
+  const pick=(whole&&withImg.find(x=>{const t=n(x.title);return t.includes(whole)||(t.length>=2&&whole.includes(t));}))
+    ||withImg.find(x=>words.some(w=>n(x.title).includes(w)));
+  return pick?(pick.firstimage2||pick.firstimage):"";
 }
 const imgWatch="IntersectionObserver" in window?new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;imgWatch.unobserve(e.target);const ph=e.target;
   moreImage(ph._it).then(u=>{if(!u||!ph.isConnected)return;const i=el("img",ph.className.replace(/\s*noimg\b/,""));i.alt="";i.src=u.replace(/^http:/,"https:");i.onload=()=>ph.replaceWith(i);});}},{rootMargin:"200px"}):null;
-function placeholder(it,cls){const ph=el("div",cls+" noimg");ph.innerHTML=typeIcon(it);ph._it=it;if(imgWatch&&it.contentid)imgWatch.observe(ph);return ph;}
+function placeholder(it,cls){const ph=el("div",cls+" noimg");ph.innerHTML=typeIcon(it);ph._it=it;if(imgWatch&&(it.contentid||it.__pinKey))imgWatch.observe(ph);return ph;}
 function img(it,cls){
   const src=it.firstimage2||it.firstimage;
   if(!src){return placeholder(it,cls);}
