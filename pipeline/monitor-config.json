@@ -1,0 +1,7 @@
+{
+ "note": "Settings for pipeline/monitor.mjs. localEpisodesDone: episodes of the local TV show already made into walks; localEpisodesSkipped: looked at and left out (398 Seongdong: places too scattered). Add an episode here once it is handled so it stops showing as a candidate.",
+ "showQueries": ["동네 한 바퀴", "동네한바퀴"],
+ "localEpisodesDone": [363, 364, 371, 399],
+ "localEpisodesSkipped": [398],
+ "minEpisode": 300
+}

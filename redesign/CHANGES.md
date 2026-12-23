@@ -247,3 +247,17 @@
 - Jay wanted "KBS 동네한바퀴 코스" as a hook. Kept our own theme name and added the broadcast as a factual tag, not a KBS-owned course name: "동네 이웃 산책 · KBS1 〈동네 한 바퀴〉 방영지" / "Local neighbours walk · As seen on KBS1" / ja "KBS1で放送" / zh "KBS1播出地". No KBS logo, screens or programme artwork; not in store listing text. sw v60.
 - Walks-in-other-areas rows inside the dark course card: quiet translucent rows (were solid red buttons with amber text, hard to read). sw v61.
 - 12/23 (Jay: two lines look long): label is now only the broadcast fact — 'KBS1 〈동네 한 바퀴〉 방영지' / 'As seen on KBS1' / 'KBS1で放送された町' / 'KBS1播出地'; one line at 270–390 px in every language. sw v62.
+
+## 2026-12-23 — Automatic content upkeep, stages 1–3, with Telegram notices (dev; schedules start once on main)
+- Jay: "1단계부터 3단계까지 … 메일로 안내하지 말고 텔레그람으로 알려줘 전체 진행해 주고".
+- **Stage 1 + 3, weekly** (`.github/workflows/monitor.yml`, Monday 09:13 KST → `pipeline/monitor.mjs`):
+  - every source link (259) — broken only after 2 failed weeks in a row; 401/403/429 (robot blocks) not counted;
+  - the KTO contentids the walks point at (32): gone from KTO, name changed, or description changed (hash);
+  - "neighbours from the episode" on Kakao Map near their point: 2 weeks missing → `monitor/closed.json` → the next walk build sets `closed:true` and the app shows a "may have closed" line (5 languages, `nbClosed`);
+  - `recheck` dates in course JSON (first: Jeongok bridge / sea park 2027-01-20 and 2027-04-20);
+  - candidates: new episodes of the local TV show (Naver news search; `pipeline/monitor-config.json` lists the episodes already done/skipped) and new KTO travel courses (contentTypeId 25; the first run only stores a baseline).
+  - Report on the data branch `monitor/report.md` (+ json, state) and a Telegram summary.
+- **Stage 2, monthly** (`.github/workflows/regen.yml`, 2nd 04:07 KST): rebuilds walks, hikes and islands; `pipeline/guard.mjs` puts back any file whose distance changed > 10 %, lost a stop or point, or moved a point (> 150 m walk / > 300 m hike, island), and reports it. Translations stay cached by text hash, so no AI cost when the text is unchanged.
+- `pipeline/notify.mjs`: Telegram sender (secrets `TELEGRAM_BOT_TOKEN`, optional `TELEGRAM_CHAT_ID` — else the chat that sent /start). Never fails the job.
+- GitHub only runs `schedule` from the default branch (main), so the weekly/monthly timers start with the next production release; until then they run on dev when their files change, or by hand.
+- sw v63.

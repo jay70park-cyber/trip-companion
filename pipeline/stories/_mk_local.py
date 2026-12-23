@@ -111,6 +111,12 @@ write({
 # ---------------------------------------------------------------- ② 전곡항 출렁다리 길
 write({
     "id": "hwaseong_jeongok_bridge", "type": "story", "theme": "local", "preview": True, "areas": [],
+    # 12/23: dates the weekly check (pipeline/monitor.mjs) reminds us to look again
+    "recheck": [
+        {"date": "2027-01-20", "note": {"ko": "안고렴섬 해상공원·출렁다리 1월 개통 여부 확인 → 소개 문장(임시 개통·1월/4월 예정) 고치기", "en": "January opening of the sea park / bridge: update the intro"},
+         "url": "https://www.hscity.go.kr"},
+        {"date": "2027-04-20", "note": {"ko": "해상공원 4월 추가 개장 확인 → 소개 문장과 지점 갱신", "en": "April opening of the rest of the sea park: update intro and stops"}}
+    ],
     "places": ["4059517", "2514428", "4152188", "2945376"],  # KTO: 고렴산 수변공원, 전곡항, 마리나클럽하우스, 서해랑 케이블카
     "name": T("Jeongok Port: Rock Cliffs and the New Suspension Bridge", "전곡항 층상응회암과 고렴산 출렁다리",
               "全谷港：層状凝灰岩と高簾山の吊り橋", "全谷港：层状凝灰岩与高帘山吊桥", "全谷港：層狀凝灰岩與高簾山吊橋"),

@@ -4,6 +4,23 @@
   "theme": "local",
   "preview": true,
   "areas": [],
+  "recheck": [
+    {
+      "date": "2027-01-20",
+      "note": {
+        "ko": "안고렴섬 해상공원·출렁다리 1월 개통 여부 확인 → 소개 문장(임시 개통·1월/4월 예정) 고치기",
+        "en": "January opening of the sea park / bridge: update the intro"
+      },
+      "url": "https://www.hscity.go.kr"
+    },
+    {
+      "date": "2027-04-20",
+      "note": {
+        "ko": "해상공원 4월 추가 개장 확인 → 소개 문장과 지점 갱신",
+        "en": "April opening of the rest of the sea park: update intro and stops"
+      }
+    }
+  ],
   "places": [
     "4059517",
     "2514428",

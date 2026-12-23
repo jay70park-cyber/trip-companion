@@ -1,0 +1,55 @@
+name: Monthly rebuild of hand-written content (walks, hikes, islands) with safety check
+
+# Stage 2 of the content upkeep plan (12/23, Jay). Hand-written walks, hiking and island guides used to be rebuilt
+# only when edited; now they are re-routed and re-snapped every month. pipeline/guard.mjs holds back big changes
+# (distance > 10 %, a stop gone or moved far) and reports them on Telegram. Translations are cached by text hash,
+# so a rebuild with unchanged text costs nothing.
+on:
+  schedule:
+    - cron: "7 19 1 * *"   # 2nd of every month, 04:07 Korea time (after the auto courses and picks)
+  push:
+    branches: [dev]
+    paths: [pipeline/guard.mjs, .github/workflows/regen.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Open the data branch
+        run: |
+          git fetch --depth 1 origin data:data
+          git worktree add out data
+      - name: Rebuild walks, hikes and islands
+        env:
+          TMAP_KEY: ${{ secrets.TMAP_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          node pipeline/build-stories.mjs out
+          node pipeline/build-hikes.mjs out || { echo "::warning::hikes rebuild failed, old file kept"; git -C out checkout -- hikes; }
+          node pipeline/build-islands.mjs out || { echo "::warning::islands rebuild failed, old file kept"; git -C out checkout -- islands; }
+      - name: Safety check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node pipeline/guard.mjs out
+      - name: Publish to the data branch
+        run: |
+          cd out
+          git add -A courses hikes islands
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="K-Trip course bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Monthly rebuild $(date -u +%Y-%m-%d)"
+          git push origin data

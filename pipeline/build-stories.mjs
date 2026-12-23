@@ -19,6 +19,8 @@ const SOURCES = [
 ];
 const TMAP = process.env.TMAP_KEY || "";
 const TODAY = new Date().toISOString().slice(0, 10);
+// monitor/closed.json on the data branch (written by pipeline/monitor.mjs)
+const CLOSED = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, "monitor", "closed.json"), "utf8")).closed || []; } catch { return []; } })().map((c) => `${c.name}@${c.lat},${c.lng}`));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const meters = (a, b) => { const R = 6371000, r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
@@ -117,7 +119,8 @@ for (const { url, type } of files) {
     // theme: "drama" (filming locations) changes the label in the app; places: KTO contentids whose page links to this walk
     ...(src.theme ? { theme: src.theme } : {}), ...(src.places ? { places: src.places } : {}),
     // neighbours: shops/people from a TV episode shown under the walk (not routed stops)
-    ...(Array.isArray(src.neighbours) && src.neighbours.length ? { neighbours: src.neighbours } : {}),
+    // 12/23: neighbours the weekly check could not find on Kakao Map for 2+ weeks get closed:true ("may have closed")
+    ...(Array.isArray(src.neighbours) && src.neighbours.length ? { neighbours: src.neighbours.map((nb) => (CLOSED.has(`${nb.name?.ko}@${nb.lat},${nb.lng}`) ? { ...nb, closed: true } : nb)) } : {}),
     name: src.name, start: { lat: start.lat, lng: start.lng, label: src.start.label }, intro: src.intro,
     // shopping takes longer per stop than reading a story
     distanceM: Math.round(walkM), durationMin: Math.round(walkS / 60 + stops.length * (shop ? (src.minutesPerStop || 30) : 12)),

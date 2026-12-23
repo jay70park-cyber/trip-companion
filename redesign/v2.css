@@ -285,3 +285,5 @@ ol.stops .kind.year:empty{display:none}
 #coursecard .morelist button b{color:#fffaf0}
 #coursecard .morelist button .meta{color:#cfc4ad}
 #coursecard .morewalks summary{color:#f6f0e4}
+/* 12/23: neighbour from the episode that Kakao Map no longer has (weekly check) */
+.neighbours .nbclosed{display:inline-block;margin:4px 0 2px;padding:2px 8px;border-radius:6px;background:#f3e3d3;color:#7a3b12;font-size:.82em;font-weight:700}
