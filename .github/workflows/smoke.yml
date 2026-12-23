@@ -1,0 +1,31 @@
+name: Famous places smoke test
+# 12/24: opens famous places on the live dev site and prints what a visitor sees (photo, page, walks, restaurants)
+on:
+  push:
+    branches: [dev]
+    paths: ["tests/smoke_places.py", ".github/workflows/smoke.yml"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the dev deploy of this commit
+        run: |
+          want=$(grep -o 'tc-shell-v[0-9]*' sw.js | head -1)
+          for i in $(seq 1 40); do
+            got=$(curl -fsSL "https://dev--classy-puffpuff-3becd9.netlify.app/sw.js?t=$(date +%s)" | grep -o 'tc-shell-v[0-9]*' | head -1 || true)
+            echo "want $want got $got"; [ "$got" = "$want" ] && exit 0; sleep 15
+          done
+          echo "dev site did not update in time"; exit 1
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install Chromium
+        run: |
+          # 12/21: the runner's Microsoft apt source returned 403 and broke browser install — not needed here
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/*azure*.list || true
+          pip install "playwright==1.*"
+          python -m playwright install --with-deps chromium || (python -m playwright install chromium && sudo python -m playwright install-deps chromium)
+      - name: Open famous places
+        run: sleep 20 && python tests/smoke_places.py

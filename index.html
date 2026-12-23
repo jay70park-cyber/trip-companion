@@ -538,7 +538,7 @@ const KTO_PIN={
  bukchon:{ko:"126537",en:"561382",zht:"565571"},
  deoksu:{ko:"126509",en:"264316",ja:"281238",zhs:"331324",zht:"332573"},
  jamsil:{ko:"126498",en:"264152",ja:"281200",zhs:"331104",zht:"332405"},
- icn:{ko:"2711042",en:"2535677",ja:"2535508",zhs:"2535759",zht:"2535674"},
+ icn:{ko:"2711042"},   // 12/24: the foreign-language entries are Terminal 2 only (4 km away) → keep the airport pin
  jeonju:{ko:"264284",en:"264285",ja:"281660",zhs:"331227",zht:"332512"},
  hahoe:{ko:"894027",en:"264148",ja:"281542",zhs:"331265",zht:"1069658"},
  pop_1376284106:{ko:"250465",en:"1266074"},                                       // KINTEX
@@ -556,6 +556,8 @@ async function withAreaPin(items){
     const it={contentid:id,contenttypeid:d.contenttypeid,title:decEnt(d.title||""),addr1:decEnt(d.addr1||""),firstimage:d.firstimage||"",firstimage2:d.firstimage2||"",mapx:d.mapx,mapy:d.mapy,dist:String(meters(a.lat,a.lng,+d.mapy,+d.mapx))};
     return items.concat(it);}catch(e){return items;}
 }
+// 12/24: KTO's simplified-Chinese Hahoe entry sits 1.6 km from the village → use the area position
+const PIN_AT_AREA=new Set(["hahoe:zhs"]);
 function featureArea(items,pseudo=true){
   const a=findArea(areaId);if(!a||areaId==="gps")return items;
   const norm=x=>String(x||"").toLowerCase().replace(/[\s·・.,'’()（）\-]/g,"");
@@ -565,7 +567,7 @@ function featureArea(items,pseudo=true){
   let best=featureMatch(a,items,keys,norm);
   const pin=(KTO_PIN[a.id]||{})[lang];if(pin){const j=items.findIndex(x=>String(x.contentid)===pin);if(j>=0)best=j;}  // 12/23: pinned entry wins
   let f;
-  if(best>=0){f=items.splice(best,1)[0];}
+  if(best>=0){f=items.splice(best,1)[0];if(PIN_AT_AREA.has(a.id+":"+lang))f={...f,mapx:String(a.lng),mapy:String(a.lat),dist:"0"};}
   else if(!pseudo)return items;
   else f={title:areaName(),mapx:String(a.lng),mapy:String(a.lat),contenttypeid:lang==="ko"?"12":"76",addr1:"",__pinKey:"area:"+a.id,__ko:a.ko||""}; // 12/23: a pin still borrows a photo
   f.__featured=true;return [f].concat(items);}
