@@ -4,6 +4,7 @@
 // the old file is put back and the change is reported on Telegram, so a bad map lookup never reaches travellers.
 //   walk:   distance changed by more than 10 %, a stop disappeared, or a stop moved more than 150 m
 //   hike / island: an entry or a point disappeared, or a point moved more than 300 m
+// Tested 12/23 on a copy: +25 % distance and a 1.1 km point move were held, a +3 % change went out.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";

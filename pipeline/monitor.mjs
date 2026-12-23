@@ -243,7 +243,7 @@ const icon = { high: "🔴", mid: "🟠", info: "⚪" };
 const md = [
   `# K-Trip 주간 점검 — ${TODAY}`, "",
   `- 확인 필요: **${need.length}건** (🔴 ${issues.filter((i) => i.sev === "high").length} · 🟠 ${issues.filter((i) => i.sev === "mid").length})`,
-  `- 점검 범위: 링크 ${linkMap.size}개 (정상 ${linkOk}, 로봇 차단 ${linkBlocked}${linkSkipped ? `, 시간 부족으로 다음 주 ${linkSkipped}` : ""}) · 관광공사 항목 ${ktoChecked}/${ktoIds.size} · 방송 이웃 가게 ${nbChecked}`,
+  `- 점검 범위: 링크 ${linkMap.size}개 (정상 ${linkOk - linkBlocked}, 로봇 차단 ${linkBlocked}${linkSkipped ? `, 시간 부족으로 다음 주 ${linkSkipped}` : ""}) · 관광공사 항목 ${ktoChecked}/${ktoIds.size} · 방송 이웃 가게 ${nbChecked}`,
   `- 새 후보: ${newCands.length}건`, "",
   "## 확인 필요", ...(need.length ? need.map((i) => `- ${icon[i.sev]} [${i.item}] ${i.text}${i.url ? ` — ${i.url}` : ""}`) : ["- 없음"]), "",
   "## 새 콘텐츠 후보", ...(cands.length ? cands.map((c) => c.type === "episode" ? `- ${c.isNew ? "🆕 " : ""}방송 ${c.ep}회 — ${c.title} — ${c.url}` : `- 🆕 관광공사 여행코스: ${c.title} (${c.area}) — ${c.url}`) : ["- 없음"]), "",
