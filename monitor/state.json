@@ -351,7 +351,7 @@
    "checked": "2026-12-23"
   },
   "https://www.hankyung.com/article/2026120900031": {
-   "status": 200,
+   "status": 403,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -676,7 +676,7 @@
    "checked": "2026-12-23"
   },
   "https://www.hankyung.com/article/2025062621607": {
-   "status": 200,
+   "status": 403,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -716,8 +716,8 @@
    "checked": "2026-12-23"
   },
   "https://www.ddm.go.kr/eng/contents.do?key=1118": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://www.insight.co.kr/news/200481": {
@@ -757,7 +757,7 @@
   },
   "https://www.samsungdigitalcity.com/2129": {
    "status": 0,
-   "fails": 2,
+   "fails": 3,
    "checked": "2026-12-23"
   },
   "https://cjnews.cj.net/%eb%b7%b0%ed%8b%b0-%eb%a6%ac%ed%85%8c%ec%9d%bc%ec%9d%98-%ed%98%81%ec%8b%a0-cj%ec%98%ac%eb%a6%ac%eb%b8%8c%ec%98%81-%ed%99%8d%eb%8c%80%ed%83%80%ec%9a%b4%ec%a0%90%ec%9d%84-%ea%b0%80%eb%8b%a4/": {
@@ -811,8 +811,8 @@
    "checked": "2026-12-23"
   },
   "https://v.daum.net/v/6wdAJ1yjfM": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://blog.namanecard.com/k-beauty-seoul-2026-beyond-olive-young-ko/": {
@@ -871,8 +871,8 @@
    "checked": "2026-12-23"
   },
   "https://www.gqkorea.co.kr/?p=365917": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://www.khan.co.kr/article/200108211645351": {
@@ -886,7 +886,7 @@
    "checked": "2026-12-23"
   },
   "https://www.ktriptips.com/kor/course/1874922": {
-   "status": 429,
+   "status": 200,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -916,7 +916,7 @@
    "checked": "2026-12-23"
   },
   "https://www.ktriptips.com/kor/tourspot/3537762": {
-   "status": 429,
+   "status": 200,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -951,8 +951,8 @@
    "checked": "2026-12-23"
   },
   "https://m.cafe.daum.net/rnqdmsekfl/VqUt/33": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://mediahub.seoul.go.kr/archives/2009520": {
@@ -992,7 +992,7 @@
   },
   "https://www.koreadaily.com/article/20261018080146962": {
    "status": 410,
-   "fails": 2,
+   "fails": 3,
    "checked": "2026-12-23"
   },
   "https://seoul.co.kr/news/editOpinion/2011/08/30/20110830031006": {
@@ -1061,8 +1061,8 @@
    "checked": "2026-12-23"
   },
   "https://m.cafe.daum.net/sangsang-info/MZKq/2": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://www.telltrip.com/domestic-travel/oedo-botania-geoje-island-garden-story/": {
@@ -1111,8 +1111,8 @@
    "checked": "2026-12-23"
   },
   "https://travelmapjourney.com/sinan-purple-island-banwoldo-verbena-2026/": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://www.trvlogue.com/en/nami-island-autumn-foliage-guide": {
@@ -1121,8 +1121,8 @@
    "checked": "2026-12-23"
   },
   "https://brunch.co.kr/@tlmoney/339": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://www.klook.com/activity/44416-nami-island-summer-package-10-coupons/?aid=11271": {
@@ -1136,8 +1136,8 @@
    "checked": "2026-12-23"
   },
   "https://brunch.co.kr/@jhyang2020/201": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://namisum.com": {
@@ -1186,7 +1186,7 @@
    "checked": "2026-12-23"
   },
   "https://view.nate.com/travel/view/402962/": {
-   "status": 200,
+   "status": 403,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -1211,8 +1211,8 @@
    "checked": "2026-12-23"
   },
   "https://brunch.co.kr/@tlmoney/341": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://info.koreacharts.com/shiptime/435/403/contents.html": {
@@ -1236,18 +1236,18 @@
    "checked": "2026-12-23"
   },
   "https://brunch.co.kr/@qrssa/5176": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://thinknection.idelighter.com/2026/07/blog-post_96.html": {
-   "status": 429,
+   "status": 200,
    "fails": 0,
    "checked": "2026-12-23"
   },
   "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-01/sw-visitsuwon-01-01-03.jsp": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://info.koreacharts.com/tour/2784243/contents.html": {
@@ -1261,38 +1261,38 @@
    "checked": "2026-12-23"
   },
   "https://v.daum.net/v/7C9SiOSgPh": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://v.daum.net/v/8ONjsphDOx": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://brunch.co.kr/@lignosahub/187": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://brunch.co.kr/@dasauto/41": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-03/sw-visitsuwon-02-03-04.jsp": {
-   "status": 200,
-   "fails": 0,
+   "status": 0,
+   "fails": 1,
    "checked": "2026-12-23"
   },
   "https://tour.geoje.go.kr": {
    "status": 0,
-   "fails": 2,
+   "fails": 3,
    "checked": "2026-12-23"
   },
   "https://island.theksa.co.kr": {
    "status": 0,
-   "fails": 2,
+   "fails": 3,
    "checked": "2026-12-23"
   }
  },
