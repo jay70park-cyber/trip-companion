@@ -1,8 +1,9 @@
 // one-off (12/23): KTO items (5 languages) for famous places that the area list could not match
+import dns from "node:dns"; dns.setDefaultResultOrder("ipv4first");
 const KEY = process.env.TOURAPI_KEY;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function api(svc, op, p) { const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "30", pageNo: "1", ...p });
-  for (let i = 0; i < 5; i++) { try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(20000) })).json())?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } } return []; }
+  for (let i = 0; i < 4; i++) { try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(12000) })).json())?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } } return []; }
 const P = [
  ["changdeok", 37.5794, 126.9910, ["창덕궁"], ["Changdeokgung"]], ["bukchon", 37.5826, 126.9836, ["북촌한옥마을", "북촌"], ["Bukchon"]],
  ["deoksu", 37.5658, 126.9751, ["덕수궁", "정동"], ["Deoksugung"]], ["jamsil", 37.5125, 127.1025, ["롯데월드"], ["Lotte World"]],
