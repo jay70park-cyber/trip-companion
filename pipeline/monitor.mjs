@@ -88,14 +88,18 @@ await pool([...linkMap.values()], 10, async (L) => {
   if (Date.now() - T0 > BUDGET_MS) { linkSkipped++; return; } // keep last week's state for these
   let st = await checkUrl(L.url);
   if (st === 0 || st >= 500) { await sleep(3000); st = await checkUrl(L.url); }
-  const prev = state.links[L.url] || { fails: 0 };
+  const prev = state.links[L.url] || {};
   const bad = st === 0 || (st >= 400 && st !== 403 && st !== 429 && st !== 401);
   if (st === 403 || st === 429 || st === 401) linkBlocked++;
-  state.links[L.url] = { status: st, fails: bad ? (prev.fails || 0) + 1 : 0, checked: TODAY };
+  // count failing DAYS, not runs (several runs on one day = one failure)
+  const days = bad ? [...new Set([...(prev.days || []), TODAY])].slice(-8) : [];
+  state.links[L.url] = { status: st, days, checked: TODAY };
   if (!bad) { linkOk++; return; }
-  const n = state.links[L.url].fails;
-  if (n >= 2) add(st === 0 ? "mid" : "high", "link", [...L.items].join(", "),
-    `출처 링크 ${st === 0 ? "접속 안 됨" : "오류 " + st} (${n}주 연속) — ${L.where}${L.label ? " · " + L.label : ""}`, L.url);
+  const n = days.length, lab = ko(L.label);
+  // no answer at all (status 0) is often a Korean public site refusing overseas servers (GitHub runs in the US):
+  // listed for reference, not counted as "to check". A real error code (404, 410…) is counted.
+  if (n >= 2) add(st === 0 ? "info" : "high", "link", [...L.items].join(", "),
+    `출처 링크 ${st === 0 ? "응답 없음(해외 서버 차단일 수 있음)" : "오류 " + st} (${n}회 연속 점검) — ${L.where}${lab ? " · " + lab : ""}`, L.url);
 });
 for (const u of Object.keys(state.links)) if (!linkMap.has(u)) delete state.links[u];
 console.log(`  links ok ${linkOk}, blocked ${linkBlocked}, skipped ${linkSkipped}, ${Math.round((Date.now() - T0) / 1000)} s`); // link removed from the content
@@ -195,7 +199,7 @@ console.log("▶ candidates");
 const done = new Set([...(CONF.localEpisodesDone || []), ...(CONF.localEpisodesSkipped || [])].map(Number));
 if (!NAVER_ID || !NAVER_SECRET) add("info", "setup", "-", "NAVER_CLIENT_ID/SECRET 없음 — 새 방송 회차 찾기를 건너뜀");
 else {
-  const eps = new Map();
+  const eps = new Map(); let showHits = 0, fetched = 0;
   for (const q of CONF.showQueries || ["동네 한 바퀴"]) {
     const qs = new URLSearchParams({ query: q, display: "50", sort: "date" });
     let items = [];
@@ -205,12 +209,13 @@ else {
       [`https://naverapihub.apigw.ntruss.com/search/v1/news?${qs}`, { "X-NCP-APIGW-API-KEY-ID": NAVER_ID, "X-NCP-APIGW-API-KEY": NAVER_SECRET }],
       [`https://openapi.naver.com/v1/search/news.json?${qs}`, { "X-Naver-Client-Id": NAVER_ID, "X-Naver-Client-Secret": NAVER_SECRET }],
     ]) {
-      try { const r = await fetchT(url, { headers: hd }); if (r.ok) { items = (await r.json()).items || []; break; } console.log("⚠ Naver", new URL(url).host, r.status); } catch {}
+      try { const r = await fetchT(url, { headers: hd }); if (r.ok) { items = (await r.json()).items || []; fetched += items.length; break; } console.log("⚠ Naver", new URL(url).host, r.status); } catch {}
     }
     for (const it of items) {
       const title = String(it.title || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#39;/g, "'");
       if (!/동네\s*한\s*바퀴/.test(title + it.description)) continue;
       const m = (title + " " + it.description).match(/(\d{3,4})\s*회/);
+      showHits++;
       if (!m) continue;
       const ep = +m[1];
       if (done.has(ep) || ep < (CONF.minEpisode || 0)) continue;
@@ -218,6 +223,7 @@ else {
       const e = eps.get(ep); if (e.titles.length < 2) { e.titles.push(title); e.links.push(it.originallink || it.link); }
     }
   }
+  console.log(`  Naver news: ${fetched} articles, ${showHits} about the show, episodes ${[...eps.keys()].join(",") || "none new"}`);
   for (const e of [...eps.values()].sort((a, b) => b.ep - a.ep)) {
     const isNew = !state.seenEpisodes.includes(e.ep);
     cands.push({ type: "episode", isNew, ep: e.ep, title: e.titles[0], url: e.links[0] });
@@ -255,7 +261,7 @@ const md = [
   "## 확인 필요", ...(need.length ? need.map((i) => `- ${icon[i.sev]} [${i.item}] ${i.text}${i.url ? ` — ${i.url}` : ""}`) : ["- 없음"]), "",
   "## 새 콘텐츠 후보", ...(cands.length ? cands.map((c) => c.type === "episode" ? `- ${c.isNew ? "🆕 " : ""}방송 ${c.ep}회 — ${c.title} — ${c.url}` : `- 🆕 관광공사 여행코스: ${c.title} (${c.area}) — ${c.url}`) : ["- 없음"]), "",
   "## 다가오는 재확인 날짜", ...(upcoming.length ? upcoming.sort((a, b) => a.date.localeCompare(b.date)).map((u) => `- ${u.date} [${u.item}] ${u.note}`) : ["- 없음"]), "",
-  "## 참고", ...(issues.filter((i) => i.sev === "info").map((i) => `- ${i.text}`)), "",
+  "## 참고 (확인 필요에 넣지 않음)", ...(issues.filter((i) => i.sev === "info").map((i) => `- ⚪ ${i.item !== "-" ? `[${i.item}] ` : ""}${i.text}${i.url ? ` — ${i.url}` : ""}`)), "",
 ];
 fs.writeFileSync(path.join(MDIR, "report.md"), md.join("\n"));
 fs.writeFileSync(path.join(MDIR, "report.json"), JSON.stringify({ date: TODAY, issues, candidates: cands, upcoming }, null, 1) + "\n");

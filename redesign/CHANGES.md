@@ -265,3 +265,4 @@
 ## 2026-12-23 — New-episode search uses NAVER API HUB keys (dev)
 - Telegram token is the secret `KTRIP_BOT` (Jay, 12/23; `TELEGRAM_BOT_TOKEN` still read as a fallback).
 - Jay: Naver Developers showed an end-of-service notice. New search API keys are now issued by NAVER API HUB (Naver Cloud; header `X-NCP-APIGW-API-KEY-ID` / `X-NCP-APIGW-API-KEY`, `GET https://naverapihub.apigw.ntruss.com/search/v1/news`). `monitor.mjs` tries API HUB first, then the old endpoint (old keys work until 2027-06-30). Same secrets `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET`.
+- Weekly check fixes after the first real run: broken links are counted by failing **days**, not runs (4 test runs today showed as "4 weeks"); "no answer at all" (status 0 — often a Korean public site refusing overseas servers) is listed under reference, not "to check"; island source labels printed as [object Object] fixed; Naver result counts logged.
