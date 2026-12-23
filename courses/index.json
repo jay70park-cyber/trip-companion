@@ -542,7 +542,6 @@
    "id": "busan_nampo_spring",
    "type": "story",
    "areas": [],
-   "preview": true,
    "theme": "local",
    "places": [
     "126121",
@@ -703,7 +702,6 @@
    "id": "hwaseong_gungpyeong_sunset",
    "type": "story",
    "areas": [],
-   "preview": true,
    "theme": "local",
    "places": [
     "4059557",
@@ -741,7 +739,6 @@
    "id": "hwaseong_jeongok_bridge",
    "type": "story",
    "areas": [],
-   "preview": true,
    "theme": "local",
    "places": [
     "4059517",
@@ -877,7 +874,6 @@
    "id": "seoul_hoehyeon_jungnim",
    "type": "story",
    "areas": [],
-   "preview": true,
    "theme": "local",
    "places": [
     "132180",
@@ -978,7 +974,6 @@
    "id": "seoul_songpa_baekje",
    "type": "story",
    "areas": [],
-   "preview": true,
    "theme": "local",
    "places": [
     "127466",
