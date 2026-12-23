@@ -17,7 +17,8 @@ async function borrowImage(it){
   const runs=(String(it.title||"").match(/[가-힣][가-힣\s]*/g)||[]).map(x=>x.trim()).filter(Boolean);
   const GEN=new Set(["한옥마을","마을","공원","관광지","시장","거리","해수욕장","전망대","박물관","테마파크","파크"]);
   const whole=runs.map(n).filter(x=>x.length>=2).sort((a,b)=>b.length-a.length)[0]||"";
-  const words=[...new Set(runs.flatMap(r=>r.split(/\s+/)).map(n).filter(w=>w.length>=2&&!GEN.has(w)))];
+  // word by word, without the leading place name ("인천 차이나타운" → 차이나타운; "인천" alone matched a museum)
+  const words=[...new Set(runs.flatMap(r=>{const w=r.split(/\s+/);return w.length>1?w.slice(1):w;}).map(n).filter(w=>w.length>=2&&!GEN.has(w)))];
   const withImg=(r||[]).filter(x=>x.firstimage&&String(x.contentid)!==String(it.contentid));
   const pick=(whole&&withImg.find(x=>{const t=n(x.title);return t.includes(whole)||(t.length>=2&&whole.includes(t));}))
     ||withImg.find(x=>words.some(w=>n(x.title).includes(w)));
