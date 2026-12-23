@@ -25,7 +25,13 @@ async function list(svc, a, extra = {}) {
   }
   return null;
 }
-const out = [], tiers = ["exact", "name+", "contains"];
+const out = [], tiers = ["exact", "name+", "contains"], info = [];
+async function api(svc, op, p) {
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "10", pageNo: "1", ...p });
+  for (let i = 0; i < 5; i++) { try { const b = (await (await fetch(`https://apis.data.go.kr/B551011/${svc}/${op}?${qs}`, { signal: AbortSignal.timeout(20000) })).json())?.response?.body; const it = b?.items?.item || []; return Array.isArray(it) ? it : [it]; } catch (e) { await sleep(2000 * (i + 1)); } }
+  return null;
+}
+async function detail(svc, id) { const r = await api(svc, "detailCommon2", { contentId: String(id) }); return r && r[0]; }
 for (const a of [...areas, ...popular]) {
   for (const lang of ["ko", "en"]) {
     let items = await list(lang === "ko" ? "KorService2" : "EngService2", a);
@@ -39,6 +45,12 @@ for (const a of [...areas, ...popular]) {
     if (i < 0 && ["insadong","myeongdong","hongdae","seongsu","gangnam","gangneung","sokcho","daejeon","buyeo","yeosu","busan_haeundae","busan_nampo","daegu","jeju_city","seogwipo"].includes(a.id)) { out.push(`${a.g}\t${a.id}\t${lang}\tok\t${name} → area pin (neighbourhood/city)`); continue; }
     if (i < 0) {
       const near = items.filter((x) => keys.some((k) => norm(x.title).includes(k))).map((x) => x.title).slice(0, 3);
+      if (lang === "ko" && a.ko) { // what a name search finds, to link the place to a KTO item directly
+        const q = String(a.ko).split(/[,，(（]/)[0].trim();
+        const hits = ((await api("KorService2", "searchKeyword2", { keyword: q, numOfRows: "8", arrange: "O" })) || [])
+          .map((x) => ({ x, d: Math.round(Math.hypot((+x.mapy - a.lat) * 111000, (+x.mapx - a.lng) * 88000)) })).filter((h) => h.d < 5000).sort((p, q) => p.d - q.d).slice(0, 4);
+        info.push(`INFO\t${a.g}\t${a.id}\t${a.ko}\tNO MATCH → place pin only (no photo, no intro)\tcandidates: ${hits.map((h) => `${h.x.title} #${h.x.contentid} ${h.d}m img:${h.x.firstimage ? "y" : "n"} type:${h.x.contenttypeid}`).join(" | ") || "none"}`);
+      }
       out.push(`${a.g}\t${a.id}\t${lang}\tNONE (place pin)\t${name}${near.length ? "\t(similar beyond 1.5 km: " + near.join(" / ") + ")" : ""}`);
       continue;
     }
@@ -48,8 +60,14 @@ for (const a of [...areas, ...popular]) {
     const d = Math.round(Math.hypot((+x.mapy - a.lat) * 111000, (+x.mapx - a.lng) * 88000));
     const flag = "ok";
     out.push(`${a.g}\t${a.id}\t${lang}\t${flag}\t${name} → ${x.title} [${tiers[tier]}, ${d} m]`);
+    if (lang === "ko" || lang === "en") {
+      const dd = await detail(lang === "ko" ? "KorService2" : "EngService2", x.contentid);
+      const ov = String(dd?.overview || "").replace(/<[^>]+>/g, "").trim();
+      info.push(`INFO\t${a.g}\t${a.id}\t${lang}\t${x.title} #${x.contentid}\timg:${x.firstimage || dd?.firstimage ? "y" : "n"}\tintro:${ov.length}`);
+    }
   }
 }
 console.log(out.join("\n"));
+console.log("\n" + info.join("\n"));
 const bad = out.filter((l) => !/\tok\t/.test(l));
 console.log(`\nSUMMARY ${out.length} checks, ${bad.length} to look at:\n` + bad.join("\n"));
