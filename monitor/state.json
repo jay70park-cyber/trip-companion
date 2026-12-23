@@ -636,7 +636,7 @@
    "checked": "2026-12-23"
   },
   "https://www.ktriptips.com/kor/tourspot/3489886": {
-   "status": 200,
+   "status": 429,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -757,7 +757,7 @@
   },
   "https://www.samsungdigitalcity.com/2129": {
    "status": 0,
-   "fails": 1,
+   "fails": 2,
    "checked": "2026-12-23"
   },
   "https://cjnews.cj.net/%eb%b7%b0%ed%8b%b0-%eb%a6%ac%ed%85%8c%ec%9d%bc%ec%9d%98-%ed%98%81%ec%8b%a0-cj%ec%98%ac%eb%a6%ac%eb%b8%8c%ec%98%81-%ed%99%8d%eb%8c%80%ed%83%80%ec%9a%b4%ec%a0%90%ec%9d%84-%ea%b0%80%eb%8b%a4/": {
@@ -916,7 +916,7 @@
    "checked": "2026-12-23"
   },
   "https://www.ktriptips.com/kor/tourspot/3537762": {
-   "status": 200,
+   "status": 429,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -992,7 +992,7 @@
   },
   "https://www.koreadaily.com/article/20261018080146962": {
    "status": 410,
-   "fails": 1,
+   "fails": 2,
    "checked": "2026-12-23"
   },
   "https://seoul.co.kr/news/editOpinion/2011/08/30/20110830031006": {
@@ -1106,7 +1106,7 @@
    "checked": "2026-12-23"
   },
   "https://www.ktriptips.com/kor/tourspot/2662745": {
-   "status": 429,
+   "status": 200,
    "fails": 0,
    "checked": "2026-12-23"
   },
@@ -1246,8 +1246,8 @@
    "checked": "2026-12-23"
   },
   "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-01/sw-visitsuwon-01-01-03.jsp": {
-   "status": 0,
-   "fails": 1,
+   "status": 200,
+   "fails": 0,
    "checked": "2026-12-23"
   },
   "https://info.koreacharts.com/tour/2784243/contents.html": {
@@ -1281,18 +1281,18 @@
    "checked": "2026-12-23"
   },
   "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-03/sw-visitsuwon-02-03-04.jsp": {
-   "status": 0,
-   "fails": 1,
+   "status": 200,
+   "fails": 0,
    "checked": "2026-12-23"
   },
   "https://tour.geoje.go.kr": {
    "status": 0,
-   "fails": 1,
+   "fails": 2,
    "checked": "2026-12-23"
   },
   "https://island.theksa.co.kr": {
    "status": 0,
-   "fails": 1,
+   "fails": 2,
    "checked": "2026-12-23"
   }
  },
