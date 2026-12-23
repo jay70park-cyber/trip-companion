@@ -28,7 +28,7 @@ YAKHYEON = {"label": "서울 미디어허브 — 약현성당 (1892년, 우리�
 N363 = ep_note(363, ("Hoehyeon-dong & Jungnim-dong, Seoul", "서울 회현동·중림동", "ソウル会賢洞・中林洞", "首尔会贤洞·中林洞", "首爾會賢洞·中林洞"),
                ("28 Mar 2026", "2026년 3월 28일", "2026年3月28日", "2026年3月28日"))
 write({
-    "id": "seoul_hoehyeon_jungnim", "type": "story", "theme": "local", "preview": True, "areas": [],
+    "id": "seoul_hoehyeon_jungnim", "type": "story", "theme": "local", "areas": [],
     "places": ["132180", "128162", "3107059", "250330", "2765202"],
     "name": T("Old and New: Namdaemun to Jungnim-dong", "오래되고 새롭다: 남대문에서 중림동까지", "古くて新しい：南大門から中林洞へ",
               "又旧又新：从南大门到中林洞", "又舊又新：從南大門到中林洞"),
@@ -92,7 +92,7 @@ LIGHTS = {"label": "서울 미디어허브 — 석촌호수·송리단길 '서�
 N371 = ep_note(371, ("Songpa-gu, Seoul", "서울 송파구", "ソウル松坡区", "首尔松坡区", "首爾松坡區"),
                ("23 May 2026", "2026년 5월 23일", "2026年5月23日", "2026年5月23日"))
 write({
-    "id": "seoul_songpa_baekje", "type": "story", "theme": "local", "preview": True, "areas": [],
+    "id": "seoul_songpa_baekje", "type": "story", "theme": "local", "areas": [],
     "places": ["127466", "2994877", "754052"],
     "name": T("Baekje Tombs to Songridan-gil", "백제 고분에서 송리단길까지", "百済の古墳からソンリダンギルへ", "从百济古坟到松里团路", "從百濟古墳到松里團路"),
     "start": {"poi": "석촌역 8호선", "lat": 37.505414, "lng": 127.107004,
@@ -136,7 +136,7 @@ EP364 = {"label": "KBS1 〈동네 한 바퀴〉 364회 '인생은 봄날이다 �
          "url": "https://sports.khan.co.kr/article/202604041855003"}
 N364 = ep_note(364, ("Busan", "부산", "釜山", "釜山", "釜山"), ("4 Apr 2026", "2026년 4월 4일", "2026年4月4日", "2026年4月4日"))
 write({
-    "id": "busan_nampo_spring", "type": "story", "theme": "local", "preview": True, "areas": [],
+    "id": "busan_nampo_spring", "type": "story", "theme": "local", "areas": [],
     "places": ["126121", "132190", "1607655"],
     "name": T("Busan: Hillside Lanes to the Fish Auction", "부산 산복도로에서 어시장까지", "釜山・山腹道路から魚市場へ", "釜山：从山腹道路到鱼市", "釜山：從山腹道路到魚市"),
     "start": {"poi": "영주동오름길 모노레일", "lat": 35.109391, "lng": 129.031862,

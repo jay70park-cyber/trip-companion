@@ -276,3 +276,8 @@
 - Jay: "사진을 빌려쓰던지 해서 보일 수 있도록 해줘". When a sight's KTO entry has no photo in the screen language (and detailImage2 has none either), `borrowImage` looks in KTO's Korean list within 250 m for an entry with a photo whose title carries the same Korean name (whole, or word by word without the leading place name; generic words like 마을·공원 alone never match). No name match → no photo: a neighbour's picture (a museum beside Chinatown) would mislead. Sights, culture, festivals and leisure only — never restaurants, stays or shops. Bare place pins borrow by their Korean name too. Cached per session.
 - Tested 12/23 through the dev site's API proxy on 13 places without a photo: 8 now show the right one (N Seoul Tower EN, 임진각, KINTEX EN, Garden of Morning Calm EN, E-World EN, 천제연폭포 EN, 김해가야테마파크 EN …); 인천 차이나타운, 알파카월드, 용인 대장금파크, 북촌 (JA pin), 가평 레일파크 have no KTO photo of the same place nearby → icon as before.
 - Note: data.go.kr refused GitHub's servers today ("fetch failed"); the dev site's own `/api/tour/` proxy worked — use it for one-off checks when that happens.
+
+## 2026-12-24 — Production release (sw v66)
+- Jay: "정식반영 해줘". Everything on dev since 12/19 goes to main; the five local-show walks are public (`preview` removed); weekly check and monthly rebuild schedules start (they only run from main).
+- Fixed just before release: foreign-language Incheon Airport was pinned to Terminal 2 (4 km away) → airport pin again; simplified-Chinese Hahoe entry has a position 1.6 km off → area position. New `tests/smoke_places.py` opens 16 famous places on the live dev site (all passed).
+- Backup of the previous main: `backup-main-1224` (975e14e).

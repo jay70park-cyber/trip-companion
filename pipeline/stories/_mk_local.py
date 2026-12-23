@@ -52,7 +52,7 @@ LOCAL_NOTE = T(
 
 # ---------------------------------------------------------------- ① 궁평 낙조 길 (황금해안길 3구간)
 write({
-    "id": "hwaseong_gungpyeong_sunset", "type": "story", "theme": "local", "preview": True, "areas": [],
+    "id": "hwaseong_gungpyeong_sunset", "type": "story", "theme": "local", "areas": [],
     "places": ["4059557", "2733830", "2514454", "2863634", "1932009", "129410"],  # KTO: 황금해안길, 해송군락지, 궁평항, 궁평항광장, 궁평리 해수욕장, 백미리마을
     "name": T("Gungpyeong Sunset Walk (Golden Coast Trail, Section 3)", "궁평 낙조 길 (황금해안길 3구간)",
               "宮坪の夕日の道（黄金海岸の道 第3区間）", "宫坪落日之路（黄金海岸路 第3段）", "宮坪落日之路（黃金海岸路 第3段）"),
@@ -110,7 +110,7 @@ write({
 
 # ---------------------------------------------------------------- ② 전곡항 출렁다리 길
 write({
-    "id": "hwaseong_jeongok_bridge", "type": "story", "theme": "local", "preview": True, "areas": [],
+    "id": "hwaseong_jeongok_bridge", "type": "story", "theme": "local", "areas": [],
     # 12/23: dates the weekly check (pipeline/monitor.mjs) reminds us to look again
     "recheck": [
         {"date": "2027-01-20", "note": {"ko": "안고렴섬 해상공원·출렁다리 1월 개통 여부 확인 → 소개 문장(임시 개통·1월/4월 예정) 고치기", "en": "January opening of the sea park / bridge: update the intro"},
