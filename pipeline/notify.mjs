@@ -6,7 +6,7 @@ export async function notify(text) {
   const token = process.env.TELEGRAM_BOT_TOKEN || "";
   if (!token) { console.log("ℹ TELEGRAM_BOT_TOKEN not set — notice skipped"); return false; }
   const api = (m, body) => fetch(`https://api.telegram.org/bot${token}/${m}`, {
-    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}),
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(20000),
   }).then((r) => r.json()).catch((e) => ({ ok: false, description: String(e) }));
   let chat = process.env.TELEGRAM_CHAT_ID || "";
   if (!chat) {

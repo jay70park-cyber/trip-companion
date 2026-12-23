@@ -34,6 +34,11 @@ state.links ||= {}; state.kto ||= {}; state.kakao ||= {}; state.seenEpisodes ||=
 const hash = (s) => crypto.createHash("sha1").update(String(s || "")).digest("hex").slice(0, 12);
 const ko = (x) => (x && typeof x === "object" ? x.ko || x.en || "" : String(x || ""));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const T0 = Date.now(), BUDGET_MS = 12 * 60e3; // link checks stop after 12 min; the rest waits for next week
+const fetchT = (u, o = {}, ms = 15000) => Promise.race([
+  fetch(u, { ...o, signal: AbortSignal.timeout(ms) }),
+  new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms + 2000)),
+]);
 
 // ------------------------------------------------------------------ sources
 const SRC = [];
@@ -63,12 +68,11 @@ const add = (sev, type, item, text, url) => issues.push({ sev, type, item, text,
 
 // ------------------------------------------------------------------ ② links
 async function checkUrl(u) {
-  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
   try {
-    const r = await fetch(u, { redirect: "follow", signal: ctl.signal, headers: { "user-agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36", "accept-language": "ko,en" } });
-    try { await r.body?.cancel(); } catch {}
+    const r = await fetchT(u, { redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36", "accept-language": "ko,en" } }, 12000);
+    r.body?.cancel().catch(() => {}); // don't wait for the page itself
     return r.status;
-  } catch (e) { return 0; } finally { clearTimeout(tm); }
+  } catch { return 0; }
 }
 async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const x = items[i++]; await fn(x); } })); }
 
@@ -79,7 +83,9 @@ for (const s of SRC) for (const u of urls(s.data, ko(s.data.name))) {
 }
 console.log(`▶ links: ${linkMap.size}`);
 let linkOk = 0, linkBlocked = 0;
-await pool([...linkMap.values()], 6, async (L) => {
+let linkSkipped = 0;
+await pool([...linkMap.values()], 10, async (L) => {
+  if (Date.now() - T0 > BUDGET_MS) { linkSkipped++; return; } // keep last week's state for these
   let st = await checkUrl(L.url);
   if (st === 0 || st >= 500) { await sleep(3000); st = await checkUrl(L.url); }
   const prev = state.links[L.url] || { fails: 0 };
@@ -91,13 +97,14 @@ await pool([...linkMap.values()], 6, async (L) => {
   if (n >= 2) add(st === 0 ? "mid" : "high", "link", [...L.items].join(", "),
     `출처 링크 ${st === 0 ? "접속 안 됨" : "오류 " + st} (${n}주 연속) — ${L.where}${L.label ? " · " + L.label : ""}`, L.url);
 });
-for (const u of Object.keys(state.links)) if (!linkMap.has(u)) delete state.links[u]; // link removed from the content
+for (const u of Object.keys(state.links)) if (!linkMap.has(u)) delete state.links[u];
+console.log(`  links ok ${linkOk}, blocked ${linkBlocked}, skipped ${linkSkipped}, ${Math.round((Date.now() - T0) / 1000)} s`); // link removed from the content
 
 // ------------------------------------------------------------------ ② KTO
 async function kto(service, op, params) {
   const qs = new URLSearchParams({ serviceKey: KTO, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...params });
   for (let i = 0; i < 3; i++) {
-    try { const j = await (await fetch(`https://apis.data.go.kr/B551011/${service}/${op}?${qs}`)).json(); return j?.response?.body; }
+    try { const j = await (await fetchT(`https://apis.data.go.kr/B551011/${service}/${op}?${qs}`)).json(); return j?.response?.body; }
     catch { await sleep(2000); }
   }
   return null;
@@ -130,11 +137,12 @@ else {
 const norm = (s) => String(s || "").replace(/[\s·().,\-]/g, "").toLowerCase();
 async function kakaoNear(q, lat, lng) {
   const qs = new URLSearchParams({ query: q, x: String(lng), y: String(lat), radius: "700", sort: "distance", size: "15" });
-  try { const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?${qs}`, { headers: { Authorization: `KakaoAK ${KAKAO}` } }); if (!r.ok) return null; return (await r.json()).documents || []; }
+  try { const r = await fetchT(`https://dapi.kakao.com/v2/local/search/keyword.json?${qs}`, { headers: { Authorization: `KakaoAK ${KAKAO}` } }); if (!r.ok) return null; return (await r.json()).documents || []; }
   catch { return null; }
 }
 const closed = [];
 let nbChecked = 0;
+console.log("▶ Kakao neighbours");
 if (!KAKAO) add("info", "setup", "-", "KAKAO_REST_KEY 없음 — 가게 영업 점검을 건너뜀");
 else {
   const seen = new Set();
@@ -182,6 +190,7 @@ for (const s of SRC) for (const r of rechecks(s.data, ko(s.data.name))) {
 
 // ------------------------------------------------------------------ ③ candidates
 const cands = [];
+console.log("▶ candidates");
 // (a) new episodes of the local TV show (Naver news search)
 const done = new Set([...(CONF.localEpisodesDone || []), ...(CONF.localEpisodesSkipped || [])].map(Number));
 if (!NAVER_ID || !NAVER_SECRET) add("info", "setup", "-", "NAVER_CLIENT_ID/SECRET 없음 — 새 방송 회차 찾기를 건너뜀");
@@ -190,7 +199,7 @@ else {
   for (const q of CONF.showQueries || ["동네 한 바퀴"]) {
     const qs = new URLSearchParams({ query: q, display: "50", sort: "date" });
     let items = [];
-    try { const r = await fetch(`https://openapi.naver.com/v1/search/news.json?${qs}`, { headers: { "X-Naver-Client-Id": NAVER_ID, "X-Naver-Client-Secret": NAVER_SECRET } }); items = r.ok ? (await r.json()).items || [] : []; if (!r.ok) console.log("⚠ Naver", r.status); } catch {}
+    try { const r = await fetchT(`https://openapi.naver.com/v1/search/news.json?${qs}`, { headers: { "X-Naver-Client-Id": NAVER_ID, "X-Naver-Client-Secret": NAVER_SECRET } }); items = r.ok ? (await r.json()).items || [] : []; if (!r.ok) console.log("⚠ Naver", r.status); } catch {}
     for (const it of items) {
       const title = String(it.title || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#39;/g, "'");
       if (!/동네\s*한\s*바퀴/.test(title + it.description)) continue;
@@ -234,7 +243,7 @@ const icon = { high: "🔴", mid: "🟠", info: "⚪" };
 const md = [
   `# K-Trip 주간 점검 — ${TODAY}`, "",
   `- 확인 필요: **${need.length}건** (🔴 ${issues.filter((i) => i.sev === "high").length} · 🟠 ${issues.filter((i) => i.sev === "mid").length})`,
-  `- 점검 범위: 링크 ${linkMap.size}개 (정상 ${linkOk}, 로봇 차단 ${linkBlocked}) · 관광공사 항목 ${ktoChecked}/${ktoIds.size} · 방송 이웃 가게 ${nbChecked}`,
+  `- 점검 범위: 링크 ${linkMap.size}개 (정상 ${linkOk}, 로봇 차단 ${linkBlocked}${linkSkipped ? `, 시간 부족으로 다음 주 ${linkSkipped}` : ""}) · 관광공사 항목 ${ktoChecked}/${ktoIds.size} · 방송 이웃 가게 ${nbChecked}`,
   `- 새 후보: ${newCands.length}건`, "",
   "## 확인 필요", ...(need.length ? need.map((i) => `- ${icon[i.sev]} [${i.item}] ${i.text}${i.url ? ` — ${i.url}` : ""}`) : ["- 없음"]), "",
   "## 새 콘텐츠 후보", ...(cands.length ? cands.map((c) => c.type === "episode" ? `- ${c.isNew ? "🆕 " : ""}방송 ${c.ep}회 — ${c.title} — ${c.url}` : `- 🆕 관광공사 여행코스: ${c.title} (${c.area}) — ${c.url}`) : ["- 없음"]), "",
