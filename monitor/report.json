@@ -5,35 +5,50 @@
    "sev": "high",
    "type": "link",
    "item": "산행 북악산 (백악산)",
-   "text": "출처 링크 오류 410 (3주 연속) — 북악산 (백악산) · 중앙일보 · 북악산 3단계 개방",
+   "text": "출처 링크 오류 410 (4주 연속) — 북악산 (백악산) · 중앙일보 · 북악산 3단계 개방",
    "url": "https://www.koreadaily.com/article/20261018080146962"
   },
   {
    "sev": "mid",
    "type": "link",
    "item": "코스 행궁동 K-드라마 길",
-   "text": "출처 링크 접속 안 됨 (3주 연속) — 〈이상한 변호사 우영우〉 촬영지 · 삼성디지털시티 — 수원 행궁동 드라마 촬영지 투어",
+   "text": "출처 링크 접속 안 됨 (4주 연속) — 〈이상한 변호사 우영우〉 촬영지 · 삼성디지털시티 — 수원 행궁동 드라마 촬영지 투어",
    "url": "https://www.samsungdigitalcity.com/2129"
   },
   {
    "sev": "mid",
    "type": "link",
+   "item": "코스 궁평 낙조 길 (황금해안길 3구간), 코스 전곡항 층상응회암과 고렴산 출렁다리",
+   "text": "출처 링크 접속 안 됨 (2주 연속) — 한국전통마상무예단 · 수원시 '무예24기 시범 공연' (화요일~일요일 11:00, 화성행궁)",
+   "url": "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-01/sw-visitsuwon-01-01-03.jsp"
+  },
+  {
+   "sev": "mid",
+   "type": "link",
+   "item": "코스 왕의 골목여행 1코스: 행궁동 사람길",
+   "text": "출처 링크 접속 안 됨 (2주 연속) — 나혜석 생가터 · 수원시 문화관광 — 낭만가득 문화예술 코스 (나혜석 생가터)",
+   "url": "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-03/sw-visitsuwon-02-03-04.jsp"
+  },
+  {
+   "sev": "mid",
+   "type": "link",
+   "item": "쇼핑코스 동묘 빈티지·벼룩시장 코스",
+   "text": "출처 링크 접속 안 됨 (2주 연속) — 서울풍물시장 · Dongdaemun-gu — background, colour-coded buildings",
+   "url": "https://www.ddm.go.kr/eng/contents.do?key=1118"
+  },
+  {
+   "sev": "mid",
+   "type": "link",
    "item": "섬 외도 보타니아",
-   "text": "출처 링크 접속 안 됨 (3주 연속) — 외도 보타니아 · [object Object]",
+   "text": "출처 링크 접속 안 됨 (4주 연속) — 외도 보타니아 · [object Object]",
    "url": "https://tour.geoje.go.kr"
   },
   {
    "sev": "mid",
    "type": "link",
    "item": "섬 소매물도, 섬 한산도 (제승당)",
-   "text": "출처 링크 접속 안 됨 (3주 연속) — 소매물도 · [object Object]",
+   "text": "출처 링크 접속 안 됨 (4주 연속) — 소매물도 · [object Object]",
    "url": "https://island.theksa.co.kr"
-  },
-  {
-   "sev": "info",
-   "type": "setup",
-   "item": "-",
-   "text": "NAVER_CLIENT_ID/SECRET 없음 — 새 방송 회차 찾기를 건너뜀"
   }
  ],
  "candidates": [],
