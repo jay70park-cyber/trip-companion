@@ -80,6 +80,10 @@ RULES = r"""(scope)=>{
    else{const a=li.querySelector('a');if(a&&Math.abs(d.getBoundingClientRect().top-a.getBoundingClientRect().top)>6)out.push('R11 distance not on the name line: '+nm);
      if(d.getBoundingClientRect().right>li.getBoundingClientRect().right+1)out.push('R11 distance outside the row: '+nm);}
    if(li.querySelector('.badge')&&!li.querySelector('.pm'))out.push('R11 badge without an info line: '+nm);}
+ // R12 text grows with its box: minimum text sizes from 360 px up (12/24)
+ if(innerWidth>=360){const need=(q,px,what)=>{for(const e of document.querySelectorAll(q)){if(!vis(e))continue;const f=parseFloat(getComputedStyle(e).fontSize);if(f<px-.1){out.push('R12 '+what+' text '+f+' px, needs '+px);break;}}};
+   need('#chips button:not(.allchip)',15,'chip');need('#chips .allchip',16,'All chip');need('.tabbar button',13,'tab');need('ol.places>li>.acts>*:not(.savebtn)',14,'card button');
+   const sm=document.querySelector('#chips .chiptext small');if(sm&&vis(sm)&&sm.getBoundingClientRect().height>parseFloat(getComputedStyle(sm).fontSize)*1.8)out.push('R12 All chip small text on two lines');}
  // R10 Korean/CJK words are not broken in the middle; no justified text
  for(const e of document.querySelectorAll('.t,.dl,.a,.pm,h2,h3,p,.meta')){if(!vis(e))continue;const cs=getComputedStyle(e);
    if(cs.textAlign==='justify')out.push('R10 justified text: '+name(e));}

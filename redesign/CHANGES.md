@@ -281,3 +281,8 @@
 - Jay: "정식반영 해줘". Everything on dev since 12/19 goes to main; the five local-show walks are public (`preview` removed); weekly check and monthly rebuild schedules start (they only run from main).
 - Fixed just before release: foreign-language Incheon Airport was pinned to Terminal 2 (4 km away) → airport pin again; simplified-Chinese Hahoe entry has a position 1.6 km off → area position. New `tests/smoke_places.py` opens 16 famous places on the live dev site (all passed).
 - Backup of the previous main: `backup-main-1224` (975e14e).
+
+## 2026-12-24 — Text sized to its box; layout rule R12 (dev, sw v67)
+- Jay: "글씨가 칸에 비해 살짝 작은 것 같은데" → "제안대로 해줘", "디자인 가이드 반영". From 360 px up: chips 13→15 px (icon 18), See all 13→16, tab bar 11.5→13, card buttons 13→14. Below 360 px (zoomed / large text) unchanged.
+- English chips at 411 px now use 2 columns instead of 3 (already 2 at 360–390).
+- LAYOUT.md + tests/layout_check.py: **R12**.

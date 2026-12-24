@@ -296,3 +296,14 @@ ul.food li.pick .pk{flex:1 1 auto}
 ul.food li .pk a{word-break:keep-all;overflow-wrap:break-word}
 /* 12/23: walk lines on place pages never break "112분" between the number and the unit */
 .courselink .meta{word-break:keep-all}
+/* 12/24 (Jay: "글씨가 칸에 비해 살짝 작은 것 같은데"): the boxes grow with the screen but the text was fixed at the size that fits
+   a zoomed 293 px screen. From 360 px up the text grows too; narrower (zoomed / large-text) screens keep the old sizes (LAYOUT R12) */
+@media (min-width:360px){
+  #chips button{font-size:15px;min-height:38px;gap:6px}
+  #chips button svg{width:18px;height:18px}
+  #chips button.allchip{font-size:16px;min-height:58px;gap:10px}
+  #chips .chiptext small{font-size:11px}   /* one line in English at 360 px */
+  .tabbar button{font-size:13px}
+  ol.places>li>.acts>*:not(.savebtn){font-size:14px}
+}
+@media (min-width:390px){#chips .chiptext small{font-size:12.5px}}
