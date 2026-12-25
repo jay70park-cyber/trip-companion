@@ -1,8 +1,12 @@
-// one-off (12/25): spacing in place search; is the national culture-event API open to our key?
-import dns from "node:dns"; dns.setDefaultResultOrder("ipv4first");
-const BASE = "https://dev--classy-puffpuff-3becd9.netlify.app";
-async function kw(k) { const r = await fetch(`${BASE}/api/tour/KorService2/searchKeyword2?${new URLSearchParams({ MobileOS: "ETC", MobileApp: "TripCompanion", _type: "json", numOfRows: "1000", pageNo: "1", arrange: "O", keyword: k })}`, { signal: AbortSignal.timeout(25000) }); const i = (await r.json())?.response?.body?.items?.item || []; return Array.isArray(i) ? i : [i]; }
-for (const q of ["화성예술의전당", "화성 예술의전당", "화성 예술의 전당"]) { const w = q.split(/\s+/), key = w.slice().sort((a, b) => b.length - a.length)[0]; const all = await kw(key); const hit = all.filter((x) => w.filter((y) => y !== key).every((y) => (x.title + " " + x.addr1).includes(y))); console.log(`C find "${q}" key ${key} all ${all.length} → ${hit.slice(0, 4).map((x) => x.title).join(" | ") || "none"}`); }
-const d = new Date(Date.now() + 9 * 3600e3), s = (x) => x.toISOString().slice(0, 10).replace(/-/g, "");
-for (const op of ["area2", "period2"]) { const qs = new URLSearchParams({ serviceKey: process.env.TOURAPI_KEY, PageNo: "1", numOfrows: "20", from: s(d), to: s(new Date(+d + 7 * 864e5)), sido: "경기", gugun: "화성시", keyword: "" });
-  try { const r = await fetch(`https://apis.data.go.kr/B553457/cultureinfo/${op}?${qs}`, { signal: AbortSignal.timeout(25000) }); console.log("C api", op, r.status, (await r.text()).replace(/\s+/g, " ").slice(0, 900)); } catch (e) { console.log("C api", op, String(e), e.cause?.code || ""); } }
+// One-off: restaurants near popular places — foreign-language KTO lists vs the Korean list the app now uses
+const KEY = process.env.TOURAPI_KEY;
+async function n(sv, lat, lng, r, ct) {
+  const qs = new URLSearchParams({ serviceKey: KEY, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", numOfRows: "1", pageNo: "1", arrange: "E", mapX: String(lng), mapY: String(lat), radius: String(r), contentTypeId: ct });
+  for (let i = 0; i < 3; i++) { try { const j = await (await fetch(`https://apis.data.go.kr/B551011/${sv}/locationBasedList2?${qs}`)).json(); return +j?.response?.body?.totalCount || 0; } catch (e) { await new Promise((x) => setTimeout(x, 2000)); } }
+  return -1;
+}
+const spots = [["경복궁", 37.5760, 126.9769], ["명동", 37.5636, 126.9850], ["홍대", 37.5563, 126.9236], ["수원 화성행궁", 37.2819, 127.0144], ["전주 한옥마을", 35.8150, 127.1530], ["경주 황리단길", 35.8380, 129.2100], ["부산 해운대", 35.1587, 129.1604], ["강릉 안목해변", 37.7710, 128.9470], ["여수 이순신광장", 34.7440, 127.7370], ["제주시", 33.5120, 126.5290], ["안성시장", 37.0080, 127.2690], ["동탄역", 37.2005, 127.0957]];
+for (const r of [1000, 3000]) for (const [label, lat, lng] of spots) {
+  const ko = await n("KorService2", lat, lng, r, "39"), en = await n("EngService2", lat, lng, r, "82"), ja = await n("JpnService2", lat, lng, r, "82"), zh = await n("ChsService2", lat, lng, r, "82");
+  console.log(`ROW ${r} ${label} ko=${ko} en=${en} ja=${ja} zhs=${zh}`);
+}
