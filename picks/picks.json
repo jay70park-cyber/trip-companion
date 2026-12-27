@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-27",
  "picks": [
   {
    "id": "sutonggol-gamnamujip",
@@ -94,7 +94,7 @@
    "source": "https://naver.me/56XCdpWz",
    "lat": 36.327722,
    "lng": 127.427313,
-   "image": "https://tong.visitkorea.or.kr/cms/resource/17/3051817_image2_1.JPG",
+   "image": "https://tong.visitkorea.or.kr/cms/resource/58/4169758_image2_1.jpg",
    "photo": "kto",
    "kto": {
     "id": "3074331",
@@ -267,9 +267,38 @@
    "photo": "kto",
    "kto": {
     "id": "2839793",
-    "lat": 38.206028,
-    "lng": 128.528083
+    "lat": 38.20597,
+    "lng": 128.528057
    }
+  },
+  {
+   "id": "siheung-joeun-susan",
+   "area": "시흥 물왕저수지",
+   "address": "경기 시흥시 동서로 895-14",
+   "name": {
+    "ko": "조은수산 메기매운탕",
+    "en": "Joeun Susan Catfish Stew",
+    "ja": "チョウンスサン（ナマズの辛口鍋）",
+    "zhs": "Joeun Susan 鲶鱼辣汤",
+    "zht": "Joeun Susan 鯰魚辣湯"
+   },
+   "menu": {
+    "ko": "메기매운탕 · 빠가사리 매운탕 · 참게 매운탕",
+    "en": "Spicy catfish stew · bullhead catfish stew · freshwater crab stew",
+    "ja": "ナマズのメウンタン・ギギのメウンタン・モクズガニのメウンタン",
+    "zhs": "鲶鱼辣汤 · 黄颡鱼辣汤 · 河蟹辣汤",
+    "zht": "鯰魚辣湯 · 黃顙魚辣湯 · 河蟹辣湯"
+   },
+   "text": {
+    "ko": "물왕저수지 근처의 메기매운탕 전문점, 미나리와 수제비를 원하는 만큼 넣어 먹는 얼큰한 탕",
+    "en": "Spicy catfish stew near Mulwang Reservoir, with all the water parsley and hand-torn noodles you like",
+    "ja": "ムルワン貯水池近くのナマズ鍋専門店。セリとすいとんを好きなだけ入れて味わう辛口の鍋",
+    "zhs": "物旺水库附近的鲶鱼辣汤专门店，水芹和手撕面片可随意添加",
+    "zht": "物旺水庫附近的鯰魚辣湯專門店，水芹和手撕麵片可隨意添加"
+   },
+   "source": "https://naver.me/FOiOzAiZ",
+   "lat": 37.380582,
+   "lng": 126.844825
   }
  ]
 }
