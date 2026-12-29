@@ -296,3 +296,8 @@
 - Weekly check: KTO through the app's own `/api/tour/` first (data.go.kr refused GitHub: 0 of 32 on 12/28); Kakao falls back to `/api/alive`; anything not checked is reported as "점검 못 함" instead of looking fine.
 - Telegram: /start is forgotten after 24 h, so the 12/28 notice was not sent. The notice now tells its owner the chat number to save as secret `TELEGRAM_CHAT_ID`; the run shows a warning when a notice is not sent.
 - Bugaksan: deleted JoongAng article (410) replaced by Herald Business 10903508 (same facts: 1.32 km, open since 10/17, 24 h, free).
+
+## 2026-12-29 — Largest safe text (dev, sw v69)
+- Jay: "입력되는 글씨도 좀 더 키우고 안전한 범위 내 최대한" → preview → "최대로 키워줘 더 키울수있으면 더 좋고".
+- v2.css: from 360 px up every text group grows to the largest size that fits in 5 languages (about 8% margin); above the previewed sizes. Guide, walks and hiking text grows with it. Below 360 px unchanged.
+- index.html: search box example shortened to one place in 5 languages. LAYOUT.md and tests/layout_check.py: R12 minimums raised.

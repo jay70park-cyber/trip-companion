@@ -80,9 +80,10 @@ RULES = r"""(scope)=>{
    else{const a=li.querySelector('a');if(a&&Math.abs(d.getBoundingClientRect().top-a.getBoundingClientRect().top)>6)out.push('R11 distance not on the name line: '+nm);
      if(d.getBoundingClientRect().right>li.getBoundingClientRect().right+1)out.push('R11 distance outside the row: '+nm);}
    if(li.querySelector('.badge')&&!li.querySelector('.pm'))out.push('R11 badge without an info line: '+nm);}
- // R12 text grows with its box: minimum text sizes from 360 px up (12/24)
+ // R12 text grows with its box: minimum text sizes from 360 px up (12/24, raised 12/29)
  if(innerWidth>=360){const need=(q,px,what)=>{for(const e of document.querySelectorAll(q)){if(!vis(e))continue;const f=parseFloat(getComputedStyle(e).fontSize);if(f<px-.1){out.push('R12 '+what+' text '+f+' px, needs '+px);break;}}};
-   need('#chips button:not(.allchip)',15,'chip');need('#chips .allchip',16,'All chip');need('.tabbar button',13,'tab');need('ol.places>li>.acts>*:not(.savebtn)',14,'card button');
+   need('#chips button:not(.allchip)',17.5,'chip');need('#chips .allchip',20,'All chip');need('.tabbar button',14.5,'tab');need('ol.places>li>.acts>*:not(.savebtn)',16.5,'card button');
+   need('.grid select',17.5,'select');need('#placeQ',19,'search input');need('#placeGo,#search',18,'search button');need('.seg button',14.5,'location switch');need('ol.places>li .info .t',19,'place name');need('ol.places>li .info .a',15,'address');   // 12/29 largest safe sizes
    const sm=document.querySelector('#chips .chiptext small');if(sm&&vis(sm)&&sm.getBoundingClientRect().height>parseFloat(getComputedStyle(sm).fontSize)*1.8)out.push('R12 All chip small text on two lines');}
  // R10 Korean/CJK words are not broken in the middle; no justified text
  for(const e of document.querySelectorAll('.t,.dl,.a,.pm,h2,h3,p,.meta')){if(!vis(e))continue;const cs=getComputedStyle(e);

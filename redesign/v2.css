@@ -311,3 +311,74 @@ ul.food li .pk a{word-break:keep-all;overflow-wrap:break-word}
 #updbar{position:fixed;left:10px;right:10px;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 8px);z-index:70;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;background:#173f3a;color:#fffaf0;font:600 14px/1.35 var(--body);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #updbar span{min-width:0;word-break:keep-all}
 #updbar button{flex:0 0 auto;min-height:38px;padding:0 14px;border:0;border-radius:10px;background:#e9a92b;color:#173f3a;font:700 14px var(--body);white-space:nowrap}
+/* 12/29 (Jay: "최대로 키워줘, 더 키울 수 있으면 더 좋고"): text at the largest size that still fits in all 5 languages, about 8% below
+   the measured breaking point because phone fonts run a little wider. Narrower than 360 px keeps the old sizes (LAYOUT R12) */
+@media (min-width:360px){
+  .tabbar button{font-size:15px}
+  html[lang^=ja] .tabbar button{font-size:14.5px}
+  .seg button{font-size:16px;min-height:48px}
+  html[lang^=ja] .seg button{font-size:15px}
+  input,select,.grid select,#placeQ{font-size:19px;min-height:52px}
+  #placeQ::placeholder{font-size:16px}
+  #placeGo,#search{font-size:18px;min-height:52px}
+  label,.grid label{font-size:15.5px}
+  .lang button{font-size:15px;min-height:40px}
+  .langmenu button{font-size:16px}
+  section.card>h2{font-size:21px}
+  #chips button{font-size:19.5px;min-height:48px;gap:7px}
+  #chips button svg{width:22px;height:22px}
+  #chips button.allchip{font-size:20px;min-height:62px}
+  #chips .chiptext small{font-size:13.5px}
+  html[lang^=en] #chips .chiptext small{font-size:11px}
+  /* place cards */
+  ol.places>li .info .t{font-size:19px;line-height:1.3}
+  ol.places>li .dl,ol.places>li .dl .d,ol.places>li .dl .you{font-size:15px}
+  ol.places>li .dl .badge.sel{font-size:13.5px;line-height:1.5}
+  ol.places>li .info .a{font-size:15px;line-height:1.4;-webkit-line-clamp:2;word-break:keep-all}
+  ol.places>li>.acts>*:not(.savebtn){font-size:16.5px;min-height:40px}
+  #list .badge{font-size:13px}
+  #list .pm,.islguides .pm,ul.food li.pick .pm{font-size:14.5px}
+  /* reading text: guide, walks, hiking */
+  button,.btn{font-size:16px}
+  button.small,.btn.small{font-size:15px}
+  h3{font-size:17px}
+  .overview,ol.stops p,ul.odii details p,.placeinfo dl{font-size:16.5px}
+  .meta,.count,.status,.loading,.route-sum,.legs li,ol.turns,.kotwin p,.odii-sec,.placeinfo h4{font-size:15px}
+  .msg,.consent,.tipbox p,details summary{font-size:15.5px}
+  .note,.eyebrow,ul.srcs,ul.picks .a,ol.stops .kind{font-size:14px}
+  ul.food li{font-size:16px}
+  ul.food li .dist small{font-size:13px}
+  footer.foot,body[data-tab] footer.foot[data-tabs],footer.foot>.meta{font-size:14px}
+}
+@media (min-width:390px){
+  .tabbar button{font-size:16.5px}
+  html[lang^=ja] .tabbar button{font-size:16px}
+  .seg button{font-size:18px;min-height:50px}
+  html[lang^=ja] .seg button{font-size:16.5px}
+  html[lang^=en] .seg button{font-size:17.5px}
+  input,select,.grid select,#placeQ{font-size:20px;min-height:54px}
+  #placeQ::placeholder{font-size:17px}
+  #placeGo,#search{font-size:19px;min-height:54px}
+  #chips button{font-size:21px;min-height:50px}
+  #chips button svg{width:23px;height:23px}
+  #chips button.allchip{font-size:21.5px;min-height:64px}
+  #chips .chiptext small{font-size:15px}
+  html[lang^=en] #chips .chiptext small{font-size:12.5px}
+  ol.places>li .info .t{font-size:20px}
+  ol.places>li>.acts>*:not(.savebtn){font-size:17.5px}
+}
+/* 12/29: longer languages keep a margin inside their boxes (phone emoji and fonts are wider); English has five chip rows, so they are lower */
+@media (min-width:360px){
+  html[lang^=en] .seg button{font-size:15px}
+  html[lang^=ja] .seg button{font-size:14.5px}
+  html[lang^=en] .grid select{font-size:17.5px}
+  html[lang^=en] #chips button:not(.allchip){font-size:17.5px;min-height:42px}
+  html[lang^=en] #chips button.allchip{min-height:58px}
+  .stats,.info .d,.dist{font-size:14.5px}
+}
+@media (min-width:390px){
+  html[lang^=en] .seg button{font-size:17px}
+  html[lang^=ja] .seg button{font-size:16px}
+  html[lang^=en] .grid select{font-size:19px}
+  html[lang^=en] #chips button:not(.allchip){font-size:19.5px;min-height:42px}
+}
