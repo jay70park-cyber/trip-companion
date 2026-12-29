@@ -286,3 +286,6 @@
 - Jay: "글씨가 칸에 비해 살짝 작은 것 같은데" → "제안대로 해줘", "디자인 가이드 반영". From 360 px up: chips 13→15 px (icon 18), See all 13→16, tab bar 11.5→13, card buttons 13→14. Below 360 px (zoomed / large text) unchanged.
 - English chips at 411 px now use 2 columns instead of 3 (already 2 at 360–390).
 - LAYOUT.md + tests/layout_check.py: **R12**.
+
+## 2026-12-29 — Production release (sw v67)
+- Jay: "정식반영 가능하면 해줘". Text sized to its box (R12) and the Joeun Susan pick go to main (the monthly picks run reads main). Backup of the previous main: `backup-main-1229` (7ee59ff).
