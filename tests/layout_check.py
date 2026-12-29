@@ -67,7 +67,7 @@ RULES = r"""(scope)=>{
  const root=document.querySelector('.sheet:not([hidden])')||document.querySelector('main')||document.body;
  const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while((n=tw.nextNode())){const s=n.nodeValue;if(!/\d/.test(s))continue;const el=n.parentElement;if(!el||!vis(el))continue;
-   const re=/\d[\d.,]*[ \u00a0](?:m|km|min|분|分钟|分|km²)(?![A-Za-z])/g;let m;
+   const re=/\d[\d.,]*[ \u00a0](?:m|km|min|분|分钟|分鐘|分|km²)(?![A-Za-z])/g;let m;
    while((m=re.exec(s))){const g=document.createRange();g.setStart(n,m.index);g.setEnd(n,m.index+m[0].length);
      const rs=[...g.getClientRects()].filter(r=>r.width>0);if(rs.length>1&&Math.abs(rs[0].top-rs[rs.length-1].top)>3){out.push('R8 number/unit split: '+m[0]+' in '+name(el));}}}
  // R9 a status badge before a name sits on its own line, so the name is not broken around it (12/19 festival)

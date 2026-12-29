@@ -382,3 +382,5 @@ ul.food li .pk a{word-break:keep-all;overflow-wrap:break-word}
   html[lang^=en] .grid select{font-size:19px}
   html[lang^=en] #chips button:not(.allchip){font-size:19.5px;min-height:42px}
 }
+/* 12/29: "138 分钟" never splits (LAYOUT R8) */
+.stats{word-break:keep-all}

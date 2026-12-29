@@ -301,3 +301,4 @@
 - Jay: "입력되는 글씨도 좀 더 키우고 안전한 범위 내 최대한" → preview → "최대로 키워줘 더 키울수있으면 더 좋고".
 - v2.css: from 360 px up every text group grows to the largest size that fits in 5 languages (about 8% margin); above the previewed sizes. Guide, walks and hiking text grows with it. Below 360 px unchanged.
 - index.html: search box example shortened to one place in 5 languages. LAYOUT.md and tests/layout_check.py: R12 minimums raised.
+- Layout check found "138 分钟" splitting at 360 px (Simplified Chinese walks): numbers and units in info lines are now joined by a no-break space (sw v70). The check also reads Traditional Chinese 分鐘.

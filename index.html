@@ -491,7 +491,9 @@ const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 /* KTO text often carries HTML entities (&rsquo; &lt; …): decode them after the tags are gone */
 const decEnt=x=>{if(!/&[#a-z0-9]+;/i.test(x))return x;const ta=document.createElement("textarea");ta.innerHTML=x;return ta.value;};
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=/\b(stats|meta)\b/.test(cls||"")?glue(text):text;return e;};
+/* a number and its unit stay on one line (LAYOUT R8): the space between them never breaks */
+function glue(s){return String(s).replace(/(\d) (?=(?:km²|km|m|min|h|분|分钟|分鐘|分|小时|小時|時間|시간)(?![A-Za-z]))/g,"$1\u00a0");}
 
 let lang=(["en","ko","ja","zhs","zht"].includes(store.get("lang"))?store.get("lang"):"en"), gpsPos=null, gpsState="idle", watchId=null, cat="", lastItems=null, current=null;
 let areaId=store.get("area")||"hwaseong";
