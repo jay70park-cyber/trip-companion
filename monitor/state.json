@@ -641,7 +641,7 @@
    "checked": "2026-12-29"
   },
   "https://www.welfarehello.com/community/hometownNews/624fb66f-d7cc-4931-bc3a-af645a3b05db": {
-   "status": 200,
+   "status": 403,
    "days": [],
    "checked": "2026-12-29"
   },
@@ -716,8 +716,10 @@
    "checked": "2026-12-29"
   },
   "https://www.ddm.go.kr/eng/contents.do?key=1118": {
-   "status": 200,
-   "days": [],
+   "status": 0,
+   "days": [
+    "2026-12-29"
+   ],
    "checked": "2026-12-29"
   },
   "https://www.insight.co.kr/news/200481": {
@@ -860,7 +862,7 @@
    "checked": "2026-12-29"
   },
   "https://www.ktriptips.com/kor/tourspot/127513": {
-   "status": 429,
+   "status": 200,
    "days": [],
    "checked": "2026-12-29"
   },
@@ -890,7 +892,7 @@
    "checked": "2026-12-29"
   },
   "https://www.ktriptips.com/kor/course/1874922": {
-   "status": 429,
+   "status": 200,
    "days": [],
    "checked": "2026-12-29"
   },
@@ -910,10 +912,8 @@
    "checked": "2026-12-29"
   },
   "https://pressian.com/pages/articles/117826": {
-   "status": 0,
-   "days": [
-    "2026-12-29"
-   ],
+   "status": 200,
+   "days": [],
    "checked": "2026-12-29"
   },
   "https://encykorea.aks.ac.kr/Article/E0002061": {
