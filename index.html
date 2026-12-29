@@ -2330,7 +2330,24 @@ let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;$("install").hidden=false;});
 window.addEventListener("appinstalled",()=>{$("install").hidden=true;installEvt=null;});
 $("install").onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice;}catch(e){}installEvt=null;$("install").hidden=true;};
-if("serviceWorker" in navigator&&window.isSecureContext){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+/* 12/29 (Jay saw the old text size after a release): Android often brings the app back from memory without loading it again.
+   Ask for a new version whenever the app comes back to the front (at most every 10 min). When one is ready: reload by itself if
+   nothing is open, playing or scrolled; otherwise show a small bar and let the visitor choose — never interrupt a guide or a walk. */
+const UPD={en:["A new version is ready","Update"],ko:["새 버전이 나왔습니다","새로 고침"],ja:["新しいバージョンがあります","更新"],zhs:["有新版本","刷新"],zht:["有新版本","重新整理"]};
+function updateReady(){
+  const talking=(narr&&!narr.paused)||("speechSynthesis" in window&&speechSynthesis.speaking);
+  if(!document.body.classList.contains("sheet-open")&&!talking&&window.scrollY<200&&!(document.activeElement&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName))){location.reload();return;}
+  if(document.getElementById("updbar"))return;
+  const w=UPD[lang]||UPD.en,bar=el("div",null);bar.id="updbar";bar.setAttribute("role","status");
+  const b=el("button",null,w[1]);b.type="button";b.onclick=()=>location.reload();bar.append(el("span",null,w[0]),b);document.body.append(bar);
+}
+if("serviceWorker" in navigator&&window.isSecureContext){window.addEventListener("load",async()=>{
+  const had=!!navigator.serviceWorker.controller;let last=Date.now();   // first visit: the first worker taking over is not an update
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)updateReady();});
+  try{const reg=await navigator.serviceWorker.register("sw.js");
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>6e5){last=Date.now();reg.update().catch(()=>{});}});
+  }catch(e){}
+});}
 
 (async()=>{
   try{const q=new URLSearchParams(location.search).get("cat");if(q)cat=q;}catch(e){}

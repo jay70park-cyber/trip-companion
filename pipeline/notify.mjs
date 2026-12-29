@@ -9,15 +9,19 @@ export async function notify(text) {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(20000),
   }).then((r) => r.json()).catch((e) => ({ ok: false, description: String(e) }));
   let chat = process.env.TELEGRAM_CHAT_ID || "";
+  // 12/29: Telegram forgets /start after 24 hours, so the 12/28 weekly notice found no chat and was not sent.
+  // When the chat is found that way, tell its owner the number (only in that private chat, never in the public log) to save as a secret.
+  let hint = "";
   if (!chat) {
     const u = await api("getUpdates", { limit: 100 });
     const chats = (u.result || []).map((x) => (x.message || x.my_chat_member || x.edited_message || {}).chat).filter((c) => c && c.type === "private");
     chat = chats.length ? String(chats[chats.length - 1].id) : "";
+    if (chat) hint = `\n\n🔧 한 번만 설정해 주세요\nGitHub Secrets에 Name = TELEGRAM_CHAT_ID, Secret = ${chat} 를 등록하면 알림이 끊기지 않습니다.`;
     if (!chat) { console.log("⚠ No chat found: open the bot in Telegram and send /start, then run again"); return false; }
   }
   // Telegram allows 4096 characters per message: split on line breaks
   const parts = []; let cur = "";
-  for (const line of String(text).split("\n")) {
+  for (const line of (String(text) + hint).split("\n")) {
     if ((cur + "\n" + line).length > 3800) { parts.push(cur); cur = line; } else cur = cur ? cur + "\n" + line : line;
   }
   if (cur) parts.push(cur);

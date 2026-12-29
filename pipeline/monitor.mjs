@@ -23,6 +23,7 @@ const MDIR = path.join(OUT, "monitor");
 const KTO = process.env.TOURAPI_KEY || "";
 const KAKAO = process.env.KAKAO_REST_KEY || "";
 const NAVER_ID = process.env.NAVER_CLIENT_ID || "", NAVER_SECRET = process.env.NAVER_CLIENT_SECRET || "";
+const SITE = process.env.SITE || "https://classy-puffpuff-3becd9.netlify.app"; // the app's site: its /api/ proxies reach KTO and Kakao
 const TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // Korea date
 const REPO = "jay70park-cyber/trip-companion";
 const CONF = JSON.parse(fs.readFileSync("pipeline/monitor-config.json", "utf8"));
@@ -106,11 +107,16 @@ console.log(`  links ok ${linkOk}, blocked ${linkBlocked}, skipped ${linkSkipped
 
 // ------------------------------------------------------------------ ② KTO
 async function kto(service, op, params) {
-  const qs = new URLSearchParams({ serviceKey: KTO, MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...params });
-  for (let i = 0; i < 3; i++) {
-    try { const j = await (await fetchT(`https://apis.data.go.kr/B551011/${service}/${op}?${qs}`)).json(); return j?.response?.body; }
-    catch { await sleep(2000); }
+  // 12/29: data.go.kr often refuses GitHub's servers (12/23, 12/28: 0 of 32 checked) → ask through the app's own site first, then directly
+  const p = { MobileOS: "ETC", MobileApp: "KTrip", _type: "json", ...params };
+  const urls = [`${SITE}/api/tour/${service}/${op}?${new URLSearchParams(p)}`, ...(KTO ? [`https://apis.data.go.kr/B551011/${service}/${op}?${new URLSearchParams({ serviceKey: KTO, ...p })}`] : [])];
+  let err = "";
+  for (let i = 0; i < 2; i++) for (const u of urls) {
+    try { const j = await (await fetchT(u)).json(); if (j?.response?.body) return j.response.body; err = "no body"; }
+    catch (e) { err = e.cause?.code || e.message; }
+    await sleep(1000);
   }
+  console.log(`  ⚠ KTO ${op}: ${err}`);
   return null;
 }
 const ktoIds = new Map();
@@ -118,13 +124,12 @@ for (const s of SRC) for (const id of s.data.places || []) {
   if (!ktoIds.has(String(id))) ktoIds.set(String(id), new Set());
   ktoIds.get(String(id)).add(label(s));
 }
-let ktoChecked = 0;
-if (!KTO) add("info", "setup", "-", "TOURAPI_KEY 없음 — 관광공사 점검을 건너뜀");
-else {
+let ktoChecked = 0, ktoFails = 0;
+{
   console.log(`▶ KTO ids: ${ktoIds.size}`);
   for (const [id, items] of ktoIds) {
     const b = await kto("KorService2", "detailCommon2", { contentId: id });
-    if (!b) continue; // API down: try next week
+    if (!b) { if (!ktoChecked && ++ktoFails >= 3) break; continue; } // API down: don't wait for all of them
     ktoChecked++;
     let it = b.items?.item; it = Array.isArray(it) ? it[0] : it;
     const prev = state.kto[id];
@@ -137,30 +142,37 @@ else {
   }
 }
 
+// 12/29: "0 checked" used to look like "nothing wrong" — say plainly what could not be checked
+if (ktoChecked < ktoIds.size) add(ktoChecked ? "mid" : "high", "unchecked", "점검 못 함", `관광공사 항목 ${ktoIds.size}개 중 ${ktoIds.size - ktoChecked}개를 확인하지 못함 (서버 응답 없음)`);
+
 // ------------------------------------------------------------------ ①② Kakao: neighbours from the episode
 const norm = (s) => String(s || "").replace(/[\s·().,\-]/g, "").toLowerCase();
 async function kakaoNear(q, lat, lng) {
   const qs = new URLSearchParams({ query: q, x: String(lng), y: String(lat), radius: "700", sort: "distance", size: "15" });
-  try { const r = await fetchT(`https://dapi.kakao.com/v2/local/search/keyword.json?${qs}`, { headers: { Authorization: `KakaoAK ${KAKAO}` } }); if (!r.ok) return null; return (await r.json()).documents || []; }
-  catch { return null; }
+  try { const r = await fetchT(`https://dapi.kakao.com/v2/local/search/keyword.json?${qs}`, { headers: { Authorization: `KakaoAK ${KAKAO}` } }); if (!r.ok) { console.log("  ⚠ Kakao", r.status); return null; } return (await r.json()).documents || []; }
+  catch (e) { console.log("  ⚠ Kakao", e.cause?.code || e.message); return null; }
+}
+// the same question through the app's site ("ok" | "gone" | "unknown"), when Kakao can't be reached from here
+async function aliveViaSite(q, lat, lng) {
+  try { const r = await fetchT(`${SITE}/api/alive?q=${encodeURIComponent(JSON.stringify([[q, lat, lng]]))}`); const j = await r.json(); return [].concat(j?.r ?? j?.result ?? j)[0] || "unknown"; }
+  catch { return "unknown"; }
 }
 const closed = [];
-let nbChecked = 0;
+let nbChecked = 0, nbTotal = 0;
 console.log("▶ Kakao neighbours");
-if (!KAKAO) add("info", "setup", "-", "KAKAO_REST_KEY 없음 — 가게 영업 점검을 건너뜀");
-else {
+{
   const seen = new Set();
   for (const s of SRC) for (const nb of s.data.neighbours || []) {
     if (!nb.lat || !nb.lng) continue;
     const full = ko(nb.name), key = `${full}@${nb.lat},${nb.lng}`;
-    if (seen.has(key)) continue; seen.add(key);
+    if (seen.has(key)) continue; seen.add(key); nbTotal++;
     // the shop name: the part in brackets when there is one ("백미리 어촌계 식당 (사계절)" → "사계절")
     const inner = (full.match(/\(([^)]+)\)/) || [])[1];
     const names = [inner, full.replace(/\s*\([^)]*\)/g, "")].filter(Boolean);
     let docs = null, hit = null;
     for (const q of names) {
-      docs = await kakaoNear(q, nb.lat, nb.lng);
-      if (docs === null) break;
+      docs = KAKAO ? await kakaoNear(q, nb.lat, nb.lng) : null;
+      if (docs === null) { const a = await aliveViaSite(q, nb.lat, nb.lng); if (a === "ok") { docs = []; hit = { id: null }; break; } if (a === "gone") { docs = []; continue; } break; }
       hit = docs.find((d) => norm(d.place_name).includes(norm(q)) || norm(q).includes(norm(d.place_name)));
       if (hit) break;
       await sleep(120);
@@ -174,6 +186,7 @@ else {
     else if (miss === 1) add("info", "closed", label(s), `방송 이웃 가게를 카카오맵에서 못 찾음 (다음 주 한 번 더 확인): ${full}`);
   }
 }
+if (nbChecked < nbTotal) add(nbChecked ? "mid" : "high", "unchecked", "점검 못 함", `방송 이웃 가게 ${nbTotal}곳 중 ${nbTotal - nbChecked}곳의 영업 여부를 확인하지 못함`);
 fs.writeFileSync(path.join(MDIR, "closed.json"), JSON.stringify({ updated: TODAY, closed }, null, 1) + "\n");
 
 // ------------------------------------------------------------------ ② recheck dates
@@ -224,6 +237,7 @@ else {
     }
   }
   console.log(`  Naver news: ${fetched} articles, ${showHits} about the show, episodes ${[...eps.keys()].join(",") || "none new"}`);
+  if (!fetched) add("mid", "unchecked", "점검 못 함", "새 방송 회차 찾기: 네이버 뉴스 검색이 응답하지 않음");
   for (const e of [...eps.values()].sort((a, b) => b.ep - a.ep)) {
     const isNew = !state.seenEpisodes.includes(e.ep);
     cands.push({ type: "episode", isNew, ep: e.ep, title: e.titles[0], url: e.links[0] });
@@ -231,7 +245,7 @@ else {
   }
 }
 // (b) new KTO travel courses (contentTypeId 25), newest first
-if (KTO) {
+{
   const b = await kto("KorService2", "areaBasedList2", { contentTypeId: "25", arrange: "R", numOfRows: "40", pageNo: "1" });
   let items = b?.items?.item || []; items = Array.isArray(items) ? items : [items];
   if (items.length) {
@@ -256,7 +270,7 @@ const icon = { high: "🔴", mid: "🟠", info: "⚪" };
 const md = [
   `# K-Trip 주간 점검 — ${TODAY}`, "",
   `- 확인 필요: **${need.length}건** (🔴 ${issues.filter((i) => i.sev === "high").length} · 🟠 ${issues.filter((i) => i.sev === "mid").length})`,
-  `- 점검 범위: 링크 ${linkMap.size}개 (정상 ${linkOk - linkBlocked}, 로봇 차단 ${linkBlocked}${linkSkipped ? `, 시간 부족으로 다음 주 ${linkSkipped}` : ""}) · 관광공사 항목 ${ktoChecked}/${ktoIds.size} · 방송 이웃 가게 ${nbChecked}`,
+  `- 점검 범위: 링크 ${linkMap.size}개 (정상 ${linkOk - linkBlocked}, 로봇 차단 ${linkBlocked}${linkSkipped ? `, 시간 부족으로 다음 주 ${linkSkipped}` : ""}) · 관광공사 항목 ${ktoChecked}/${ktoIds.size} · 방송 이웃 가게 ${nbChecked}/${nbTotal}`,
   `- 새 후보: ${newCands.length}건`, "",
   "## 확인 필요", ...(need.length ? need.map((i) => `- ${icon[i.sev]} [${i.item}] ${i.text}${i.url ? ` — ${i.url}` : ""}`) : ["- 없음"]), "",
   "## 새 콘텐츠 후보", ...(cands.length ? cands.map((c) => c.type === "episode" ? `- ${c.isNew ? "🆕 " : ""}방송 ${c.ep}회 — ${c.title} — ${c.url}` : `- 🆕 관광공사 여행코스: ${c.title} (${c.area}) — ${c.url}`) : ["- 없음"]), "",
@@ -279,4 +293,4 @@ const msg = [
   "", `전체 리포트: https://github.com/${REPO}/blob/data/monitor/report.md`,
   need.length || newCands.length ? "처리하려면 Claude에게 \"점검 리포트 처리해줘\"라고 하세요." : "",
 ].filter((x, i, a) => !(x === "" && a[i - 1] === ""));
-if (process.env.NOTIFY !== "0") await notify(msg.join("\n").trim());
+if (process.env.NOTIFY !== "0" && !(await notify(msg.join("\n").trim()))) console.log("::warning::Telegram notice was NOT sent — see the log above");

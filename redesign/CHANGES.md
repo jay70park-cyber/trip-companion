@@ -289,3 +289,10 @@
 
 ## 2026-12-29 — Production release (sw v67)
 - Jay: "정식반영 가능하면 해줘". Text sized to its box (R12) and the Joeun Susan pick go to main (the monthly picks run reads main). Backup of the previous main: `backup-main-1229` (7ee59ff).
+
+## 2026-12-29 — Update notice, weekly check repair, Bugaksan source (dev, sw v68; not released)
+- Jay: "수정해줘 반영은 대기하고"; "글씨가 커진 거 같지 않은데" (his screenshot was the old version kept in memory: chip row pitch 40 px, new one 44).
+- App: looks for a new version when it comes back to the front (every 10 min at most); reloads by itself on the idle home screen, else shows a "new version" bar (5 languages).
+- Weekly check: KTO through the app's own `/api/tour/` first (data.go.kr refused GitHub: 0 of 32 on 12/28); Kakao falls back to `/api/alive`; anything not checked is reported as "점검 못 함" instead of looking fine.
+- Telegram: /start is forgotten after 24 h, so the 12/28 notice was not sent. The notice now tells its owner the chat number to save as secret `TELEGRAM_CHAT_ID`; the run shows a warning when a notice is not sent.
+- Bugaksan: deleted JoongAng article (410) replaced by Herald Business 10903508 (same facts: 1.32 km, open since 10/17, 24 h, free).
