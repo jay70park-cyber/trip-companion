@@ -860,7 +860,7 @@
    "checked": "2026-12-29"
   },
   "https://www.ktriptips.com/kor/tourspot/127513": {
-   "status": 200,
+   "status": 429,
    "days": [],
    "checked": "2026-12-29"
   },
@@ -890,7 +890,7 @@
    "checked": "2026-12-29"
   },
   "https://www.ktriptips.com/kor/course/1874922": {
-   "status": 200,
+   "status": 429,
    "days": [],
    "checked": "2026-12-29"
   },
@@ -910,8 +910,10 @@
    "checked": "2026-12-29"
   },
   "https://pressian.com/pages/articles/117826": {
-   "status": 200,
-   "days": [],
+   "status": 0,
+   "days": [
+    "2026-12-29"
+   ],
    "checked": "2026-12-29"
   },
   "https://encykorea.aks.ac.kr/Article/E0002061": {
@@ -1240,7 +1242,7 @@
    "checked": "2026-12-29"
   },
   "https://thinknection.idelighter.com/2026/07/blog-post_96.html": {
-   "status": 429,
+   "status": 200,
    "days": [],
    "checked": "2026-12-29"
   },
